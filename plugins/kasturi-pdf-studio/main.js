@@ -6,7 +6,9 @@
  * Zero-reload PDF annotation layer storing normalized coordinates in sidecar data.json.
  * Hooks into Obsidian's PDFViewerChild & PDF.js 5.x lifecycle without mutating .pdf binaries.
  */
-const { Plugin, PluginSettingTab, Setting, Notice } = require("obsidian");
+(function () {
+const obsidian = require("obsidian");
+const { Setting, Notice } = obsidian;
 
 const DEFAULT_SETTINGS = {
   color: "#f5e0dc",
@@ -43,22 +45,65 @@ const PALETTE = [
   { name: "Classic Gold", hex: "#ffd000" }
 ];
 
-const ICON_PATHS = {
-  cursor: '<path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"/>',
-  highlighter: '<path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>',
-  underline: '<path d="M6 4v6a6 6 0 0 0 12 0V4"/><line x1="4" x2="20" y1="20" y2="20"/>',
-  note: '<path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z"/><path d="M15 3v4a2 2 0 0 0 2 2h4"/>',
-  eraser: '<path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/>',
-  undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/>',
-  redo: '<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/>',
-  quote: '<path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>',
-  callout: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 12a2 2 0 0 0 2-2V8H8"/><path d="M14 12a2 2 0 0 0 2-2V8h-2"/>',
-  trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
-  exportFile: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/>',
-  pencil: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
-  close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
-  chevronLeft: '<path d="m15 18-6-6 6-6"/>',
-  chevronRight: '<path d="m9 18 6-6-6-6"/>'
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+const ICON_SHAPES = {
+  cursor: [["path", { d: "M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z" }]],
+  highlighter: [
+    ["path", { d: "m9 11-6 6v3h9l3-3" }],
+    ["path", { d: "m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" }]
+  ],
+  underline: [
+    ["path", { d: "M6 4v6a6 6 0 0 0 12 0V4" }],
+    ["line", { x1: "4", x2: "20", y1: "20", y2: "20" }]
+  ],
+  note: [
+    ["path", { d: "M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z" }],
+    ["path", { d: "M15 3v4a2 2 0 0 0 2 2h4" }]
+  ],
+  eraser: [
+    ["path", { d: "m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" }],
+    ["path", { d: "M22 21H7" }],
+    ["path", { d: "m5 11 9 9" }]
+  ],
+  undo: [
+    ["path", { d: "M9 14 4 9l5-5" }],
+    ["path", { d: "M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" }]
+  ],
+  redo: [
+    ["path", { d: "m15 14 5-5-5-5" }],
+    ["path", { d: "M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13" }]
+  ],
+  quote: [
+    ["path", { d: "M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" }],
+    ["path", { d: "M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" }]
+  ],
+  callout: [
+    ["path", { d: "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" }],
+    ["path", { d: "M8 12a2 2 0 0 0 2-2V8H8" }],
+    ["path", { d: "M14 12a2 2 0 0 0 2-2V8h-2" }]
+  ],
+  trash: [
+    ["path", { d: "M3 6h18" }],
+    ["path", { d: "M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" }],
+    ["path", { d: "M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" }]
+  ],
+  exportFile: [
+    ["path", { d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" }],
+    ["path", { d: "M14 2v4a2 2 0 0 0 2 2h4" }],
+    ["path", { d: "M12 18v-6" }],
+    ["path", { d: "m9 15 3 3 3-3" }]
+  ],
+  pencil: [
+    ["path", { d: "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" }],
+    ["path", { d: "m15 5 4 4" }]
+  ],
+  close: [
+    ["path", { d: "M18 6 6 18" }],
+    ["path", { d: "m6 6 12 12" }]
+  ],
+  chevronLeft: [["path", { d: "m15 18-6-6 6-6" }]],
+  chevronRight: [["path", { d: "m9 18 6-6-6-6" }]]
 };
 
 const ANNOTATING_MODES = ["highlight", "underline", "note"];
@@ -66,8 +111,23 @@ const SAVE_DEBOUNCE_MS = 300;
 const MAX_HISTORY = 200;
 const CACHE_TTL_MS = 60000;
 
-function icon(name, size = 16) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name]}</svg>`;
+function createIconEl(name, size = 16) {
+  const svg = activeDocument.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("width", String(size));
+  svg.setAttribute("height", String(size));
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "2");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+  for (const [shape, attrs] of ICON_SHAPES[name] || []) {
+    const node = activeDocument.createElementNS(SVG_NS, shape);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    svg.appendChild(node);
+  }
+  return svg;
 }
 
 function uid() {
@@ -93,11 +153,11 @@ function normalizeSpace(s) {
 }
 
 function h(tag, opts = {}, children = []) {
-  const el = document.createElement(tag);
+  const el = activeDocument.createElement(tag);
   if (tag === "button") el.type = "button";
   if (opts.cls) el.className = opts.cls;
-  if (opts.text != null) el.textContent = opts.text;
-  if (opts.html != null) el.innerHTML = opts.html;
+  if (opts.icon) el.appendChild(createIconEl(opts.icon[0], opts.icon[1]));
+  if (opts.text != null) el.appendChild(activeDocument.createTextNode(String(opts.text)));
   if (opts.label) el.setAttribute("aria-label", opts.label);
   if (opts.data) for (const [k, v] of Object.entries(opts.data)) el.dataset[k] = v;
   if (opts.style) for (const [k, v] of Object.entries(opts.style)) el.style.setProperty(k, v);
@@ -185,7 +245,7 @@ function migrateStore(raw) {
   return { version: 2, settings, annotations };
 }
 
-module.exports = class PdfStudioPlugin extends Plugin {
+class PdfStudioPlugin extends obsidian.Plugin {
   async onload() {
     this.store = migrateStore((await this.loadData()) || {});
     this.settings = this.store.settings;
@@ -193,6 +253,7 @@ module.exports = class PdfStudioPlugin extends Plugin {
     this.undoStack = [];
     this.redoStack = [];
     this.mounts = new Map();
+    this.hookedDocs = new WeakSet();
     this.saveTimer = null;
     this.pulse = null;
     this.pulseTimer = null;
@@ -208,10 +269,7 @@ module.exports = class PdfStudioPlugin extends Plugin {
     this.registerEvent(ws.on("file-open", ensure));
     this.registerEvent(this.app.vault.on("rename", (file, oldPath) => this.onRename(file, oldPath)));
     this.registerEvent(this.app.vault.on("delete", (file) => this.onDelete(file)));
-    this.registerDomEvent(document, "keydown", (e) => this.onKeyDown(e), true);
-    this.registerDomEvent(document, "pointerup", (e) => this.onDocumentSelectionUp(e), true);
-    this.registerDomEvent(document, "mouseup", (e) => this.onDocumentSelectionUp(e), true);
-    this.registerDomEvent(document, "keyup", () => this.cacheLiveSelections());
+    this.hookDocument(activeDocument);
     this.registerCommands();
     this.addSettingTab(new PdfStudioSettingTab(this.app, this));
     // Bounded safety net: Obsidian builds .pdf-container in a hidden loading div and only moves it
@@ -220,15 +278,24 @@ module.exports = class PdfStudioPlugin extends Plugin {
     ws.onLayoutReady(ensure);
   }
 
+  hookDocument(doc) {
+    if (!doc || this.hookedDocs.has(doc)) return;
+    this.hookedDocs.add(doc);
+    this.registerDomEvent(doc, "keydown", (e) => this.onKeyDown(e), true);
+    this.registerDomEvent(doc, "pointerup", (e) => this.onDocumentSelectionUp(e), true);
+    this.registerDomEvent(doc, "mouseup", (e) => this.onDocumentSelectionUp(e), true);
+    this.registerDomEvent(doc, "keyup", () => this.cacheLiveSelections());
+  }
+
   onunload() {
     if (this.pulseTimer) {
-      clearTimeout(this.pulseTimer);
+      window.clearTimeout(this.pulseTimer);
       this.pulseTimer = null;
     }
     for (const m of this.mounts.values()) this.teardown(m);
     this.mounts.clear();
     if (this.saveTimer) {
-      clearTimeout(this.saveTimer);
+      window.clearTimeout(this.saveTimer);
       this.saveTimer = null;
       this.saveData(this.store);
     }
@@ -237,8 +304,8 @@ module.exports = class PdfStudioPlugin extends Plugin {
   /* ---------------- persistence ---------------- */
 
   scheduleSave() {
-    if (this.saveTimer) clearTimeout(this.saveTimer);
-    this.saveTimer = setTimeout(() => {
+    if (this.saveTimer) window.clearTimeout(this.saveTimer);
+    this.saveTimer = window.setTimeout(() => {
       this.saveTimer = null;
       this.saveData(this.store);
     }, SAVE_DEBOUNCE_MS);
@@ -454,6 +521,7 @@ module.exports = class PdfStudioPlugin extends Plugin {
     );
     onDom(m.viewerContainer, "click", (e) => this.onViewerClick(m, e), true);
 
+    this.hookDocument(container.ownerDocument);
     this.applyPaperClass(m);
     this.applyModeClass(m);
     this.renderAll(m);
@@ -466,7 +534,7 @@ module.exports = class PdfStudioPlugin extends Plugin {
     for (const fn of m.cleanups) {
       try {
         fn();
-      } catch (e) {
+      } catch (_e) {
         /* ignore */
       }
     }
@@ -547,7 +615,7 @@ module.exports = class PdfStudioPlugin extends Plugin {
         const last = a.rects.reduce((best, r) => (r.top > best.top + 0.002 || (Math.abs(r.top - best.top) <= 0.002 && r.left > best.left) ? r : best), a.rects[0]);
         const pin = h("button", {
           cls: `pdf-studio-pin${pulsing === a.id ? " is-pulsing" : ""}`,
-          html: icon("note", 12),
+          icon: ["note", 12],
           label: `Note: ${normalizeSpace(a.note).slice(0, 80)}`,
           data: { id: a.id },
           style: {
@@ -661,7 +729,7 @@ module.exports = class PdfStudioPlugin extends Plugin {
     this._lastUpTarget = e ? e.target : null;
     this._lastUpType = e ? e.type : "";
     const target = e && e.target;
-    setTimeout(() => {
+    window.setTimeout(() => {
       for (const m of this.mounts.values()) {
         const snap = this.readSelection(m);
         if (!snap) continue;
@@ -899,7 +967,7 @@ module.exports = class PdfStudioPlugin extends Plugin {
     this.lastCopied = text;
     try {
       await navigator.clipboard.writeText(text);
-    } catch (e) {
+    } catch (_e) {
       /* clipboard unavailable — lastCopied still holds the text */
     }
   }
@@ -970,10 +1038,10 @@ module.exports = class PdfStudioPlugin extends Plugin {
   /* ---------------- navigation ---------------- */
 
   triggerPulse(m, id, pageNumber) {
-    if (this.pulseTimer) clearTimeout(this.pulseTimer);
+    if (this.pulseTimer) window.clearTimeout(this.pulseTimer);
     this.pulse = { id, until: Date.now() + 2000 };
     this.renderPage(m, pageNumber);
-    this.pulseTimer = setTimeout(() => {
+    this.pulseTimer = window.setTimeout(() => {
       this.pulseTimer = null;
       if (this.pulse && this.pulse.id === id) this.pulse = null;
       this.renderPage(m, pageNumber);
@@ -1021,8 +1089,8 @@ module.exports = class PdfStudioPlugin extends Plugin {
     textarea.value = a.note || "";
     const editor = h("div", { cls: "pdf-studio-note-editor", data: { id } }, [
       h("div", { cls: "pdf-studio-note-editor-head" }, [
-        h("span", { cls: "pdf-studio-note-editor-title", html: `${icon("note", 14)}<span>Note · Page ${a.page}</span>` }),
-        h("button", { cls: "pdf-studio-icon-btn", html: icon("close", 14), label: "Close", onClick: () => this.closeNoteEditor(m) })
+        h("span", { cls: "pdf-studio-note-editor-title" }, [createIconEl("note", 14), h("span", { text: `Note · Page ${a.page}` })]),
+        h("button", { cls: "pdf-studio-icon-btn", icon: ["close", 14], label: "Close", onClick: () => this.closeNoteEditor(m) })
       ]),
       h("div", { cls: "pdf-studio-note-editor-quote", text: a.selectedText, style: { "--pdf-studio-color": a.color } }),
       textarea,
@@ -1068,7 +1136,7 @@ module.exports = class PdfStudioPlugin extends Plugin {
   toggleDrawer(m, open, tab) {
     m.drawerOpen = open == null ? !m.drawerOpen : open;
     m.container.classList.toggle("pdf-studio-open", m.drawerOpen);
-    m.ui.pull.innerHTML = icon(m.drawerOpen ? "chevronRight" : "chevronLeft", 14);
+    m.ui.pull.replaceChildren(createIconEl(m.drawerOpen ? "chevronRight" : "chevronLeft", 14));
     m.ui.pull.setAttribute("aria-label", m.drawerOpen ? "Close PDF Studio" : "Open PDF Studio");
     if (tab) this.setTab(m, tab);
   }
@@ -1087,17 +1155,17 @@ module.exports = class PdfStudioPlugin extends Plugin {
     const ui = m.ui;
     ui.pull = h("button", {
       cls: "pdf-studio-pull",
-      html: icon("chevronLeft", 14),
+      icon: ["chevronLeft", 14],
       label: "Open PDF Studio",
       onClick: () => this.toggleDrawer(m)
     });
     ui.pull.addEventListener("mousedown", (e) => e.preventDefault());
 
     // Header: title + undo/redo
-    ui.undoBtn = h("button", { cls: "pdf-studio-icon-btn", html: icon("undo"), label: "Undo (Ctrl+Z)", onClick: () => this.undo() });
-    ui.redoBtn = h("button", { cls: "pdf-studio-icon-btn", html: icon("redo"), label: "Redo (Ctrl+Y)", onClick: () => this.redo() });
+    ui.undoBtn = h("button", { cls: "pdf-studio-icon-btn", icon: ["undo"], label: "Undo (Ctrl+Z)", onClick: () => this.undo() });
+    ui.redoBtn = h("button", { cls: "pdf-studio-icon-btn", icon: ["redo"], label: "Redo (Ctrl+Y)", onClick: () => this.redo() });
     const header = h("div", { cls: "pdf-studio-header" }, [
-      h("div", { cls: "pdf-studio-title", html: `${icon("highlighter", 15)}<span>Kasturi PDF Studio</span>` }),
+      h("div", { cls: "pdf-studio-title" }, [createIconEl("highlighter", 15), h("span", { text: "Kasturi PDF Studio" })]),
       h("div", { cls: "pdf-studio-row" }, [ui.undoBtn, ui.redoBtn])
     ]);
 
@@ -1123,7 +1191,7 @@ module.exports = class PdfStudioPlugin extends Plugin {
     ];
     const modeBar = h("div", { cls: "pdf-studio-modes" });
     for (const [mode, ic, label] of modes) {
-      const btn = h("button", { cls: "pdf-studio-mode", html: icon(ic, 17), label, data: { mode }, onClick: () => this.onModeClick(m, mode) });
+      const btn = h("button", { cls: "pdf-studio-mode", icon: [ic, 17], label, data: { mode }, onClick: () => this.onModeClick(m, mode) });
       ui.modeBtns[mode] = btn;
       modeBar.appendChild(btn);
     }
@@ -1155,7 +1223,7 @@ module.exports = class PdfStudioPlugin extends Plugin {
     ]);
 
     const actionBtn = (ic, text, onClick, extra = "") =>
-      h("button", { cls: `pdf-studio-btn ${extra}`, html: `${icon(ic, 15)}<span>${text}</span>`, onClick });
+      h("button", { cls: `pdf-studio-btn ${extra}`, onClick }, [createIconEl(ic, 15), h("span", { text })]);
     const actions = h("div", { cls: "pdf-studio-actions" }, [
       actionBtn("highlighter", "Highlight selection", () => this.applyAction(m, "highlight"), "is-primary is-wide pdf-studio-act-highlight"),
       actionBtn("underline", "Underline", () => this.applyAction(m, "underline"), "pdf-studio-act-underline"),
@@ -1291,8 +1359,8 @@ module.exports = class PdfStudioPlugin extends Plugin {
           h("div", { cls: "pdf-studio-note-card-head" }, [
             h("span", { cls: "pdf-studio-note-page", text: `Page ${a.page}` }),
             h("span", { cls: "pdf-studio-spacer" }),
-            h("button", { cls: "pdf-studio-icon-btn is-small", html: icon("pencil", 13), label: "Edit note", onClick: () => this.openNoteEditor(m, a.id) }),
-            h("button", { cls: "pdf-studio-icon-btn is-small", html: icon("trash", 13), label: "Delete note", onClick: () => this.saveNote(m, a.id, "") })
+            h("button", { cls: "pdf-studio-icon-btn is-small", icon: ["pencil", 13], label: "Edit note", onClick: () => this.openNoteEditor(m, a.id) }),
+            h("button", { cls: "pdf-studio-icon-btn is-small", icon: ["trash", 13], label: "Delete note", onClick: () => this.saveNote(m, a.id, "") })
           ]),
           h("div", { cls: "pdf-studio-note-quote", text: a.selectedText }),
           h("div", { cls: "pdf-studio-note-body", text: a.note })
@@ -1304,7 +1372,7 @@ module.exports = class PdfStudioPlugin extends Plugin {
   }
 };
 
-class PdfStudioSettingTab extends PluginSettingTab {
+class PdfStudioSettingTab extends obsidian.PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
     this.plugin = plugin;
@@ -1314,11 +1382,10 @@ class PdfStudioSettingTab extends PluginSettingTab {
     const { containerEl } = this;
     containerEl.empty();
 
-    containerEl.createEl("h2", { text: "Kasturi PDF Studio" });
-    containerEl.createEl("p", {
-      cls: "setting-item-description",
-      text: "Zero-reload PDF highlights, underlines, paper modes, and text-anchored notes stored in sidecar plugin data."
-    });
+    new Setting(containerEl)
+      .setName("Annotations and defaults")
+      .setDesc("Zero-reload PDF highlights, underlines, paper modes, and text-anchored notes stored in sidecar data.")
+      .setHeading();
 
     new Setting(containerEl)
       .setName("Default highlight color")
@@ -1341,19 +1408,19 @@ class PdfStudioSettingTab extends PluginSettingTab {
 
     new Setting(containerEl)
       .setName("Default PDF paper mode")
-      .setDesc("Applies CSS filtering strictly to the PDF page canvas without altering annotations.")
+      .setDesc("Apply CSS filtering strictly to the PDF page canvas without altering annotations.")
       .addDropdown((dd) =>
         dd
           .addOption("default", "Default")
-          .addOption("sepia", "Warm Sepia")
-          .addOption("dark", "Dark / Inverted")
+          .addOption("sepia", "Warm sepia")
+          .addOption("dark", "Dark inverted")
           .setValue(this.plugin.settings.paperMode)
           .onChange((val) => this.plugin.setPaper(val))
       );
 
     new Setting(containerEl)
       .setName("Auto-open drawer on PDF load")
-      .setDesc("Automatically slide open the Kasturi PDF Studio drawer whenever opening a PDF.")
+      .setDesc("Automatically slide open the PDF drawer whenever opening a PDF.")
       .addToggle((tg) =>
         tg.setValue(Boolean(this.plugin.settings.autoOpenDrawer)).onChange((val) => {
           this.plugin.settings.autoOpenDrawer = val;
@@ -1381,7 +1448,7 @@ class PdfStudioSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Reset Studio defaults")
+      .setName("Reset defaults")
       .setDesc("Restore default color, opacity, paper mode, and drawer state without deleting saved annotations.")
       .addButton((btn) =>
         btn
@@ -1391,9 +1458,12 @@ class PdfStudioSettingTab extends PluginSettingTab {
             Object.assign(this.plugin.settings, clone(DEFAULT_SETTINGS));
             this.plugin.setPaper(this.plugin.settings.paperMode);
             this.plugin.refreshAll();
-            new Notice("Reset Kasturi PDF Studio settings to defaults");
+            new Notice("Reset settings to defaults");
             this.display();
           })
       );
   }
 }
+
+module.exports = PdfStudioPlugin;
+})();
