@@ -1,0 +1,13 @@
+{
+  "showRibbon": true,
+  "theme": "obsidian",
+  "cssTheme": "Kasturi",
+  "accentColor": "#f5e0dc",
+  "baseFontSize": 15,
+  "enabledCssSnippets": [
+    "kasturi-multi-column",
+    "dev-productivity",
+    "erp-dashboard",
+    "pdf-viewer-fix"
+  ]
+}

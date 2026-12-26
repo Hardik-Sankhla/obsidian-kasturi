@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="logo-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#27222b"/>
+      <stop offset="100%" stop-color="#141115"/>
+    </linearGradient>
+    <linearGradient id="logo-petal" x1="0" y1="-24" x2="0" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffeef1"/>
+      <stop offset="100%" stop-color="#e597a9"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#logo-bg)"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#f5e0dc" stroke-opacity="0.35" stroke-width="1.5"/>
+  <path d="M32 10L52 32L32 54L12 32L32 10Z" fill="#161417" stroke="#f5e0dc" stroke-width="2.2"/>
+  <path d="M32 18L40 34L32 45L24 34L32 18Z" fill="#f5e0dc" fill-opacity="0.16" stroke="#f5e0dc" stroke-width="2"/>
+  <line x1="32" y1="18" x2="32" y2="33" stroke="#e8b878" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="32" cy="34" r="2.6" fill="#f5e0dc"/>
+  <g transform="translate(50, 14) rotate(14) scale(0.32)">
+    <g fill="url(#logo-petal)">
+      <path d="M0 -3 C-6 -10 -11 -19 -6 -25 C-3.5 -27.5 -1 -24 0 -22 C1 -24 3.5 -27.5 6 -25 C11 -19 6 -10 0 -3 Z"/>
+      <path transform="rotate(72)" d="M0 -3 C-6 -10 -11 -19 -6 -25 C-3.5 -27.5 -1 -24 0 -22 C1 -24 3.5 -27.5 6 -25 C11 -19 6 -10 0 -3 Z"/>
+      <path transform="rotate(144)" d="M0 -3 C-6 -10 -11 -19 -6 -25 C-3.5 -27.5 -1 -24 0 -22 C1 -24 3.5 -27.5 6 -25 C11 -19 6 -10 0 -3 Z"/>
+      <path transform="rotate(216)" d="M0 -3 C-6 -10 -11 -19 -6 -25 C-3.5 -27.5 -1 -24 0 -22 C1 -24 3.5 -27.5 6 -25 C11 -19 6 -10 0 -3 Z"/>
+      <path transform="rotate(288)" d="M0 -3 C-6 -10 -11 -19 -6 -25 C-3.5 -27.5 -1 -24 0 -22 C1 -24 3.5 -27.5 6 -25 C11 -19 6 -10 0 -3 Z"/>
+    </g>
+    <circle cx="0" cy="0" r="3.4" fill="#e8b878"/>
+  </g>
+</svg>

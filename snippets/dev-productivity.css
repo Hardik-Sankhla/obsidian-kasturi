@@ -1,0 +1,759 @@
+/* ==========================================================================
+   Kasturi 🌸 — Official Obsidian Theme
+   Made with ❤️ & 🌸 by Hardik Sankhla (https://github.com/Hardik-Sankhla)
+   Editorial Typography, Headings & Developer Reading Tokens
+   ========================================================================== */
+body {
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 14px;
+  --space-lg: 20px;
+  --space-xl: 28px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+}
+
+/* ============================================================
+   Universal Semantic Notebook Theme (Theme & Mode Adaptive)
+   ============================================================ */
+
+/* Elevated Document Card (Both Live Preview & Reading View) */
+.markdown-preview-view:not(.erp-dashboard) .markdown-preview-sizer,
+.markdown-source-view.mod-cm6:not(.erp-dashboard) .cm-sizer {
+  max-width: 100% !important;
+  width: calc(100% - 20px) !important;
+  margin: var(--space-sm) auto var(--space-lg) auto !important;
+  padding: var(--space-lg) var(--space-xl) !important;
+  background-color: var(--background-primary-alt, var(--background-secondary));
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-lg) !important;
+}
+
+/* Clean Color-Psychology Heading Hierarchy (No Boxy Headings, No Canvas Clutter) */
+.markdown-preview-view:not(.erp-dashboard) .inline-title,
+.markdown-source-view.mod-cm6:not(.erp-dashboard) .inline-title {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid rgba(var(--color-accent-rgb, 99, 102, 241), 0.35) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 0 var(--space-sm) 0 !important;
+  margin-bottom: var(--space-md) !important;
+  color: var(--text-normal) !important;
+  font-size: 1.9em !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* Keep Canvas nodes clean without nested document-card boxes */
+.canvas-node .markdown-preview-sizer,
+.canvas-node .cm-sizer {
+  margin: 0 !important;
+  padding: var(--space-sm) var(--space-md) !important;
+  width: 100% !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.markdown-rendered:not(.erp-dashboard),
+.cm-s-obsidian .cm-line {
+  color: var(--text-normal);
+  line-height: 1.65;
+}
+
+/* H1: Calm Focus Blue / Indigo */
+.markdown-rendered:not(.erp-dashboard) h1,
+.cm-s-obsidian .HyperMD-header-1,
+.cm-s-obsidian .cm-header-1 {
+  background: none !important;
+  -webkit-text-fill-color: unset !important;
+  color: var(--color-blue, #60a5fa) !important;
+  font-size: 1.65em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  border: none !important;
+  border-bottom: 1px solid rgba(var(--color-blue-rgb, 59, 130, 246), 0.25) !important;
+  padding: 0 0 var(--space-xs) 0 !important;
+  margin: var(--space-md) 0 var(--space-sm) 0 !important;
+}
+
+/* H2: Balanced Growth Teal / Emerald */
+.markdown-rendered:not(.erp-dashboard) h2,
+.cm-s-obsidian .HyperMD-header-2,
+.cm-s-obsidian .cm-header-2 {
+  background: none !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(var(--color-green-rgb, 16, 185, 129), 0.22) !important;
+  border-radius: 0 !important;
+  padding: 0 0 var(--space-xs) 0 !important;
+  margin: var(--space-lg) 0 var(--space-sm) 0 !important;
+  color: var(--color-green, #34d399) !important;
+  font-size: 1.28em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* H3: Creative Depth Soft Violet */
+.markdown-rendered:not(.erp-dashboard) h3,
+.cm-s-obsidian .HyperMD-header-3,
+.cm-s-obsidian .cm-header-3 {
+  color: var(--color-purple, #a78bfa) !important;
+  font-size: 1.08em;
+  font-weight: 600;
+  margin: var(--space-md) 0 var(--space-xs) 0 !important;
+}
+
+/* H4-H6: Calm Neutral Slate */
+.markdown-rendered:not(.erp-dashboard) h4,
+.markdown-rendered:not(.erp-dashboard) h5,
+.markdown-rendered:not(.erp-dashboard) h6,
+.cm-s-obsidian .HyperMD-header-4,
+.cm-s-obsidian .HyperMD-header-5,
+.cm-s-obsidian .HyperMD-header-6 {
+  color: var(--text-muted) !important;
+  font-size: 0.9em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Bold, Italic, Highlight */
+.markdown-rendered strong,
+.cm-s-obsidian .cm-strong {
+  color: var(--text-normal);
+  font-weight: 700;
+}
+
+.markdown-rendered em,
+.cm-s-obsidian .cm-em {
+  color: var(--text-muted);
+}
+
+.markdown-rendered mark,
+.cm-s-obsidian .cm-highlight {
+  background-color: rgba(var(--color-accent-rgb, 99, 102, 241), 0.22) !important;
+  color: var(--text-normal) !important;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* Links & Semantic Tag Pills */
+.markdown-rendered a.internal-link,
+.cm-s-obsidian .cm-hmd-internal-link {
+  color: var(--link-color, var(--interactive-accent)) !important;
+  text-decoration: none;
+}
+
+.markdown-rendered a.internal-link:hover {
+  color: var(--link-color-hover, var(--interactive-accent-hover)) !important;
+  text-decoration: underline;
+}
+
+.markdown-rendered a.external-link,
+.cm-s-obsidian .cm-url {
+  color: var(--link-external-color, var(--color-cyan, #06b6d4)) !important;
+}
+
+a.tag,
+.cm-s-obsidian .cm-hashtag {
+  background-color: rgba(var(--color-accent-rgb, 99, 102, 241), 0.14) !important;
+  color: var(--interactive-accent) !important;
+  border: 1px solid rgba(var(--color-accent-rgb, 99, 102, 241), 0.28);
+  border-radius: var(--radius-sm);
+  padding: 1px 7px;
+  font-family: var(--font-monospace);
+  font-size: 0.8em;
+  font-weight: 500;
+  text-decoration: none !important;
+}
+
+/* Properties Card */
+.metadata-container {
+  background-color: var(--background-secondary) !important;
+  border: 1px solid var(--background-modifier-border) !important;
+  border-radius: var(--radius-lg) !important;
+  padding: var(--space-sm) var(--space-md) !important;
+  margin-bottom: var(--space-lg) !important;
+}
+
+/* Inline Code & Code Blocks */
+.markdown-rendered code:not(pre > code),
+.cm-s-obsidian .cm-inline-code {
+  background-color: var(--background-secondary) !important;
+  color: var(--text-normal) !important;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 5px;
+  padding: 0.1em 0.38em;
+  font-size: 0.88em;
+}
+
+.markdown-rendered pre,
+.cm-s-obsidian .HyperMD-codeblock {
+  font-variant-ligatures: contextual;
+  background-color: var(--background-secondary) !important;
+}
+
+.markdown-rendered pre {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--background-modifier-border);
+}
+
+.markdown-rendered pre code {
+  white-space: pre;
+  overflow-x: auto;
+  display: block;
+}
+
+/* Blockquotes (Both Modes — Symmetrical Alignment) */
+.markdown-rendered blockquote {
+  border: 1px solid var(--background-modifier-border);
+  border-left: 3px solid var(--interactive-accent) !important;
+  background-color: var(--background-secondary) !important;
+  padding: var(--space-sm) var(--space-md) !important;
+  border-radius: var(--radius-md);
+}
+
+.markdown-rendered blockquote > p {
+  margin: 2px 0 !important;
+}
+
+.cm-s-obsidian .HyperMD-quote {
+  border-left: 3px solid var(--interactive-accent) !important;
+  background-color: var(--background-secondary) !important;
+  text-indent: 0 !important;
+  padding-left: var(--space-lg) !important;
+  padding-inline-start: var(--space-lg) !important;
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+}
+
+.cm-s-obsidian .HyperMD-quote:not(.cm-active) .cm-formatting-quote {
+  display: inline-block !important;
+  width: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Semantic Callouts */
+.callout {
+  border-radius: var(--radius-lg) !important;
+  border: 1px solid var(--background-modifier-border) !important;
+  background-color: var(--background-secondary) !important;
+}
+
+.markdown-rendered:not(.erp-dashboard) .callout[data-callout="info"],
+.markdown-rendered:not(.erp-dashboard) .callout[data-callout="note"] {
+  border-left: 3px solid var(--color-blue, #3b82f6) !important;
+  background-color: rgba(var(--color-blue-rgb, 59, 130, 246), 0.08) !important;
+}
+
+.markdown-rendered:not(.erp-dashboard) .callout[data-callout="tip"],
+.markdown-rendered:not(.erp-dashboard) .callout[data-callout="success"] {
+  border-left: 3px solid var(--color-green, #10b981) !important;
+  background-color: rgba(var(--color-green-rgb, 16, 185, 129), 0.08) !important;
+}
+
+.markdown-rendered:not(.erp-dashboard) .callout[data-callout="warning"] {
+  border-left: 3px solid var(--color-orange, #f59e0b) !important;
+  background-color: rgba(var(--color-orange-rgb, 245, 158, 11), 0.08) !important;
+}
+
+.markdown-rendered:not(.erp-dashboard) .callout[data-callout="danger"],
+.markdown-rendered:not(.erp-dashboard) .callout[data-callout="bug"] {
+  border-left: 3px solid var(--color-red, #ef4444) !important;
+  background-color: rgba(var(--color-red-rgb, 239, 68, 68), 0.08) !important;
+}
+
+.markdown-rendered:not(.erp-dashboard) .callout[data-callout="example"],
+.markdown-rendered:not(.erp-dashboard) .callout[data-callout="abstract"] {
+  border-left: 3px solid var(--color-purple, #8b5cf6) !important;
+  background-color: rgba(var(--color-purple-rgb, 139, 92, 246), 0.08) !important;
+}
+
+/* Bento Cards for Lists & Timelines */
+.markdown-rendered:not(.erp-dashboard) ul.contains-task-list,
+.markdown-preview-section > div > ul:not(.contains-task-list) {
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-sm) var(--space-md) var(--space-sm) calc(var(--space-xl) + 4px) !important;
+  margin: var(--space-sm) 0 var(--space-md) 0;
+}
+
+.markdown-rendered:not(.erp-dashboard) ol {
+  border-left: 2px solid rgba(var(--color-accent-rgb, 99, 102, 241), 0.35);
+  padding-left: 22px !important;
+  margin: var(--space-md) 0 var(--space-lg) var(--space-xs);
+}
+
+input[type="checkbox"].task-list-item-checkbox {
+  border-radius: 4px;
+  border-color: var(--text-faint);
+}
+
+input[type="checkbox"].task-list-item-checkbox:checked {
+  background-color: var(--color-green, #10b981) !important;
+  border-color: var(--color-green, #10b981) !important;
+}
+
+.markdown-preview-view ul > li.task-list-item.is-checked {
+  opacity: 0.55;
+}
+
+/* Tables, Mermaid, Footnotes, Kbd, Dividers */
+.markdown-rendered:not(.erp-dashboard) table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-secondary);
+  margin: var(--space-md) 0;
+}
+
+.markdown-rendered:not(.erp-dashboard) thead th {
+  background-color: var(--background-secondary-alt, var(--background-secondary));
+  color: var(--text-muted);
+  font-size: 0.76em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 9px 12px;
+}
+
+.markdown-rendered:not(.erp-dashboard) tbody td {
+  padding: 8px 12px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.markdown-rendered .mermaid {
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  margin: var(--space-md) 0;
+  text-align: center;
+}
+
+.markdown-rendered .footnotes {
+  margin-top: var(--space-lg);
+  padding: var(--space-md) var(--space-md);
+  border-radius: var(--radius-lg);
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  font-size: 0.88em;
+  color: var(--text-muted);
+}
+
+.markdown-rendered img {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--background-modifier-border);
+}
+
+kbd {
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 0.84em;
+  font-family: var(--font-monospace);
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-secondary);
+  color: var(--text-normal);
+}
+
+.markdown-rendered hr {
+  border: none;
+  height: 1px;
+  background-color: var(--background-modifier-border);
+  margin: var(--space-lg) 0;
+}
+
+/* === Clean Multi-Column Bento Cards (No Double Borders + Crisp Spacing) === */
+.callout[data-callout="multi-column"] {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: var(--space-md) 0 !important;
+}
+
+.callout[data-callout="multi-column"] > .callout-content {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)) !important;
+  gap: var(--space-md) !important;
+  width: 100% !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+.callout[data-callout="multi-column"] > .callout-content > * {
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+@media (max-width: 640px) {
+  .callout[data-callout="multi-column"] > .callout-content {
+    grid-template-columns: 1fr !important;
+  }
+  .callout[data-callout="multi-column"] .callout {
+    height: auto !important;
+  }
+}
+
+.callout[data-callout="multi-column"] > .callout-content > blockquote {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.callout[data-callout="multi-column"] .callout {
+  margin: 0 !important;
+  height: 100%;
+}
+
+.callout[data-callout="multi-column"] .callout > .callout-content {
+  padding: var(--space-md) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: var(--space-sm) !important;
+}
+
+.callout[data-callout="multi-column"] .callout .callout {
+  height: auto !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+.callout[data-callout="multi-column"] .callout > .callout-content > ul,
+.callout[data-callout="multi-column"] .callout > .callout-content > p {
+  margin: 0 !important;
+}
+
+/* === Additional Semantic Callouts & Creative Polish === */
+.markdown-rendered:not(.erp-dashboard) .callout[data-callout="question"],
+.markdown-rendered:not(.erp-dashboard) .callout[data-callout="faq"] {
+  border-left: 3px solid var(--color-cyan, #06b6d4) !important;
+  background-color: rgba(var(--color-cyan-rgb, 6, 182, 212), 0.08) !important;
+}
+
+.markdown-rendered:not(.erp-dashboard) .callout[data-callout="quote"],
+.markdown-rendered:not(.erp-dashboard) .callout[data-callout="cite"] {
+  border-left: 3px solid var(--text-muted) !important;
+  background-color: var(--background-secondary) !important;
+}
+
+.markdown-rendered:not(.erp-dashboard) .callout[data-callout="todo"] {
+  border-left: 3px solid var(--color-yellow, #eab308) !important;
+  background-color: rgba(var(--color-yellow-rgb, 234, 179, 8), 0.08) !important;
+}
+
+/* Clean interactive hover on Kanban / Note badges */
+.markdown-rendered:not(.erp-dashboard) a.tag {
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.markdown-rendered:not(.erp-dashboard) a.tag:hover {
+  transform: translateY(-1px);
+  background-color: rgba(var(--color-accent-rgb, 99, 102, 241), 0.24) !important;
+}
+
+/* === Semantic Progress Bars & Inline Status Badges === */
+.markdown-rendered progress {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-secondary);
+}
+
+.markdown-rendered progress::-webkit-progress-bar {
+  background-color: var(--background-secondary);
+}
+
+.markdown-rendered progress::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--interactive-accent), var(--color-green, #10b981));
+  border-radius: 999px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-monospace);
+  font-size: 0.75em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background-color: rgba(var(--color-accent-rgb, 99, 102, 241), 0.14);
+  color: var(--interactive-accent);
+}
+
+.badge.green  { background-color: rgba(var(--color-green-rgb, 16, 185, 129), 0.14); color: var(--color-green, #10b981); }
+.badge.blue   { background-color: rgba(var(--color-blue-rgb, 59, 130, 246), 0.14); color: var(--color-blue, #3b82f6); }
+.badge.amber  { background-color: rgba(var(--color-orange-rgb, 245, 158, 11), 0.14); color: var(--color-orange, #f59e0b); }
+.badge.red    { background-color: rgba(var(--color-red-rgb, 239, 68, 68), 0.14); color: var(--color-red, #ef4444); }
+.badge.purple { background-color: rgba(var(--color-purple-rgb, 139, 92, 246), 0.14); color: var(--color-purple, #8b5cf6); }
+
+/* === Creative Engineering Dot-Grid Canvas + Toggle Cards + Spec Grids === */
+
+
+
+/* Sleek Interactive <details> Toggle Cards */
+.markdown-rendered details {
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-left: 3px solid var(--interactive-accent);
+  border-radius: var(--radius-lg);
+  padding: var(--space-sm) var(--space-md);
+  margin: var(--space-md) 0;
+  transition: border-color 0.15s ease;
+}
+
+.markdown-rendered details[open] {
+  padding-bottom: var(--space-md);
+}
+
+.markdown-rendered details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-normal);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.markdown-rendered details > summary::after {
+  content: "+";
+  font-family: var(--font-monospace);
+  color: var(--interactive-accent);
+  font-weight: 700;
+}
+
+.markdown-rendered details[open] > summary::after {
+  content: "−";
+}
+
+/* Key-Value Spec Grid (.spec-grid) */
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+
+.spec-item {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+}
+
+.spec-label {
+  font-size: 0.72em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.spec-val {
+  font-family: var(--font-monospace);
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--text-normal);
+  margin-top: 2px;
+}
+
+/* === Terminal Window Box, Horizontal Flow Steps & Pros/Cons Callouts === */
+
+/* Terminal Window Box (.terminal-box) */
+.terminal-box {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-secondary);
+  overflow: hidden;
+  margin: var(--space-md) 0;
+}
+
+.terminal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--background-secondary-alt, var(--background-secondary));
+  border-bottom: 1px solid var(--background-modifier-border);
+  font-family: var(--font-monospace);
+  font-size: 0.78em;
+  color: var(--text-muted);
+}
+
+.terminal-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.terminal-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.terminal-dots span:nth-child(1) { background-color: var(--color-red, #ef4444); }
+.terminal-dots span:nth-child(2) { background-color: var(--color-orange, #f59e0b); }
+.terminal-dots span:nth-child(3) { background-color: var(--color-green, #10b981); }
+
+.terminal-body {
+  padding: var(--space-md);
+  font-family: var(--font-monospace);
+  font-size: 0.86em;
+  color: var(--text-normal);
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+/* Horizontal Pipeline Flow Steps (.flow-steps) */
+.flow-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+
+.flow-step {
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-top: 2px solid var(--interactive-accent);
+}
+
+.flow-num {
+  font-family: var(--font-monospace);
+  font-size: 0.72em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--interactive-accent);
+}
+
+.flow-title {
+  font-weight: 600;
+  color: var(--text-normal);
+  margin: 4px 0 2px 0;
+  font-size: 0.94em;
+}
+
+.flow-desc {
+  font-size: 0.82em;
+  color: var(--text-muted);
+}
+
+/* Pros & Cons Semantic Callouts */
+.markdown-rendered:not(.erp-dashboard) .callout[data-callout="pros"] {
+  border-left: 3px solid var(--color-green, #10b981) !important;
+  background-color: rgba(var(--color-green-rgb, 16, 185, 129), 0.08) !important;
+}
+
+.markdown-rendered:not(.erp-dashboard) .callout[data-callout="cons"] {
+  border-left: 3px solid var(--color-red, #ef4444) !important;
+  background-color: rgba(var(--color-red-rgb, 239, 68, 68), 0.08) !important;
+}
+
+/* === True Split-Pane Responsiveness for All Notebooks === */
+.markdown-preview-view:not(.erp-dashboard),
+.markdown-source-view.mod-cm6:not(.erp-dashboard) {
+  container-type: inline-size;
+}
+
+.markdown-rendered:not(.erp-dashboard) table,
+.markdown-rendered:not(.erp-dashboard) pre,
+.markdown-rendered:not(.erp-dashboard) .mermaid {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  box-sizing: border-box !important;
+}
+
+.markdown-rendered code:not(pre > code),
+.cm-s-obsidian .cm-inline-code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+
+@container (max-width: 620px) {
+  .markdown-preview-view:not(.erp-dashboard) .markdown-preview-sizer,
+  .markdown-source-view.mod-cm6:not(.erp-dashboard) .cm-sizer {
+    padding: var(--space-md) var(--space-md) !important;
+    width: calc(100% - 12px) !important;
+  }
+  .callout[data-callout="multi-column"] > .callout-content {
+    grid-template-columns: 1fr !important;
+  }
+  .callout[data-callout="multi-column"] .callout {
+    height: auto !important;
+  }
+  .spec-grid,
+  .flow-steps {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* === Subtle Translucent Heading Boxes (Notes only, excluded from Canvas) === */
+.markdown-preview-view:not(.erp-dashboard) .inline-title,
+.markdown-source-view.mod-cm6:not(.erp-dashboard) .inline-title {
+  background-color: rgba(var(--color-accent-rgb, 99, 102, 241), 0.04) !important;
+  border: 1px solid rgba(var(--color-accent-rgb, 99, 102, 241), 0.12) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 10px 16px !important;
+}
+
+.markdown-rendered:not(.erp-dashboard) h1,
+.cm-s-obsidian .HyperMD-header-1 {
+  background-color: rgba(var(--color-blue-rgb, 59, 130, 246), 0.035) !important;
+  border: 1px solid rgba(var(--color-blue-rgb, 59, 130, 246), 0.11) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 7px 14px !important;
+}
+
+.markdown-rendered:not(.erp-dashboard) h2,
+.cm-s-obsidian .HyperMD-header-2 {
+  background-color: rgba(var(--color-green-rgb, 16, 185, 129), 0.03) !important;
+  border: 1px solid rgba(var(--color-green-rgb, 16, 185, 129), 0.10) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 6px 14px !important;
+}
+
+.canvas-node .inline-title,
+.canvas-node h1,
+.canvas-node h2 {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 0 4px 0 !important;
+}
+
+/* === Crisp Visible Canvas Connecting Lines & Arrows === */
+.canvas-wrapper .canvas-edge-path {
+  stroke-width: 2.5px !important;
+  stroke-opacity: 0.85 !important;
+}
+
+.canvas-wrapper .canvas-edge-arrow {
+  fill-opacity: 0.9 !important;
+}
+
+.canvas-wrapper .canvas-edge-label {
+  background-color: var(--background-primary) !important;
+  border: 1px solid var(--background-modifier-border) !important;
+  border-radius: 6px !important;
+  padding: 2px 8px !important;
+  color: var(--text-normal) !important;
+  font-size: 0.8em !important;
+}

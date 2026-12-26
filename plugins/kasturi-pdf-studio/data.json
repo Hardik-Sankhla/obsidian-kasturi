@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "settings": {
+    "color": "#ffd000",
+    "opacity": 0.4,
+    "paperMode": "sepia",
+    "autoOpenDrawer": false,
+    "recentColors": [
+      "#ffd000",
+      "#0bb57d",
+      "#2f7cf6"
+    ]
+  },
+  "annotations": {}
+}

@@ -1,0 +1,330 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" fill="none">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1280" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141115"/>
+      <stop offset="52%" stop-color="#18151b"/>
+      <stop offset="100%" stop-color="#1d1820"/>
+    </linearGradient>
+    <radialGradient id="glow-rose" cx="28%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#f5e0dc" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#b4506a" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#141115" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-amber" cx="84%" cy="54%" r="42%">
+      <stop offset="0%" stop-color="#e8b878" stop-opacity="0.13"/>
+      <stop offset="60%" stop-color="#f5e0dc" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#1d1820" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="border-grad" x1="0" y1="0" x2="1280" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f5e0dc" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#3a323f" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#e8b878" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="title-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf4f2"/>
+      <stop offset="100%" stop-color="#f5e0dc"/>
+    </linearGradient>
+    <linearGradient id="emblem-bg" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#27222b"/>
+      <stop offset="100%" stop-color="#18151b"/>
+    </linearGradient>
+    <linearGradient id="sakura-petal-grad" x1="0" y1="-26" x2="0" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffeef1"/>
+      <stop offset="58%" stop-color="#f6ccd5"/>
+      <stop offset="100%" stop-color="#d48195"/>
+    </linearGradient>
+    <pattern id="dot-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="1.05" fill="#f5e0dc" fill-opacity="0.09"/>
+    </pattern>
+    <clipPath id="banner-clip">
+      <rect width="1280" height="400" rx="22"/>
+    </clipPath>
+
+    <!-- Reusable True 5-Petal Notched Sakura Blossom -->
+    <g id="sakura-blossom">
+      <g fill="url(#sakura-petal-grad)" stroke="#f5e0dc" stroke-opacity="0.35" stroke-width="0.6">
+        <path d="M0 -3 C-6 -10 -11 -19 -6 -25 C-3.5 -27.5 -1 -24 0 -22 C1 -24 3.5 -27.5 6 -25 C11 -19 6 -10 0 -3 Z"/>
+        <path transform="rotate(72)" d="M0 -3 C-6 -10 -11 -19 -6 -25 C-3.5 -27.5 -1 -24 0 -22 C1 -24 3.5 -27.5 6 -25 C11 -19 6 -10 0 -3 Z"/>
+        <path transform="rotate(144)" d="M0 -3 C-6 -10 -11 -19 -6 -25 C-3.5 -27.5 -1 -24 0 -22 C1 -24 3.5 -27.5 6 -25 C11 -19 6 -10 0 -3 Z"/>
+        <path transform="rotate(216)" d="M0 -3 C-6 -10 -11 -19 -6 -25 C-3.5 -27.5 -1 -24 0 -22 C1 -24 3.5 -27.5 6 -25 C11 -19 6 -10 0 -3 Z"/>
+        <path transform="rotate(288)" d="M0 -3 C-6 -10 -11 -19 -6 -25 C-3.5 -27.5 -1 -24 0 -22 C1 -24 3.5 -27.5 6 -25 C11 -19 6 -10 0 -3 Z"/>
+      </g>
+      <circle cx="0" cy="0" r="4.2" fill="#9c3f58" fill-opacity="0.65"/>
+      <g stroke="#e8b878" stroke-width="0.9" stroke-linecap="round" opacity="0.9">
+        <line x1="0" y1="0" x2="0" y2="-8.5"/>
+        <line x1="0" y1="0" x2="7.5" y2="-3"/>
+        <line x1="0" y1="0" x2="5" y2="6.8"/>
+        <line x1="0" y1="0" x2="-5" y2="6.8"/>
+        <line x1="0" y1="0" x2="-7.5" y2="-3"/>
+      </g>
+      <g fill="#e8b878">
+        <circle cx="0" cy="-9" r="1.2"/>
+        <circle cx="8" cy="-3.2" r="1.2"/>
+        <circle cx="5.2" cy="7.2" r="1.2"/>
+        <circle cx="-5.2" cy="7.2" r="1.2"/>
+        <circle cx="-8" cy="-3.2" r="1.2"/>
+      </g>
+      <circle cx="0" cy="0" r="2.2" fill="#f5e0dc"/>
+    </g>
+
+    <!-- Single Notched Falling Petal -->
+    <path id="sakura-petal" d="M0 0 C-3.5 -4 -6 -9 -3 -13 C-1.5 -14.5 -0.4 -12.5 0 -11.4 C0.4 -12.5 1.5 -14.5 3 -13 C6 -9 3.5 -4 0 0 Z" fill="url(#sakura-petal-grad)"/>
+  </defs>
+
+  <g clip-path="url(#banner-clip)">
+    <!-- Canvas & Atmospheric Lighting -->
+    <rect width="1280" height="400" fill="url(#bg-grad)"/>
+    <rect width="1280" height="400" fill="url(#dot-grid)"/>
+    <rect width="1280" height="400" fill="url(#glow-rose)"/>
+    <rect width="1280" height="400" fill="url(#glow-amber)"/>
+
+    <!-- Prominent Sweeping Cherry Blossom Branches & Blossoms -->
+    <!-- 1. Hero Top-Center Flowering Branch (cleanly inside open x=535..765 gap) -->
+    <g>
+      <path d="M744 -6 C722 28 692 54 646 72 C614 84 584 94 548 92" stroke="#856068" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M688 46 C666 26 642 18 614 20" stroke="#856068" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M652 70 C674 88 702 104 726 112" stroke="#856068" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Pink Flower Buds -->
+      <path d="M554 90 C548 84 541 85 538 91 C544 95 550 94 554 90 Z" fill="#f3b6c4" opacity="0.9"/>
+      <path d="M618 18 C612 12 606 14 605 20 C610 23 615 22 618 18 Z" fill="#f3b6c4" opacity="0.88"/>
+      <!-- Hero Blossoms -->
+      <use href="#sakura-blossom" transform="translate(696, 60) rotate(12) scale(1.06)" opacity="0.95"/>
+      <use href="#sakura-blossom" transform="translate(612, 46) rotate(-18) scale(0.76)" opacity="0.9"/>
+      <use href="#sakura-blossom" transform="translate(730, 114) rotate(32) scale(0.62)" opacity="0.86"/>
+      <!-- Falling Blossoms / Petals along the Canvas Canyon -->
+      <use href="#sakura-petal" transform="translate(656, 128) rotate(36) scale(1.1)" opacity="0.72"/>
+      <use href="#sakura-petal" transform="translate(744, 194) rotate(-28) scale(1.0)" opacity="0.62"/>
+      <use href="#sakura-petal" transform="translate(722, 266) rotate(48) scale(1.15)" opacity="0.65"/>
+      <use href="#sakura-petal" transform="translate(742, 344) rotate(-16) scale(1.2)" opacity="0.7"/>
+      <use href="#sakura-petal" transform="translate(674, 366) rotate(62) scale(1.05)" opacity="0.58"/>
+    </g>
+
+    <!-- 2. Top-Right Corner Branch Framing Mockup -->
+    <g>
+      <path d="M1284 18 C1248 26 1216 32 1178 30" stroke="#856068" stroke-width="2.2" stroke-linecap="round"/>
+      <use href="#sakura-blossom" transform="translate(1254, 26) rotate(22) scale(0.78)" opacity="0.92"/>
+      <use href="#sakura-blossom" transform="translate(1204, 22) rotate(-12) scale(0.5)" opacity="0.82"/>
+    </g>
+
+    <!-- 3. Bottom-Left Botanical Branch Accent (below emblem & left edge) -->
+    <g>
+      <path d="M-4 328 C28 342 54 360 94 378" stroke="#856068" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M36 350 C48 338 64 334 78 338" stroke="#856068" stroke-width="1.5" stroke-linecap="round"/>
+      <use href="#sakura-blossom" transform="translate(36, 354) rotate(-24) scale(0.84)" opacity="0.9"/>
+      <use href="#sakura-blossom" transform="translate(96, 376) rotate(18) scale(0.56)" opacity="0.84"/>
+      <use href="#sakura-petal" transform="translate(24, 272) rotate(-42) scale(1.0)" opacity="0.52"/>
+      <use href="#sakura-petal" transform="translate(152, 368) rotate(32) scale(1.0)" opacity="0.56"/>
+    </g>
+
+    <!-- LEFT SECTION: Brand Emblem, Wordmark, Value Prop & Feature Pills -->
+    <g transform="translate(56, 78)">
+      <!-- Glass-Beveled Kasturi Logo Card -->
+      <rect width="124" height="124" rx="26" fill="url(#emblem-bg)" stroke="#f5e0dc" stroke-opacity="0.38" stroke-width="1.75"/>
+      <rect x="6" y="6" width="112" height="112" rx="21" stroke="#f5e0dc" stroke-opacity="0.08" stroke-width="1"/>
+      <path d="M62 21L101 62L62 103L23 62L62 21Z" fill="#141115" stroke="#f5e0dc" stroke-width="3"/>
+      <path d="M62 36L76 66L62 88L48 66L62 36Z" fill="#f5e0dc" fill-opacity="0.16" stroke="#f5e0dc" stroke-width="2.5"/>
+      <line x1="62" y1="36" x2="62" y2="63" stroke="#e8b878" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="62" cy="65" r="4" fill="#f5e0dc"/>
+      <!-- Corner Sakura Blossom Accent on Emblem -->
+      <use href="#sakura-blossom" transform="translate(106, 18) rotate(14) scale(0.44)" opacity="0.95"/>
+    </g>
+
+    <!-- Eyebrow Pill -->
+    <g transform="translate(206, 56)">
+      <rect width="286" height="24" rx="12" fill="#211d24" stroke="#f5e0dc" stroke-opacity="0.28"/>
+      <circle cx="14" cy="12" r="3" fill="#f5e0dc"/>
+      <text x="25" y="15.8" fill="#f5e0dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.4" font-weight="700" letter-spacing="0.4">KASTURI 🌸 — OFFICIAL OBSIDIAN THEME</text>
+    </g>
+
+    <!-- Main Title + Version Pill -->
+    <text x="204" y="150" fill="url(#title-grad)" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Inter, sans-serif" font-size="68" font-weight="800" letter-spacing="-1">Kasturi</text>
+    <g transform="translate(464, 111)">
+      <rect width="62" height="26" rx="8" fill="#f5e0dc" fill-opacity="0.14" stroke="#f5e0dc" stroke-opacity="0.35"/>
+      <text x="31" y="17.5" text-anchor="middle" fill="#f5e0dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700">v1.0</text>
+    </g>
+
+    <!-- Tagline + Owner Attribution -->
+    <text x="206" y="186" fill="#dcd4d6" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Inter, sans-serif" font-size="19" font-weight="400">Warm precision for deep reading, research &amp; Bento workspaces.</text>
+    <text x="206" y="214" fill="#f5e0dc" fill-opacity="0.92" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="600">Made with ❤️ &amp; 🌸 by Hardik Sankhla · https://github.com/Hardik-Sankhla</text>
+
+    <!-- Feature & Palette Pills -->
+    <g transform="translate(56, 238)">
+      <!-- Row 1: Flavor Swatch Pills -->
+      <g transform="translate(0, 0)">
+        <rect width="142" height="32" rx="16" fill="#211d25" stroke="#3b3340"/>
+        <circle cx="18" cy="16" r="6" fill="#f5e0dc"/>
+        <text x="32" y="20.5" fill="#ede7e4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600">Dusk #f5e0dc</text>
+      </g>
+      <g transform="translate(154, 0)">
+        <rect width="156" height="32" rx="16" fill="#211d25" stroke="#3b3340"/>
+        <circle cx="18" cy="16" r="6" fill="#b4506a"/>
+        <text x="32" y="20.5" fill="#ede7e4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600">Vellum #b4506a</text>
+      </g>
+      <g transform="translate(322, 0)">
+        <rect width="164" height="32" rx="16" fill="#211d25" stroke="#3b3340"/>
+        <circle cx="18" cy="16" r="6" fill="#e8b878"/>
+        <text x="32" y="20.5" fill="#ede7e4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600">Saffron #e8b878</text>
+      </g>
+      <g transform="translate(498, 0)">
+        <rect width="120" height="32" rx="16" fill="#211d25" stroke="#3b3340"/>
+        <circle cx="18" cy="16" r="6" fill="#9ec49f"/>
+        <text x="32" y="20.5" fill="#ede7e4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600">4 Flavors</text>
+      </g>
+
+      <!-- Row 2: Highlighted Capability Pills -->
+      <g transform="translate(0, 44)">
+        <rect width="204" height="34" rx="17" fill="#f5e0dc"/>
+        <text x="102" y="21.5" text-anchor="middle" fill="#161417" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Inter, sans-serif" font-size="13" font-weight="700">Zero-Reload PDF Studio</text>
+      </g>
+      <g transform="translate(216, 44)">
+        <rect width="212" height="34" rx="17" fill="#211d25" stroke="#f5e0dc" stroke-opacity="0.34"/>
+        <text x="106" y="21.5" text-anchor="middle" fill="#f5e0dc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Inter, sans-serif" font-size="13" font-weight="600">Bento · Kanban · Terminals</text>
+      </g>
+      <g transform="translate(440, 44)">
+        <rect width="216" height="34" rx="17" fill="#211d25" stroke="#f5c6d5" stroke-opacity="0.45"/>
+        <use href="#sakura-blossom" transform="translate(22, 17) scale(0.32)"/>
+        <text x="38" y="21.5" fill="#f5d5dd" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Inter, sans-serif" font-size="13" font-weight="600">Sakura Notebook Modes</text>
+      </g>
+    </g>
+
+    <!-- RIGHT SECTION: Stylized Obsidian + Kasturi PDF Studio + Flavor Preview Stack -->
+    <g transform="translate(772, 46)">
+      <!-- Main Mockup Window -->
+      <rect width="452" height="308" rx="16" fill="#1a171d" stroke="#3a3240" stroke-width="1.5"/>
+
+      <!-- Window Header Bar -->
+      <path d="M0 16C0 7.163 7.163 0 16 0H436C444.837 0 452 7.163 452 16V34H0V16Z" fill="#141117"/>
+      <line x1="0" y1="34" x2="452" y2="34" stroke="#322c37" stroke-width="1"/>
+      <circle cx="18" cy="17" r="4.5" fill="#e08279"/>
+      <circle cx="33" cy="17" r="4.5" fill="#e8b878"/>
+      <circle cx="48" cy="17" r="4.5" fill="#9ec49f"/>
+
+      <!-- Tabs inside Mockup -->
+      <rect x="70" y="6" width="110" height="28" rx="6" fill="#1d1a1f"/>
+      <rect x="70" y="6" width="110" height="2.2" rx="1" fill="#f5e0dc"/>
+      <text x="125" y="23.5" text-anchor="middle" fill="#f5e0dc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="600">ML-Systems.pdf</text>
+
+      <rect x="188" y="8" width="98" height="24" rx="6" fill="#161417"/>
+      <text x="237" y="23.5" text-anchor="middle" fill="#b5abb0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11">Dashboard.md</text>
+
+      <!-- 4 Mini Flavor Swatch Strip -->
+      <g transform="translate(324, 9)">
+        <rect x="0" y="0" width="24" height="16" rx="4" fill="#161417" stroke="#f5e0dc" stroke-width="1.4"/>
+        <circle cx="12" cy="8" r="3" fill="#f5e0dc"/>
+        <rect x="30" y="0" width="24" height="16" rx="4" fill="#0e0d10" stroke="#473f4d" stroke-width="1"/>
+        <circle cx="42" cy="8" r="3" fill="#f5e0dc"/>
+        <rect x="60" y="0" width="24" height="16" rx="4" fill="#eff1f5" stroke="#b4506a" stroke-width="1.4"/>
+        <circle cx="72" cy="8" r="3" fill="#b4506a"/>
+        <rect x="90" y="0" width="24" height="16" rx="4" fill="#f2efe9" stroke="#a84b5c" stroke-width="1"/>
+        <circle cx="102" cy="8" r="3" fill="#a84b5c"/>
+      </g>
+
+      <!-- Mockup Left Area: Warm Vellum PDF Page + Highlighted Passages & Note Pin -->
+      <g transform="translate(16, 48)">
+        <rect width="234" height="174" rx="8" fill="#faf6f2"/>
+        <!-- Paper Blossom Watermark inside Page -->
+        <use href="#sakura-blossom" transform="translate(206, 148) rotate(-14) scale(0.75)" opacity="0.22"/>
+        <!-- Simulated Paper Heading -->
+        <rect x="16" y="16" width="124" height="8" rx="4" fill="#b4506a" fill-opacity="0.85"/>
+        <rect x="16" y="34" width="194" height="5" rx="2.5" fill="#4c4f69" fill-opacity="0.22"/>
+        <!-- Highlighted Line 1 (Canary + Note Pin) -->
+        <rect x="14" y="47" width="184" height="11" rx="2.5" fill="#ffe066" fill-opacity="0.72"/>
+        <rect x="16" y="50" width="176" height="5" rx="2.5" fill="#231e20" fill-opacity="0.78"/>
+        <circle cx="204" cy="52" r="6.5" fill="#e8b878" stroke="#231e20" stroke-width="1"/>
+        <!-- Highlighted Line 2 (Rosewater) -->
+        <rect x="14" y="64" width="152" height="11" rx="2.5" fill="#f5e0dc"/>
+        <rect x="16" y="67" width="144" height="5" rx="2.5" fill="#231e20" fill-opacity="0.78"/>
+        <!-- Normal Lines -->
+        <rect x="16" y="84" width="198" height="5" rx="2.5" fill="#4c4f69" fill-opacity="0.2"/>
+        <rect x="16" y="96" width="182" height="5" rx="2.5" fill="#4c4f69" fill-opacity="0.2"/>
+        <!-- Highlighted Line 3 (Mint Sage) + Underline -->
+        <rect x="14" y="110" width="168" height="11" rx="2.5" fill="#8ce99a" fill-opacity="0.58"/>
+        <rect x="16" y="113" width="160" height="5" rx="2.5" fill="#231e20" fill-opacity="0.78"/>
+        <line x1="16" y1="134" x2="146" y2="134" stroke="#74c0fc" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="16" y="128" width="130" height="4.5" rx="2" fill="#4c4f69" fill-opacity="0.45"/>
+        <!-- Mini Quote Callout Card inside PDF -->
+        <rect x="16" y="145" width="170" height="18" rx="4" fill="#ebe3da"/>
+        <rect x="16" y="145" width="3" height="18" rx="1.5" fill="#b4506a"/>
+        <rect x="25" y="152" width="130" height="4.5" rx="2.2" fill="#4c4f69" fill-opacity="0.45"/>
+      </g>
+
+      <!-- Mockup Bottom-Left: Mini Bento KPI + Activity Heatmap Strip -->
+      <g transform="translate(16, 234)">
+        <rect width="234" height="58" rx="9" fill="#211d24" stroke="#332d37"/>
+        <text x="12" y="19" fill="#a69b9f" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600">BENTO KPI · 12W HEATMAP</text>
+        <rect x="12" y="27" width="84" height="6" rx="3" fill="#322d37"/>
+        <rect x="12" y="27" width="62" height="6" rx="3" fill="#f5e0dc"/>
+        <rect x="12" y="40" width="84" height="6" rx="3" fill="#322d37"/>
+        <rect x="12" y="40" width="48" height="6" rx="3" fill="#9ec49f"/>
+        <g transform="translate(114, 26)">
+          <rect x="0" y="0" width="9" height="9" rx="2" fill="#332d37"/>
+          <rect x="13" y="0" width="9" height="9" rx="2" fill="#9ec49f" fill-opacity="0.45"/>
+          <rect x="26" y="0" width="9" height="9" rx="2" fill="#f5e0dc" fill-opacity="0.65"/>
+          <rect x="39" y="0" width="9" height="9" rx="2" fill="#f5e0dc"/>
+          <rect x="52" y="0" width="9" height="9" rx="2" fill="#e8b878" fill-opacity="0.8"/>
+          <rect x="65" y="0" width="9" height="9" rx="2" fill="#9ec49f"/>
+          <rect x="78" y="0" width="9" height="9" rx="2" fill="#f5e0dc" fill-opacity="0.45"/>
+          <rect x="91" y="0" width="9" height="9" rx="2" fill="#f5e0dc"/>
+          <rect x="0" y="13" width="9" height="9" rx="2" fill="#f5e0dc" fill-opacity="0.45"/>
+          <rect x="13" y="13" width="9" height="9" rx="2" fill="#f5e0dc"/>
+          <rect x="26" y="13" width="9" height="9" rx="2" fill="#332d37"/>
+          <rect x="39" y="13" width="9" height="9" rx="2" fill="#9ec49f" fill-opacity="0.7"/>
+          <rect x="52" y="13" width="9" height="9" rx="2" fill="#f5e0dc"/>
+          <rect x="65" y="13" width="9" height="9" rx="2" fill="#e8b878"/>
+          <rect x="78" y="13" width="9" height="9" rx="2" fill="#f5e0dc" fill-opacity="0.8"/>
+          <rect x="91" y="13" width="9" height="9" rx="2" fill="#9ec49f"/>
+        </g>
+      </g>
+
+      <!-- Mockup Right: Kasturi PDF Studio Drawer -->
+      <g transform="translate(268, 48)">
+        <path d="M-12 96C-12 91.582 -8.418 88 -4 88H0V128H-4C-8.418 128 -12 124.418 -12 120V96Z" fill="#f5e0dc"/>
+        <rect x="0" y="0" width="168" height="244" rx="10" fill="#211d24" stroke="#f5e0dc" stroke-opacity="0.45" stroke-width="1.4"/>
+        <rect x="0" y="0" width="2.8" height="244" rx="1.4" fill="#f5e0dc"/>
+        <!-- Subtle Sakura Watermark inside Drawer (matching live plugin UI) -->
+        <use href="#sakura-blossom" transform="translate(142, 232) rotate(12) scale(0.55)" opacity="0.22"/>
+        <!-- Drawer Header -->
+        <text x="14" y="21" fill="#f5e0dc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.9">KASTURI PDF STUDIO</text>
+        <!-- Active Tabs -->
+        <rect x="12" y="32" width="144" height="22" rx="6" fill="#29242d"/>
+        <rect x="14" y="34" width="68" height="18" rx="5" fill="#f5e0dc"/>
+        <text x="48" y="46.5" text-anchor="middle" fill="#161417" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="9.5" font-weight="700">Tools</text>
+        <text x="118" y="46.5" text-anchor="middle" fill="#a69b9f" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="9.5" font-weight="600">Notes (4)</text>
+        <!-- Mode Buttons Strip -->
+        <rect x="12" y="62" width="144" height="24" rx="6" fill="#29242d"/>
+        <rect x="42" y="65" width="26" height="18" rx="4" fill="#f5e0dc"/>
+        <circle cx="26" cy="74" r="2.2" fill="#a69b9f"/>
+        <line x1="50" y1="77" x2="60" y2="70" stroke="#161417" stroke-width="1.8" stroke-linecap="round"/>
+        <text x="84" y="77.5" text-anchor="middle" fill="#ede7e4" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="9.5" font-weight="700">U</text>
+        <rect x="104" y="70" width="9" height="9" rx="1.5" stroke="#a69b9f" stroke-width="1.3"/>
+        <rect x="131" y="70" width="9" height="9" rx="2" stroke="#a69b9f" stroke-width="1.3"/>
+        <!-- 5x2 Color Palette Swatches -->
+        <rect x="12" y="94" width="144" height="50" rx="7" fill="#29242d"/>
+        <circle cx="28" cy="109" r="7.5" fill="#f5e0dc" stroke="#ffffff" stroke-width="1.2"/>
+        <circle cx="56" cy="109" r="7.5" fill="#ffe066"/>
+        <circle cx="84" cy="109" r="7.5" fill="#8ce99a"/>
+        <circle cx="112" cy="109" r="7.5" fill="#74c0fc"/>
+        <circle cx="140" cy="109" r="7.5" fill="#b197fc"/>
+        <circle cx="28" cy="130" r="7.5" fill="#ffa94d"/>
+        <circle cx="56" cy="130" r="7.5" fill="#ff8787"/>
+        <circle cx="84" cy="130" r="7.5" fill="#0bb57d"/>
+        <circle cx="112" cy="130" r="7.5" fill="#2f7cf6"/>
+        <circle cx="140" cy="130" r="7.5" fill="#ffd000"/>
+        <!-- Highlight Selection Primary CTA -->
+        <rect x="12" y="154" width="144" height="24" rx="6" fill="#f5e0dc"/>
+        <text x="84" y="169.5" text-anchor="middle" fill="#161417" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="9.8" font-weight="700">Highlight selection</text>
+        <!-- Paper Segmented Buttons -->
+        <text x="14" y="194" fill="#a69b9f" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" font-weight="700">PAPER</text>
+        <rect x="12" y="202" width="44" height="20" rx="5" fill="#29242d" stroke="#3b3340"/>
+        <text x="34" y="215" text-anchor="middle" fill="#ede7e4" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="8.5">Default</text>
+        <rect x="62" y="202" width="44" height="20" rx="5" fill="#f5e0dc"/>
+        <text x="84" y="215" text-anchor="middle" fill="#161417" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="8.5" font-weight="700">Sepia</text>
+        <rect x="112" y="202" width="44" height="20" rx="5" fill="#29242d" stroke="#3b3340"/>
+        <text x="134" y="215" text-anchor="middle" fill="#ede7e4" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="8.5">Dark</text>
+      </g>
+    </g>
+
+    <!-- Crisp Gradient Outer Border -->
+    <rect x="1.5" y="1.5" width="1277" height="397" rx="20.5" stroke="url(#border-grad)" stroke-width="2"/>
+  </g>
+</svg>

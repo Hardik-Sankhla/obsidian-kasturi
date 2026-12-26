@@ -1,0 +1,13 @@
+{
+  "kasturi-theme-settings@@kasturi-dark-flavor": "kasturi-dusk",
+  "kasturi-theme-settings@@kasturi-light-flavor": "kasturi-vellum",
+  "kasturi-theme-settings@@kasturi-notebook-paper": "sakura-bg-none",
+  "kasturi-theme-settings@@sakura-petals-off": false,
+  "kasturi-theme-settings@@sakura-branches-off": false,
+  "kasturi-theme-settings@@sakura-dividers-off": false,
+  "kasturi-theme-settings@@sakura-checkboxes-off": false,
+  "kasturi-theme-settings@@sakura-status-badge-off": false,
+  "kasturi-theme-settings@@kasturi-active-line-off": false,
+  "kasturi-theme-settings@@kasturi-table-striping-off": false,
+  "kasturi-theme-settings@@kasturi-floating-glass-off": false
+}

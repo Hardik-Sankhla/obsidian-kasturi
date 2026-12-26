@@ -1,0 +1,44 @@
+# Kasturi Community Launch Kit
+
+Ready-to-post copy for when you choose to flip `obsidian-kasturi` and `kasturi-pdf-studio` to Public. Attach `assets/kasturi-intro.mp4` (or carousel PNGs: `kasturi-dashboard.png`, `kasturi-light-vellum.png`, `kasturi-kanban.png`, `kasturi-hero-preview.png`, `kasturi-notebook-sakura.png`, `kasturi-canvas.png`).
+
+---
+
+## 1. Reddit (`r/ObsidianMD`) — Image Gallery or Native Video Post
+
+**Suggested Title:**
+> Kasturi 🌸 — Official Obsidian Theme (Made with ❤️ &amp; 🌸 by Hardik Sankhla) — Translucent Cherry Blossoms, 4 Dusk/Light Flavors, Bento &amp; Heatmap Dashboards + Zero-Reload PDF Studio
+
+**First Comment:**
+```markdown
+Hey r/ObsidianMD! Here are the links and 1-command installer for **Kasturi 🌸 — Official Obsidian Theme** (MIT open source):
+
+- **Theme (`obsidian-kasturi`):** https://github.com/Hardik-Sankhla/obsidian-kasturi
+- **Zero-Reload PDF Plugin (`kasturi-pdf-studio`, BRAT-ready):** https://github.com/Hardik-Sankhla/kasturi-pdf-studio
+- **Pre-Wired Vault (`kasturi-workspace-os`):** https://github.com/Hardik-Sankhla/kasturi-workspace-os
+
+### 1-Command Setup
+On **Linux / macOS**:
+`curl -fsSL https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/install.sh | bash`
+
+On **Windows PowerShell**:
+`irm https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/install.ps1 | iex`
+```
+
+---
+
+## 2. Official Obsidian Discord (`#share-and-showcase` / `#themes`)
+
+```markdown
+✿ **Kasturi 🌸 — Official Obsidian Theme** (Made with ❤️ & 🌸 by Hardik Sankhla · https://github.com/Hardik-Sankhla · MIT) — Warm Rosewater (`#f5e0dc`) workspace with translucent background Cherry Blossoms, 4 calibrated Dark &amp; Light flavors (`Dusk`, `Midnight`, `Vellum`, `Alabaster`), Sakura notebook paper modes (`sakura-dots` / `sakura-grid` / `sakura-ruled`), Bento Dashboards, Multi-Column CSS, and **Kasturi PDF Studio** (zero-reload sidecar PDF highlights + anchored notes + adaptive Sepia/Dark paper modes).
+
+- **Theme &amp; Guided Installer:** https://github.com/Hardik-Sankhla/obsidian-kasturi
+- **PDF Studio Plugin (BRAT):** https://github.com/Hardik-Sankhla/kasturi-pdf-studio
+```
+
+---
+
+## 3. Official Obsidian Forum (`Share & showcase → Themes & CSS snippets`)
+
+**Topic Title:**
+> [Theme] Kasturi 🌸 — Official Obsidian Theme · Warm Rosewater, Translucent Cherry Blossoms, Bento Workspaces &amp; PDF Studio (Made with ❤️ &amp; 🌸 by Hardik Sankhla)

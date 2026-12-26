@@ -1,0 +1,1551 @@
+/* ==========================================================================
+   Kasturi 🌸 — Official Obsidian Theme
+   Made with ❤️ & 🌸 by Hardik Sankhla (https://github.com/Hardik-Sankhla)
+   Kasturi Bento & Operational Dashboard Layout
+   ========================================================================== */
+
+.erp-dashboard {
+  --file-line-width: 1120px !important;
+  --line-width: 1120px !important;
+  --max-width: 1120px !important;
+}
+
+.erp-dashboard .metadata-container,
+.erp-dashboard .inline-title {
+  display: none !important;
+}
+
+.erp-dashboard .markdown-preview-sizer,
+.erp-dashboard .markdown-preview-section {
+  max-width: 1120px !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 16px 20px 36px 20px !important;
+  box-sizing: border-box !important;
+  overflow-x: hidden !important;
+}
+
+.erp-dashboard .markdown-preview-section,
+.lin-dash-root {
+  container-type: inline-size;
+}
+
+.erp-dashboard .el-pre,
+.erp-dashboard .block-language-dataviewjs {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.erp-dashboard * {
+  box-sizing: border-box;
+}
+
+/* 1. Header */
+.lin-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 18px 22px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.lin-status-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-monospace);
+  font-size: 0.72em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #34d399;
+  margin-bottom: 6px;
+}
+
+.lin-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.65);
+}
+
+.lin-greeting {
+  font-size: 1.55em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-normal);
+  line-height: 1.2;
+}
+
+.lin-date {
+  font-size: 0.88em;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.lin-clock-wrap {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.lin-clock {
+  font-family: var(--font-monospace);
+  font-size: 1.95em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--text-normal);
+  line-height: 1.05;
+}
+
+.lin-clock-sub {
+  font-family: var(--font-monospace);
+  font-size: 0.68em;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* 2. Symmetrical Responsive KPI Row (4 -> 2x2 -> 1 col by pane width) */
+.lin-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+  align-items: stretch;
+}
+
+@container (max-width: 820px) {
+  .lin-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 480px) {
+  .lin-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lin-kpi {
+  padding: 16px 18px;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 112px;
+}
+
+.lin-kpi-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.74em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.lin-kpi-val {
+  font-family: var(--font-monospace);
+  font-size: 1.75em;
+  font-weight: 700;
+  color: var(--text-normal);
+  margin: 8px 0 4px 0;
+  line-height: 1.1;
+}
+
+.lin-kpi-sub {
+  font-size: 0.78em;
+  color: var(--text-muted);
+}
+
+.lin-progress-track {
+  height: 4px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.08);
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.lin-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10b981, #34d399);
+}
+
+/* 3. Symmetrical 2-Column Grid (Equal Height Cards -> 1 col in split panes) */
+.lin-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+  align-items: stretch;
+}
+
+@container (max-width: 720px) {
+  .lin-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lin-card {
+  padding: 18px 20px;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lin-card-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.76em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.lin-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  gap: 4px;
+}
+
+/* Grafana-style horizontal bar rows */
+.lin-bar-row {
+  display: grid;
+  grid-template-columns: 155px 1fr 68px;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 4px;
+  font-size: 0.86em;
+}
+
+.lin-bar-name {
+  color: var(--text-normal);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lin-bar-track {
+  height: 7px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.lin-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.lin-bar-val {
+  text-align: right;
+  font-family: var(--font-monospace);
+  font-size: 0.84em;
+  color: var(--text-muted);
+}
+
+/* Linear-style workspace links list */
+.lin-link-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.lin-link-row:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.lin-link-title {
+  font-size: 0.88em;
+  font-weight: 500;
+  color: var(--text-normal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lin-link-row:hover .lin-link-title {
+  color: #818cf8;
+}
+
+.lin-tag {
+  font-family: var(--font-monospace);
+  font-size: 0.68em;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.lin-tag.blue   { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+.lin-tag.green  { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+.lin-tag.purple { background: rgba(139, 92, 246, 0.15); color: #a78bfa; }
+.lin-tag.amber  { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+.lin-tag.cyan   { background: rgba(6, 182, 212, 0.15);  color: #22d3ee; }
+
+/* 4. Section Headings & Full-Width Tables */
+.erp-dashboard h3 {
+  font-size: 0.78em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin: 22px 0 10px 0;
+}
+
+.erp-dashboard table.dataview {
+  width: 100% !important;
+  table-layout: fixed !important;
+  border-collapse: collapse;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.025);
+}
+
+.erp-dashboard table.dataview th,
+.erp-dashboard table.dataview td {
+  padding: 9px 14px;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.erp-dashboard table.dataview th {
+  font-size: 0.74em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.erp-dashboard table.dataview td {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.86em;
+}
+
+/* === Refined Sidebar Folder Colors + Icons === */
+.nav-folder-title[data-path="ML Systems"] {
+  border-left: 2px solid #60a5fa;
+  background-color: rgba(59, 130, 246, 0.08);
+  color: #93c5fd;
+  border-radius: 6px;
+  margin-bottom: 3px;
+}
+
+.nav-folder-title[data-path="Engineering & Study"] {
+  border-left: 2px solid #34d399;
+  background-color: rgba(16, 185, 129, 0.08);
+  color: #6ee7b7;
+  border-radius: 6px;
+  margin-bottom: 3px;
+}
+
+.nav-folder-title[data-path="Career & Jobs"] {
+  border-left: 2px solid #fbbf24;
+  background-color: rgba(245, 158, 11, 0.08);
+  color: #fcd34d;
+  border-radius: 6px;
+  margin-bottom: 3px;
+}
+
+.nav-folder-title[data-path="Projects"] {
+  border-left: 2px solid #a78bfa;
+  background-color: rgba(139, 92, 246, 0.08);
+  color: #c4b5fd;
+  border-radius: 6px;
+  margin-bottom: 3px;
+}
+
+.nav-folder-title[data-path="Daily Logs"] {
+  border-left: 2px solid #f472b6;
+  background-color: rgba(236, 72, 153, 0.08);
+  color: #f9a8d4;
+  border-radius: 6px;
+  margin-bottom: 3px;
+}
+
+.nav-folder-title[data-path="Inbox"] {
+  border-left: 2px solid #22d3ee;
+  background-color: rgba(6, 182, 212, 0.08);
+  color: #67e8f9;
+  border-radius: 6px;
+  margin-bottom: 3px;
+}
+
+.nav-folder-title[data-path="Templates"] {
+  border-left: 2px solid #818cf8;
+  background-color: rgba(99, 102, 241, 0.08);
+  color: #a5b4fc;
+  border-radius: 6px;
+  margin-bottom: 3px;
+}
+
+.nav-folder-title[data-path="Attachments"] {
+  border-left: 2px solid #f87171;
+  background-color: rgba(239, 68, 68, 0.08);
+  color: #fca5a5;
+  border-radius: 6px;
+  margin-bottom: 3px;
+}
+
+/* Light Mode: high-contrast jewel-ink folder colors */
+body.theme-light .nav-folder-title[data-path="ML Systems"] {
+  border-left: 3px solid #2563eb;
+  background-color: rgba(37, 99, 235, 0.09);
+  color: #1e40af;
+}
+body.theme-light .nav-folder-title[data-path="Engineering & Study"] {
+  border-left: 3px solid #16a34a;
+  background-color: rgba(22, 163, 74, 0.09);
+  color: #166534;
+}
+body.theme-light .nav-folder-title[data-path="Career & Jobs"] {
+  border-left: 3px solid #d97706;
+  background-color: rgba(217, 119, 6, 0.1);
+  color: #92400e;
+}
+body.theme-light .nav-folder-title[data-path="Projects"] {
+  border-left: 3px solid #7c3aed;
+  background-color: rgba(124, 58, 237, 0.09);
+  color: #5b21b6;
+}
+body.theme-light .nav-folder-title[data-path="Daily Logs"] {
+  border-left: 3px solid #db2777;
+  background-color: rgba(219, 39, 119, 0.09);
+  color: #9d174d;
+}
+body.theme-light .nav-folder-title[data-path="Inbox"] {
+  border-left: 3px solid #0891b2;
+  background-color: rgba(8, 145, 178, 0.09);
+  color: #155e75;
+}
+body.theme-light .nav-folder-title[data-path="Templates"] {
+  border-left: 3px solid #4f46e5;
+  background-color: rgba(79, 70, 229, 0.09);
+  color: #3730a3;
+}
+body.theme-light .nav-folder-title[data-path="Attachments"] {
+  border-left: 3px solid #dc2626;
+  background-color: rgba(220, 38, 38, 0.09);
+  color: #991b1b;
+}
+
+/* Interactive Action Bar */
+.lin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.lin-btn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: var(--text-normal);
+  font-size: 0.83em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.lin-btn:hover {
+  border-color: rgba(99, 102, 241, 0.6);
+  background-color: rgba(99, 102, 241, 0.10);
+  color: #a5b4fc;
+}
+
+.lin-btn.primary {
+  background-color: rgba(59, 130, 246, 0.16);
+  border-color: rgba(59, 130, 246, 0.4);
+  color: #93c5fd;
+}
+
+.lin-btn.primary:hover {
+  background-color: rgba(59, 130, 246, 0.26);
+}
+
+/* === Semantic Horizontal Calendar Strip === */
+.lin-cal-wrap {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  margin-bottom: 16px;
+}
+
+.lin-cal-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 0.75em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.lin-cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  font-size: 0.9em;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.lin-cal-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lin-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 6px;
+}
+
+@container (max-width: 780px) {
+  .lin-cal-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+.lin-cal-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 4px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  min-width: 0;
+}
+
+.lin-cal-day:hover {
+  border-color: rgba(99, 102, 241, 0.55);
+  background-color: rgba(99, 102, 241, 0.08);
+}
+
+.lin-cal-day.is-today {
+  border-color: #3b82f6;
+  background-color: rgba(59, 130, 246, 0.16);
+}
+
+.lin-cal-day.is-logged {
+  border-color: rgba(16, 185, 129, 0.45);
+  background-color: rgba(16, 185, 129, 0.08);
+}
+
+.lin-cal-dow {
+  font-size: 0.68em;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.lin-cal-num {
+  font-family: var(--font-monospace);
+  font-size: 1.05em;
+  font-weight: 700;
+  color: var(--text-normal);
+  margin: 3px 0;
+}
+
+.lin-cal-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.lin-cal-dot.logged { background-color: #10b981; }
+.lin-cal-dot.today  { background-color: #3b82f6; box-shadow: 0 0 6px rgba(59, 130, 246, 0.8); }
+.lin-cal-dot.future { background-color: transparent; }
+
+/* === Interactive Quick Notes Widget === */
+.lin-qn-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.lin-qn-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: var(--text-normal) !important;
+  font-size: 0.88em;
+}
+
+.lin-qn-input:focus {
+  border-color: #3b82f6 !important;
+  outline: none;
+}
+
+.lin-qn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lin-qn-item {
+  padding: 7px 10px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.025);
+  border-left: 2px solid #06b6d4;
+  font-size: 0.85em;
+  color: var(--text-normal);
+  overflow-wrap: anywhere;
+}
+
+.lin-qn-empty {
+  font-size: 0.85em;
+  color: var(--text-muted);
+  padding: 8px 0;
+}
+
+/* === Sliding Full-Month Horizontal Calendar === */
+.lin-cal-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lin-cal-nav-btn {
+  padding: 3px 9px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-normal);
+  font-size: 0.85em;
+  cursor: pointer;
+}
+
+.lin-cal-nav-btn:hover {
+  border-color: #3b82f6;
+  color: #93c5fd;
+}
+
+.lin-cal-scroll {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 10px 2px;
+  scroll-behavior: smooth;
+}
+
+.lin-cal-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.lin-cal-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+}
+
+.lin-cal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+.lin-cal-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.55);
+}
+
+.lin-cal-scroll .lin-cal-day {
+  flex: 0 0 64px;
+  padding: 9px 6px;
+}
+
+.lin-cal-day.is-selected {
+  box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.75);
+}
+
+.lin-cal-day.has-deadline {
+  border-color: rgba(239, 68, 68, 0.55);
+  background-color: rgba(239, 68, 68, 0.10);
+}
+
+.lin-cal-day.has-scheduled {
+  border-color: rgba(245, 158, 11, 0.55);
+  background-color: rgba(245, 158, 11, 0.10);
+}
+
+.lin-cal-dots {
+  display: flex;
+  gap: 4px;
+  margin-top: 2px;
+  min-height: 7px;
+}
+
+.lin-cal-dot.deadline { background-color: #ef4444; }
+.lin-cal-dot.scheduled { background-color: #f59e0b; }
+
+.lin-cal-detail {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.84em;
+}
+
+.lin-cal-detail-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  flex: 1;
+}
+
+/* === Interactive Tasks Window === */
+.lin-task-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.lin-task-date {
+  width: 132px;
+  flex-shrink: 0;
+  padding: 7px 8px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: var(--text-normal) !important;
+  font-family: var(--font-monospace);
+  font-size: 0.8em;
+}
+
+.lin-task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lin-task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 0.85em;
+}
+
+.lin-task-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.lin-task-text {
+  color: var(--text-normal);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.lin-task-text:hover {
+  color: #818cf8;
+}
+
+/* === Calendar Hover Preview Popover === */
+.lin-cal-tooltip {
+  position: fixed;
+  z-index: 9999;
+  width: 260px;
+  max-width: 90vw;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: var(--background-primary, #111827);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  display: none;
+  font-size: 0.82em;
+}
+
+.lin-cal-tt-date {
+  font-family: var(--font-monospace);
+  font-size: 0.85em;
+  font-weight: 700;
+  color: var(--text-normal);
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lin-cal-tt-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0;
+  color: var(--text-normal);
+}
+
+.lin-cal-tt-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lin-cal-tt-empty {
+  color: var(--text-muted);
+  font-size: 0.92em;
+}
+
+/* === Lock All Dashboards (Dashboard, Kanban Dashboard, Domain Dashboards) === */
+.workspace-leaf-content:has(.erp-dashboard) .view-action[aria-label*="Edit"],
+.workspace-leaf-content:has(.erp-dashboard) .view-action[aria-label*="reading"],
+.workspace-leaf-content:has(.erp-dashboard) .view-action[aria-label*="Current view"] {
+  display: none !important;
+}
+
+/* === Unified Master Kanban Columns inside Kanban Dashboard === */
+.lin-kb-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+  align-items: start;
+}
+
+@container (max-width: 960px) {
+  .lin-kb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 540px) {
+  .lin-kb-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lin-kb-add-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lin-kb-add-row > input,
+.lin-kb-add-row > .lin-kb-select {
+  flex: 1 1 110px;
+  min-width: 0;
+}
+
+/* Native Obsidian Kanban boards: wrap lanes cleanly on narrow split panes */
+.kanban-plugin__board {
+  container-type: inline-size;
+}
+
+.kanban-plugin__board > div {
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  align-items: flex-start !important;
+}
+
+.kanban-plugin__lane-wrapper {
+  flex: 1 1 260px !important;
+  min-width: min(100%, 250px) !important;
+  max-width: 100% !important;
+  margin-right: 0 !important;
+}
+
+@container (max-width: 560px) {
+  .lin-kb-col {
+    min-height: auto;
+  }
+}
+
+.lin-kb-col {
+  padding: 12px;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 220px;
+}
+
+.lin-kb-col-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-normal);
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lin-kb-count {
+  font-family: var(--font-monospace);
+  font-size: 0.9em;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.07);
+  color: var(--text-muted);
+}
+
+.lin-kb-card {
+  padding: 10px 11px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.15s ease;
+}
+
+.lin-kb-card:hover {
+  border-color: rgba(99, 102, 241, 0.55);
+}
+
+.lin-kb-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.lin-kb-card-text {
+  font-size: 0.84em;
+  color: var(--text-normal);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.lin-kb-card-text.is-done {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.lin-kb-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72em;
+}
+
+/* === Interactive Kanban Dashboard Controls === */
+.lin-kb-card[draggable="true"] {
+  cursor: grab;
+}
+
+.lin-kb-card.is-dragging {
+  opacity: 0.45;
+}
+
+.lin-kb-col.is-drop-over {
+  border-color: #3b82f6 !important;
+  background-color: rgba(59, 130, 246, 0.08) !important;
+}
+
+.lin-kb-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lin-kb-move {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-muted);
+  font-size: 0.9em;
+  cursor: pointer;
+  line-height: 1.3;
+}
+
+.lin-kb-move:hover {
+  border-color: #6366f1;
+  color: #a5b4fc;
+}
+
+.lin-kb-add-wrap {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lin-kb-add-row {
+  display: flex;
+  gap: 6px;
+}
+
+.lin-kb-select {
+  padding: 4px 6px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: var(--text-muted) !important;
+  font-size: 0.76em;
+}
+
+/* === Creative Dashboard Upgrades: SVG Ring & Live Filter === */
+
+.lin-kpi-ring-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lin-ring-svg {
+  width: 44px;
+  height: 44px;
+  transform: rotate(-90deg);
+  flex-shrink: 0;
+}
+
+.lin-ring-bg {
+  fill: none;
+  stroke: var(--background-modifier-border);
+  stroke-width: 4.5;
+}
+
+.lin-ring-fg {
+  fill: none;
+  stroke: var(--color-green, #10b981);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.35s ease;
+}
+
+.lin-kb-search {
+  min-width: 190px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background-color: var(--background-secondary) !important;
+  border: 1px solid var(--background-modifier-border) !important;
+  color: var(--text-normal) !important;
+  font-size: 0.82em;
+  margin-left: auto;
+}
+
+.lin-kb-search:focus {
+  border-color: var(--interactive-accent) !important;
+  outline: none;
+}
+
+/* === Focus Timer Pill & GitHub-Style Activity Heatmap === */
+.lin-focus-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  padding: 3px 6px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.025);
+  border: 1px solid color-mix(in srgb, var(--text-muted) 45%, transparent) !important;
+  font-family: var(--font-monospace);
+  font-size: 0.76em;
+}
+
+.lin-focus-input {
+  width: 50px !important;
+  padding: 2px 4px !important;
+  border-radius: 5px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--text-normal) !important;
+  font-family: var(--font-monospace) !important;
+  font-weight: 700 !important;
+  font-size: 1em !important;
+  text-align: center !important;
+  box-shadow: none !important;
+}
+
+.lin-focus-input:hover,
+.lin-focus-input:focus {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: var(--background-modifier-border) !important;
+  outline: none !important;
+}
+
+.lin-focus-btn {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(var(--color-accent-rgb, 99, 102, 241), 0.12);
+  border: 1px solid rgba(var(--color-accent-rgb, 99, 102, 241), 0.25);
+  color: var(--interactive-accent);
+  font-size: 0.92em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.lin-focus-btn.start {
+  background: rgba(var(--color-green-rgb, 16, 185, 129), 0.14);
+  border-color: rgba(var(--color-green-rgb, 16, 185, 129), 0.30);
+  color: var(--color-green, #34d399);
+}
+
+.lin-focus-btn.start.is-running {
+  background: rgba(var(--color-orange-rgb, 245, 158, 11), 0.14);
+  border-color: rgba(var(--color-orange-rgb, 245, 158, 11), 0.30);
+  color: var(--color-orange, #fbbf24);
+}
+
+.lin-focus-btn.reset {
+  background: rgba(var(--color-red-rgb, 239, 68, 68), 0.12);
+  border-color: rgba(var(--color-red-rgb, 239, 68, 68), 0.28);
+  color: var(--color-red, #f87171);
+}
+
+.lin-focus-btn:hover {
+  filter: brightness(1.18);
+}
+
+.lin-heatmap-wrap {
+  padding: 16px 18px;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--background-modifier-border);
+  margin-bottom: 16px;
+}
+
+.lin-heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.lin-heatmap-col {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.lin-hm-cell {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 14px;
+  border-radius: 3px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.lin-hm-cell.l1 { background-color: rgba(var(--color-orange-rgb, 245, 158, 11), 0.26); }
+.lin-hm-cell.l2 { background-color: rgba(var(--color-orange-rgb, 245, 158, 11), 0.50); }
+.lin-hm-cell.l3 { background-color: rgba(var(--color-orange-rgb, 245, 158, 11), 0.76); }
+.lin-hm-cell.l4 { background-color: var(--color-orange, #f59e0b); box-shadow: 0 0 6px rgba(var(--color-orange-rgb, 245, 158, 11), 0.45); }
+
+/* === Real Interactive Terminal Widget === */
+.terminal-output {
+  padding: 12px 16px;
+  font-family: var(--font-monospace);
+  font-size: 0.84em;
+  line-height: 1.5;
+  color: var(--text-normal);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.terminal-cmd-echo {
+  color: var(--color-green, #34d399);
+  font-weight: 600;
+}
+
+.terminal-err {
+  color: var(--color-red, #f87171);
+}
+
+.terminal-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px 12px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: var(--font-monospace);
+  font-size: 0.84em;
+}
+
+.terminal-cwd {
+  color: var(--color-blue, #60a5fa);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.terminal-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  color: var(--text-normal) !important;
+  font-family: var(--font-monospace) !important;
+  font-size: 1em !important;
+  padding: 2px 0 !important;
+  box-shadow: none !important;
+}
+
+.terminal-quick {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+/* === Obsidian Terminal vs System Terminal Distinct Color Accents === */
+.terminal-section-label {
+  font-size: 0.76em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin: 18px 0 6px 0;
+}
+
+.terminal-box.obs-term {
+  border-top: 2px solid var(--color-blue, #3b82f6);
+}
+
+.terminal-box.sys-term {
+  border-top: 2px solid var(--color-orange, #f59e0b);
+}
+
+.terminal-box.sys-term .terminal-cwd {
+  color: var(--color-orange, #fbbf24);
+}
+
+.terminal-box.sys-term .terminal-cmd-echo {
+  color: var(--color-cyan, #22d3ee);
+}
+
+.terminal-box.sys-term .lin-focus-btn {
+  background: rgba(var(--color-orange-rgb, 245, 158, 11), 0.14);
+  color: var(--color-orange, #fbbf24);
+}
+
+.terminal-box.sys-term .lin-focus-btn:hover {
+  background: rgba(var(--color-orange-rgb, 245, 158, 11), 0.28);
+}
+
+.terminal-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+  align-items: stretch;
+}
+
+@container (max-width: 720px) {
+  .terminal-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.terminal-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.terminal-col .terminal-section-label {
+  margin: 0 0 6px 0;
+}
+
+.terminal-col .terminal-box {
+  margin: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.terminal-col .terminal-output {
+  flex: 1;
+  min-height: 150px;
+}
+
+.terminal-help-link {
+  margin-left: 8px;
+  font-family: var(--font-monospace);
+  font-size: 0.9em;
+  font-weight: 600;
+  color: var(--color-cyan, #22d3ee);
+  cursor: pointer;
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+.terminal-help-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.terminal-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 18px 0 6px 0;
+}
+
+.terminal-label-row .terminal-section-label {
+  margin: 0;
+}
+
+/* === Translucent Terminal Commands (Same Color per Terminal) === */
+.terminal-cmd-echo {
+  opacity: 0.42 !important;
+}
+
+.terminal-box.obs-term .lin-focus-btn {
+  background: rgba(var(--color-accent-rgb, 99, 102, 241), 0.05) !important;
+  opacity: 0.45 !important;
+}
+
+.terminal-box.obs-term .lin-focus-btn:hover {
+  background: rgba(var(--color-accent-rgb, 99, 102, 241), 0.20) !important;
+  opacity: 1 !important;
+}
+
+.terminal-box.sys-term .lin-focus-btn {
+  background: rgba(var(--color-orange-rgb, 245, 158, 11), 0.05) !important;
+  opacity: 0.45 !important;
+}
+
+.terminal-box.sys-term .lin-focus-btn:hover {
+  background: rgba(var(--color-orange-rgb, 245, 158, 11), 0.20) !important;
+  opacity: 1 !important;
+}
+
+/* === Multi-Tab Terminal Bar === */
+.terminal-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background-color: rgba(255, 255, 255, 0.015);
+  border-bottom: 1px solid var(--background-modifier-border);
+  overflow-x: auto;
+  font-family: var(--font-monospace);
+  font-size: 0.76em;
+}
+
+.terminal-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background-color: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.terminal-tab:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--text-normal);
+}
+
+.terminal-tab.is-active {
+  background-color: rgba(var(--color-accent-rgb, 99, 102, 241), 0.14);
+  border-color: rgba(var(--color-accent-rgb, 99, 102, 241), 0.35);
+  color: var(--text-normal);
+}
+
+.terminal-box.sys-term .terminal-tab.is-active {
+  background-color: rgba(var(--color-orange-rgb, 245, 158, 11), 0.14);
+  border-color: rgba(var(--color-orange-rgb, 245, 158, 11), 0.35);
+}
+
+.terminal-tab-close {
+  opacity: 0.55;
+  font-weight: 700;
+  padding: 0 2px;
+}
+
+.terminal-tab-close:hover {
+  opacity: 1;
+  color: var(--color-red, #ef4444);
+}
+
+.terminal-tab-add {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px dashed var(--background-modifier-border);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.terminal-tab-add:hover {
+  border-color: var(--interactive-accent);
+  color: var(--text-normal);
+}
+
+/* === Split-Pane Responsiveness (Zero-Lag Flex/Grid) === */
+
+.lin-task-row {
+  flex-wrap: wrap !important;
+}
+
+.lin-task-left {
+  flex: 1 1 180px !important;
+  min-width: 0 !important;
+}
+
+.lin-task-text {
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+  white-space: normal !important;
+}
+
+.lin-mod-row,
+.lin-link-row {
+  flex-wrap: wrap !important;
+}
+
+.lin-link-title {
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+}
+
+.lin-bar-row {
+  grid-template-columns: minmax(78px, 140px) 1fr auto;
+}
+
+.lin-heatmap-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.lin-heatmap-grid {
+  min-width: 240px;
+}
+
+.terminal-input-row {
+  flex-wrap: wrap;
+}
+
+.terminal-input {
+  min-width: 120px;
+}
+
+/* Light Mode Dashboard Card & Panel Contrast */
+body.theme-light .lin-header,
+body.theme-light .lin-kpi,
+body.theme-light .lin-card,
+body.theme-light .lin-cal-wrap,
+body.theme-light .lin-kb-col,
+body.theme-light .lin-btn {
+  background-color: var(--background-secondary, #e6e9ef);
+  border-color: var(--background-modifier-border, #ccd0da);
+}
+
+body.theme-light .lin-kb-card,
+body.theme-light .lin-cal-day,
+body.theme-light .terminal-box {
+  background-color: var(--bg-elevated, #f7f8fa);
+  border-color: var(--background-modifier-border, #ccd0da);
+}
+
+body.theme-light .lin-progress-track,
+body.theme-light .lin-kb-count {
+  background-color: rgba(76, 79, 105, 0.1);
+}
+
+@container (max-width: 520px) {
+  .erp-dashboard .markdown-preview-sizer,
+  .erp-dashboard .markdown-preview-section {
+    padding: 12px 12px 28px 12px !important;
+  }
+  .lin-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 14px;
+  }
+  .lin-clock-wrap {
+    text-align: left;
+  }
+  .lin-task-form,
+  .lin-qn-form {
+    flex-wrap: wrap;
+  }
+  .lin-task-date {
+    width: 100%;
+  }
+  .lin-bar-row {
+    grid-template-columns: 1fr auto;
+  }
+  .lin-bar-track {
+    grid-column: 1 / -1;
+  }
+}
+
+/* === Fix Dashboard clipping inside Canvas embedded nodes === */
+.canvas-node .erp-dashboard,
+.canvas-node .erp-dashboard .markdown-preview-sizer,
+.canvas-node .erp-dashboard .markdown-preview-section {
+  padding: 10px 12px !important;
+  margin: 0 !important;
+  overflow: visible !important;
+}

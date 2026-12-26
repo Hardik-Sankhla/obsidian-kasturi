@@ -1,0 +1,673 @@
+/* ==========================================================================
+   Kasturi 🌸 — Official Obsidian Theme
+   Made with ❤️ & 🌸 by Hardik Sankhla (https://github.com/Hardik-Sankhla)
+   Kasturi PDF Studio — zero-reload annotation layer & drawer styles
+   ========================================================================== */
+
+/* Keep the PDF path GPU-cheap on large documents */
+.pdf-container,
+.pdf-thumbnail-view .thumbnailImage {
+  filter: none !important;
+  backdrop-filter: none !important;
+  transition: none !important;
+}
+
+/* Crisp, readable text selection */
+.pdfViewer .textLayer {
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+  line-height: 1 !important;
+  letter-spacing: normal !important;
+  font-variant-ligatures: none !important;
+  text-rendering: optimizeSpeed !important;
+}
+
+.pdfViewer .textLayer ::selection,
+.pdfViewer .textLayer span::selection {
+  background: rgba(59, 130, 246, 0.42) !important;
+  background-color: rgba(59, 130, 246, 0.42) !important;
+  color: transparent !important;
+}
+
+/* Toolbar + thumbnail sidebar */
+.pdf-toolbar {
+  background-color: var(--background-secondary) !important;
+  border-bottom: 1px solid var(--background-modifier-border) !important;
+  padding: 4px 10px !important;
+  flex-wrap: wrap !important;
+  row-gap: 4px !important;
+}
+
+.pdf-sidebar-container {
+  background-color: var(--background-secondary) !important;
+  border-right: 1px solid var(--background-modifier-border) !important;
+}
+
+/* ============================================================
+   Kasturi PDF Studio — drawer
+   ============================================================ */
+.pdf-container {
+  position: relative !important;
+  overflow: hidden !important;
+  --pdf-studio-drawer-width: min(268px, calc(100% - 34px));
+}
+
+.pdf-studio-pull {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  z-index: 41;
+  width: 24px;
+  height: 58px;
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-right: none !important;
+  border-radius: 10px 0 0 10px;
+  background: var(--kasturi-accent, var(--interactive-accent, #f5e0dc)) !important;
+  color: var(--kasturi-on-accent, var(--text-on-accent, #161417)) !important;
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.28) !important;
+  cursor: pointer;
+  transition: right 0.2s ease, filter 0.15s ease;
+}
+
+.pdf-studio-pull:hover {
+  background: var(--kasturi-accent-hover, var(--interactive-accent-hover, #f9ebe8)) !important;
+  color: var(--kasturi-on-accent, var(--text-on-accent, #161417)) !important;
+  filter: brightness(1.06);
+}
+
+.pdf-container.pdf-studio-open .pdf-studio-pull {
+  right: var(--pdf-studio-drawer-width);
+}
+
+.pdf-studio-drawer {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  right: calc(-1 * var(--pdf-studio-drawer-width) - 16px);
+  width: var(--pdf-studio-drawer-width);
+  z-index: 40;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  overflow-y: auto;
+  border: 1px solid color-mix(in srgb, var(--interactive-accent) 45%, transparent);
+  border-left: 3px solid var(--interactive-accent);
+  border-right: none;
+  border-radius: 12px 0 0 12px;
+  background-color: var(--background-secondary, #161824) !important;
+  background-image: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--interactive-accent) 12%, var(--background-secondary, #191b2b)) 0%,
+    var(--background-secondary, #151722) 55%,
+    var(--background-primary, #11131d) 100%
+  ) !important;
+  background-repeat: no-repeat;
+  background-position: top left;
+  background-size: 100% 100%;
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.42);
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+  transition: right 0.2s ease;
+  user-select: none;
+}
+
+.pdf-container.pdf-studio-open .pdf-studio-drawer {
+  right: 0;
+}
+
+.pdf-studio-header,
+.pdf-studio-row,
+.pdf-studio-quick,
+.pdf-studio-recent,
+.pdf-studio-label-row,
+.pdf-studio-note-card-head,
+.pdf-studio-note-editor-head,
+.pdf-studio-note-editor-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pdf-studio-header {
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(var(--color-accent-rgb), 0.25);
+}
+
+.pdf-studio-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 800;
+  font-size: 0.82em;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-accent);
+}
+
+.pdf-studio-label {
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.pdf-studio-label-row {
+  justify-content: space-between;
+}
+
+.pdf-studio-value {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-accent);
+}
+
+.pdf-studio-quick {
+  justify-content: space-between;
+}
+
+.pdf-studio-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pdf-studio-spacer {
+  flex: 1;
+}
+
+/* Generic controls (padding/box-shadow reset beats Obsidian's default button chrome) */
+.pdf-studio-drawer button,
+.pdf-studio-note-editor button,
+.pdf-studio-pin {
+  box-shadow: none !important;
+  font-family: inherit;
+}
+
+.pdf-studio-icon-btn {
+  width: 28px;
+  height: 26px;
+  padding: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  border: 1px solid rgba(var(--color-accent-rgb), 0.3);
+  background: rgba(var(--color-accent-rgb), 0.1) !important;
+  color: var(--text-normal) !important;
+  cursor: pointer;
+}
+
+.pdf-studio-icon-btn.is-small {
+  width: 22px;
+  height: 22px;
+}
+
+.pdf-studio-icon-btn:hover:not(:disabled) {
+  border-color: var(--interactive-accent);
+  color: var(--text-accent) !important;
+}
+
+.pdf-studio-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.pdf-studio-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 9px;
+  background: rgba(var(--color-accent-rgb), 0.08);
+  border: 1px solid rgba(var(--color-accent-rgb), 0.18);
+}
+
+.pdf-studio-tab {
+  height: 26px;
+  padding: 0 6px !important;
+  border: none !important;
+  border-radius: 7px;
+  background: transparent !important;
+  color: var(--text-muted) !important;
+  font-size: 0.8em;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pdf-studio-tab.is-active,
+.pdf-studio-tab.is-active:hover {
+  background: var(--interactive-accent) !important;
+  color: var(--kasturi-on-accent, var(--text-on-accent)) !important;
+}
+
+.pdf-studio-pane {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pdf-studio-pane.is-active {
+  display: flex;
+}
+
+/* Annotation tool strip */
+.pdf-studio-modes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: rgba(var(--color-accent-rgb), 0.07);
+  border: 1px solid rgba(var(--color-accent-rgb), 0.18);
+}
+
+.pdf-studio-mode {
+  height: 34px;
+  padding: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent !important;
+  border-radius: 8px;
+  background: transparent !important;
+  color: var(--text-normal) !important;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pdf-studio-mode:hover {
+  background: rgba(var(--color-accent-rgb), 0.16) !important;
+}
+
+.pdf-studio-mode.is-active,
+.pdf-studio-mode.is-active:hover {
+  background: var(--interactive-accent) !important;
+  color: var(--kasturi-on-accent, var(--text-on-accent)) !important;
+}
+
+.pdf-studio-palette {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(var(--color-accent-rgb), 0.07);
+  border: 1px solid rgba(var(--color-accent-rgb), 0.18);
+}
+
+.pdf-studio-swatch {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  margin: 0 auto;
+  padding: 0 !important;
+  border-radius: 50%;
+  border: 1.5px solid rgba(128, 128, 128, 0.28) !important;
+  background: var(--pdf-studio-color) !important;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-radius 0.15s ease;
+}
+
+.pdf-studio-swatch.is-small {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+
+.pdf-studio-swatch:hover {
+  transform: scale(1.1);
+}
+
+.pdf-studio-swatch.is-active {
+  border-radius: 8px;
+  transform: scale(1.08);
+  border-color: rgba(255, 255, 255, 0.65) !important;
+}
+
+.pdf-studio-swatch.is-active::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 900;
+  color: #141622;
+  text-shadow: 0 0 3px rgba(255, 255, 255, 0.75);
+  line-height: 1;
+}
+
+.pdf-studio-swatch.is-small.is-active::after {
+  font-size: 10px;
+}
+
+.pdf-studio-slider {
+  width: 100%;
+  accent-color: var(--interactive-accent);
+  cursor: pointer;
+}
+
+.pdf-studio-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.pdf-studio-btn {
+  min-height: 30px;
+  padding: 5px 8px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(var(--color-accent-rgb), 0.24) !important;
+  background: rgba(var(--color-accent-rgb), 0.09) !important;
+  color: var(--text-normal) !important;
+  font-size: 0.8em;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pdf-studio-btn:hover {
+  border-color: var(--interactive-accent) !important;
+  color: var(--text-accent) !important;
+}
+
+.pdf-studio-btn.is-wide {
+  grid-column: 1 / -1;
+}
+
+.pdf-studio-btn.is-primary,
+.pdf-studio-btn.is-primary:hover {
+  background: linear-gradient(90deg, var(--interactive-accent), rgba(var(--color-accent-rgb), 0.88)) !important;
+  border-color: var(--interactive-accent) !important;
+  color: var(--kasturi-on-accent, var(--text-on-accent)) !important;
+}
+
+.pdf-studio-btn.is-danger {
+  border-color: rgba(var(--color-red-rgb), 0.45) !important;
+  background: rgba(var(--color-red-rgb), 0.1) !important;
+  color: var(--text-error) !important;
+}
+
+.pdf-studio-segment {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 5px;
+}
+
+.pdf-studio-seg-btn {
+  height: 28px;
+  padding: 0 4px !important;
+  border-radius: 7px;
+  border: 1px solid rgba(var(--color-accent-rgb), 0.24) !important;
+  background: rgba(var(--color-accent-rgb), 0.08) !important;
+  color: var(--text-normal) !important;
+  font-size: 0.76em;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pdf-studio-seg-btn:hover {
+  border-color: var(--interactive-accent) !important;
+}
+
+.pdf-studio-seg-btn.is-active,
+.pdf-studio-seg-btn.is-active:hover {
+  background: var(--interactive-accent) !important;
+  border-color: var(--interactive-accent) !important;
+  color: var(--kasturi-on-accent, var(--text-on-accent)) !important;
+}
+
+.pdf-studio-pull svg,
+.pdf-studio-tab.is-active svg,
+.pdf-studio-mode.is-active svg,
+.pdf-studio-btn.is-primary svg,
+.pdf-studio-seg-btn.is-active svg {
+  color: inherit !important;
+  stroke: currentColor !important;
+}
+
+/* Notes list */
+.pdf-studio-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pdf-studio-empty {
+  padding: 14px 10px;
+  border-radius: 9px;
+  border: 1px dashed rgba(var(--color-accent-rgb), 0.35);
+  color: var(--text-muted);
+  font-size: 0.82em;
+  text-align: center;
+  line-height: 1.45;
+}
+
+.pdf-studio-note-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 9px;
+  border-radius: 9px;
+  border: 1px solid rgba(var(--color-accent-rgb), 0.2);
+  border-left: 4px solid var(--pdf-studio-color);
+  background: rgba(var(--color-accent-rgb), 0.06);
+  cursor: pointer;
+}
+
+.pdf-studio-note-card:hover,
+.pdf-studio-note-card.is-active {
+  border-color: var(--interactive-accent);
+  border-left-color: var(--pdf-studio-color);
+  background: rgba(var(--color-accent-rgb), 0.13);
+}
+
+.pdf-studio-note-page {
+  font-size: 0.72em;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-accent);
+}
+
+.pdf-studio-note-quote {
+  font-size: 0.78em;
+  font-style: italic;
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pdf-studio-note-body {
+  font-size: 0.84em;
+  color: var(--text-normal);
+  white-space: pre-wrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Note editor popover */
+.pdf-studio-note-editor {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 45;
+  width: min(300px, calc(100% - 24px));
+  max-width: calc(100% - 24px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(var(--color-accent-rgb), 0.5);
+  background: var(--background-primary);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  font-size: var(--font-ui-small);
+}
+
+.pdf-container.pdf-studio-open .pdf-studio-note-editor {
+  right: min(
+    calc(var(--pdf-studio-drawer-width) + 14px),
+    max(12px, calc(100% - min(300px, calc(100% - 24px)) - 12px))
+  );
+  z-index: 46;
+}
+
+.pdf-studio-note-editor-head {
+  justify-content: space-between;
+}
+
+.pdf-studio-note-editor-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--text-accent);
+}
+
+.pdf-studio-note-editor-quote {
+  max-height: 72px;
+  overflow: auto;
+  padding: 6px 8px;
+  border-left: 3px solid var(--pdf-studio-color);
+  border-radius: 4px;
+  background: rgba(var(--color-accent-rgb), 0.06);
+  color: var(--text-muted);
+  font-size: 0.82em;
+  font-style: italic;
+}
+
+.pdf-studio-note-input {
+  width: 100%;
+  min-height: 96px;
+  resize: vertical;
+  box-sizing: border-box;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  font-size: 0.9em;
+  line-height: 1.45;
+}
+
+.pdf-studio-note-input:focus {
+  border-color: var(--interactive-accent);
+  outline: none;
+}
+
+/* ============================================================
+   PDF Studio — page overlay (lives inside .page, above canvas + textLayer)
+   ============================================================ */
+.pdf-studio-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.pdf-studio-mark {
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+  border-radius: 2px;
+}
+
+.pdf-studio-mark.is-highlight {
+  background: var(--pdf-studio-color);
+  opacity: var(--pdf-studio-opacity);
+  mix-blend-mode: multiply;
+}
+
+.pdf-studio-mark.is-underline {
+  border-bottom: 2.5px solid var(--pdf-studio-color);
+  opacity: var(--pdf-studio-opacity);
+  border-radius: 0;
+}
+
+.pdf-studio-mark.has-note {
+  outline: 1.5px dashed var(--pdf-studio-color);
+  outline-offset: 1px;
+}
+
+.pdf-studio-mark.is-pulsing {
+  animation: pdf-studio-pulse 0.65s ease-in-out 3;
+}
+
+@keyframes pdf-studio-pulse {
+  0%,
+  100% {
+    outline: 0 solid transparent;
+  }
+  50% {
+    outline: 3px solid var(--pdf-studio-color);
+    outline-offset: 2px;
+    opacity: 0.85;
+  }
+}
+
+.pdf-studio-pin {
+  position: absolute;
+  z-index: 5;
+  width: 20px;
+  height: 20px;
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(3px, -55%);
+  border: 1.5px solid rgba(0, 0, 0, 0.35) !important;
+  border-radius: 50% 50% 50% 3px;
+  background: var(--pdf-studio-color) !important;
+  color: #1b1b1b !important;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.pdf-studio-pin:hover,
+.pdf-studio-pin.is-pulsing {
+  transform: translate(3px, -55%) scale(1.18);
+}
+
+/* Eraser: annotations become clickable hit targets */
+.pdf-container.pdf-studio-mode-eraser .pdf-studio-mark {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.pdf-container.pdf-studio-mode-eraser .pdf-studio-mark:hover {
+  outline: 2px solid var(--text-error);
+  outline-offset: 1px;
+}
+
+/* Paper modes: filter the page canvas only — never the highlights */
+.pdf-container.pdf-studio-paper-sepia .pdfViewer .canvasWrapper {
+  filter: sepia(0.35) saturate(1.1) brightness(0.96);
+}
+
+.pdf-container.pdf-studio-paper-dark .pdfViewer .canvasWrapper {
+  filter: invert(0.9) hue-rotate(180deg);
+}
+
+.pdf-container.pdf-studio-paper-dark .pdf-studio-mark.is-highlight {
+  mix-blend-mode: screen;
+}
