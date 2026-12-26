@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <strong>Kasturi 🌸 — Official Obsidian Theme</strong><br/>
+  <strong>Kasturi 🌸 — Official Obsidian Theme</strong> · v1.0.1 (<a href="./CHANGELOG.md">Changelog</a>)<br/>
   Made with ❤️ &amp; 🌸 by <a href="https://github.com/Hardik-Sankhla">Hardik Sankhla</a> (<a href="https://github.com/Hardik-Sankhla">https://github.com/Hardik-Sankhla</a>)<br/>
   <sub>Warm precision for deep reading, research, engineering dashboards, and knowledge craft.</sub>
 </p>
@@ -15,7 +15,7 @@
   <a href="#complete-visual-showcase-15-views">Showcase</a> ·
   <a href="https://github.com/Hardik-Sankhla/kasturi-pdf-studio">PDF Studio Plugin</a> ·
   <a href="https://github.com/Hardik-Sankhla/kasturi-workspace-os">Workspace OS Vault</a> ·
-  <a href="./CHANGELOG.md">Changelog (v1.0.0)</a>
+  <a href="./CHANGELOG.md">Changelog (v1.0.1)</a>
 </p>
 
 ---
@@ -213,8 +213,9 @@ irm https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/insta
 
 ```text
 .
-├── manifest.json                         # Kasturi theme manifest (v1.0.0, by Hardik Sankhla)
-├── CHANGELOG.md                          # Release history & v1.0.0 exit criteria
+├── manifest.json                         # Kasturi theme manifest (v1.0.1, by Hardik Sankhla)
+├── CHANGELOG.md                          # Release history & v1.0.1 details
+├── CONTRIBUTING.md                       # Theme & CSS contribution guidelines
 ├── theme.css                             # Original standalone Kasturi theme (MIT)
 ├── screenshot.png                        # 512x288 Community Theme preview image
 ├── LICENSE                               # MIT License (Copyright 2026 Hardik Sankhla)
@@ -240,6 +241,6 @@ irm https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/insta
 ---
 
 <p align="center">
-  <strong>Kasturi 🌸 — Official Obsidian Theme</strong><br/>
+  <strong>Kasturi 🌸 — Official Obsidian Theme</strong> · v1.0.1 (<a href="./CHANGELOG.md">Changelog</a>)<br/>
   Made with ❤️ &amp; 🌸 by <a href="https://github.com/Hardik-Sankhla">Hardik Sankhla</a> (<a href="https://github.com/Hardik-Sankhla">https://github.com/Hardik-Sankhla</a>) · <a href="./LICENSE">MIT License</a>.
 </p>

@@ -7,6 +7,15 @@ This repository follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.0.1] — 2026-12-26 *(CSS Optimization & Community Scorecard Compliance)*
+
+### Changed & Fixed
+- **Zero-Warning CSS Cleanup (`theme.css` & `snippets/pdf-viewer-fix.css`):** Replaced all `!important` overrides with scoped selector specificity, removed `:has()` and partial-support `text-indent: 0` rules, consolidated duplicate CSS & Sakura `<defs>/<use>` SVG definitions (reducing `theme.css` by **56%** from `253 KB` to `110 KB` with 100% computed style parity).
+- **Re-Framed Community Thumbnail (`screenshot.png`):** Adjusted horizontal safe insets on the `512 × 288` preview image so title typography and cards never clip inside the Obsidian Community directory card.
+- **Documentation & Plugin Sync:** Added [`CONTRIBUTING.md`](./CONTRIBUTING.md) and updated bundled `plugins/kasturi-pdf-studio/` mirror to `1.0.2`.
+
+---
+
 ## [1.0.0] — 2026-12-26 *(First Stable Public Release)*
 
 ### Added & Polished

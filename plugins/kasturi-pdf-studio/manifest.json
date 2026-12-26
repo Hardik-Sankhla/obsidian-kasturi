@@ -1,7 +1,7 @@
 {
   "id": "kasturi-pdf-studio",
   "name": "Kasturi PDF Studio",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "minAppVersion": "1.6.0",
   "description": "Zero-reload PDF highlights, underlines, paper modes, and text-anchored notes stored in sidecar data.",
   "author": "Hardik Sankhla ❤️ 🌸",
