@@ -7,6 +7,14 @@ This repository follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.0.2] — 2026-12-26 *(Sub-90 KB Size Optimization & 3:2 Safe Cover)*
+
+### Changed & Fixed
+- **Sub-90 KB `theme.css` Size Pass (`110 KB → 89.2 KB`):** Factorized `<g>`/`<path>`/stamen groups inside inline Sakura SVGs, enabled clean `:is(...)` selector grouping + `csso` deduplication, aliased repeating theme tokens cleanly (`--kb`, `--ks`, `--kp`, `--ka`, `--kb1`), and preserved 100% computed style parity and all 11 Sakura visual checks.
+- **Cover Assets (`screenshot.png` & `assets/kasturi-cover-3x2.png`):** Re-framed `screenshot.png` (`512 × 288`) with `3:2` center safe margins so zero letters clip on `object-fit: cover` cards, and added native `1200 × 800` (`3:2`) cover asset `assets/kasturi-cover-3x2.png`.
+
+---
+
 ## [1.0.1] — 2026-12-26 *(CSS Optimization & Community Scorecard Compliance)*
 
 ### Changed & Fixed

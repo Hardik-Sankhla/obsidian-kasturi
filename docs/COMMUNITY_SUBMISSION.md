@@ -1,14 +1,14 @@
 # Publishing Kasturi to the Obsidian Community Directory
 
-> **Portal Ready:** Theme (`1.0.1`), companion plugin (`1.0.2`), `versions.json`, `screenshot.png`, MIT `LICENSE`, `eslint-plugin-obsidianmd` compliance checks, GitHub build provenance attestations, and Chromium E2E verification are complete.
+> **Portal Ready:** Theme (`1.0.2`), companion plugin (`1.0.2`), `versions.json`, `screenshot.png`, MIT `LICENSE`, `eslint-plugin-obsidianmd` compliance checks, GitHub build provenance attestations, and Chromium E2E verification are complete.
 
 ## 1. Repository Readiness Checklist (`Hardik-Sankhla/obsidian-kasturi`)
 
-- `manifest.json` is set to `1.0.1` (`minAppVersion: "1.6.0"`, author `"Hardik Sankhla ❤️ 🌸"`).
-- `theme.css` is original code authored by Hardik Sankhla (`MIT License`) with zero `!important`, zero `:has()`, compacted SVG definitions (`~110 KB`), and zero remote network requests.
+- `manifest.json` is set to `1.0.2` (`minAppVersion: "1.6.0"`, author `"Hardik Sankhla ❤️ 🌸"`).
+- `theme.css` is original code authored by Hardik Sankhla (`MIT License`) at `~89 KB` with zero `!important`, zero `:has()`, zero `text-indent: 0`, and zero remote network requests.
 - `LICENSE` contains the full MIT License (`Copyright (c) 2026 Hardik Sankhla`).
-- `screenshot.png` at repo root is an exact **512 × 288 px (16:9)** theme preview with generous horizontal safe insets.
-- Matching GitHub Release (`1.0.1`) attaches `manifest.json` and `theme.css`.
+- `screenshot.png` at repo root (`512 × 288`) has `3:2` center safe margins (plus `assets/kasturi-cover-3x2.png` at native `1200 × 800`).
+- Matching GitHub Release (`1.0.2`) attaches `manifest.json` and `theme.css`.
 
 ## 2. Submit Kasturi Theme on Obsidian Community Portal
 
