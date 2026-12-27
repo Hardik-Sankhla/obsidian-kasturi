@@ -1367,6 +1367,12 @@ body .pdf-container .pdfViewer .page button.pdf-studio-pin {
 }
 
 /* Fallback Popout Shareable Modal */
+.modal.kasturi-wide-modal {
+  width: min(860px, 92vw);
+  max-width: 860px;
+  border-radius: 16px;
+}
+
 .pdf-studio-share-modal {
   display: flex;
   flex-direction: column;

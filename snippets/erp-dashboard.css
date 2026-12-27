@@ -356,7 +356,7 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--text-muted);
-  margin: 22px 0 10px 0;
+  margin: 14px 0 8px 0;
 }
 
 .erp-dashboard table.dataview {
@@ -1801,25 +1801,6 @@ body.theme-light .lin-kb-col-head {
    Kasturi Personal Library & Reading OS (.lib-*)
    Palette: Rosewater (#f5e0dc) & Saffron (#e8b878) on Glassmorphic Surfaces
    ========================================================================== */
-.lib-dash-root .lin-header h1 {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  font-size: 1.32em;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text-normal);
-  line-height: 1.2;
-}
-
-.lib-dash-root .lin-subtitle {
-  font-size: 0.8em;
-  color: var(--text-muted);
-  margin-top: 2px;
-  line-height: 1.35;
-}
-
 .lib-dash-root .lin-badge {
   display: inline-flex;
   align-items: center;
@@ -1838,27 +1819,9 @@ body.theme-light .lin-kb-col-head {
   border-color: rgba(245, 224, 220, 0.35);
 }
 
-.lib-kpi-grid .lin-kpi-label {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 .lib-kpi-compact-bar {
   display: none;
   margin-top: 4px;
-}
-
-.lib-kpi-ring-card {
-  flex-direction: row !important;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
 }
 
 .lib-kpi-ring-copy {
@@ -1866,35 +1829,6 @@ body.theme-light .lin-kb-col-head {
   flex-direction: column;
   flex: 1;
   min-width: 0;
-}
-
-.lib-kpi-ring {
-  flex-shrink: 0;
-  width: 42px;
-  height: 42px;
-}
-
-.lib-kpi-ring-track {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.1);
-  stroke-width: 4;
-}
-
-.lib-kpi-ring-fill {
-  fill: none;
-  stroke: var(--kasturi-accent, #f5e0dc);
-  stroke-width: 4;
-  stroke-linecap: round;
-  transform: rotate(-90deg);
-  transform-origin: 24px 24px;
-  transition: stroke-dashoffset 0.35s ease;
-}
-
-.lib-kpi-ring-text {
-  fill: var(--text-normal);
-  font-size: 10px;
-  font-weight: 700;
-  font-family: var(--font-monospace);
 }
 
 .lib-continue-section,
@@ -2044,7 +1978,7 @@ body.theme-light .lin-kb-col-head {
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 12px;
-  padding: 12px 14px;
+  padding: 14px 16px;
 }
 
 .lib-filter-tabs {
@@ -2100,7 +2034,7 @@ body.theme-light .lin-kb-col-head {
 }
 
 .lib-create-bar {
-  margin-bottom: 16px;
+  margin-bottom: 12px;
   gap: 10px;
 }
 
@@ -2282,39 +2216,32 @@ body.theme-light .lib-tag-pill {
   white-space: nowrap;
 }
 
-/* Shareable Studio Docked Right-Side Panel (zero center-blocking bloat) */
+/* Shareable Studio Centered Wide Popup Modal (curved rectangle) */
 .ksh-overlay {
   position: fixed;
   inset: 0;
   z-index: 9999;
   display: flex;
-  align-items: stretch;
-  justify-content: flex-end;
-  padding: 10px;
-  background: rgba(10, 9, 12, 0.24);
-  backdrop-filter: blur(2px);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 9, 12, 0.56);
+  backdrop-filter: blur(6px);
 }
 
 .ksh-modal {
-  width: min(390px, 100%);
-  height: calc(100vh - 20px);
-  max-height: none;
+  width: min(860px, 100%);
+  margin: auto;
+  max-height: 92vh;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 14px 16px;
-  border-radius: 14px;
+  gap: 12px;
+  padding: 18px 20px;
+  border-radius: 16px;
   background: var(--background-primary, #161417);
   border: 1px solid rgba(245, 224, 220, 0.34);
-  box-shadow: -12px 0 36px rgba(0, 0, 0, 0.45);
-}
-
-.ksh-modal.is-wide {
-  width: min(860px, 100%);
-  margin: auto;
-  height: auto;
-  max-height: 92vh;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.62);
 }
 
 .ksh-head {
@@ -2357,15 +2284,11 @@ body.theme-light .lib-tag-pill {
 
 .ksh-canvas {
   width: 100%;
-  max-height: 260px;
+  max-height: 440px;
   object-fit: contain;
-  border-radius: 10px;
+  border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: #110f12;
-}
-
-.ksh-modal.is-wide .ksh-canvas {
-  max-height: 440px;
 }
 
 .ksh-svg-preview {
@@ -2438,34 +2361,7 @@ body .workspace-split.mod-right-split .metadata-property {
   min-height: 26px;
 }
 
-/* Compact Responsive Grids in Narrow Panes & Right Sidebars */
-@container (max-width: 720px) {
-  .lib-dash-root .lin-header {
-    padding: 9px 11px;
-    margin-bottom: 8px;
-  }
-  .lib-dash-root .lin-header h1 {
-    font-size: 1.15em;
-  }
-  .lib-dash-root .lin-actions {
-    gap: 6px;
-    margin-bottom: 8px;
-  }
-  .lib-kpi-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 7px;
-    margin-bottom: 9px;
-  }
-  .lib-kpi-grid .lin-kpi {
-    min-height: 0;
-    padding: 8px 10px;
-  }
-  .lib-kpi-grid .lin-kpi-val {
-    font-size: 1.3em;
-    margin: 2px 0;
-  }
-}
-
+/* Unified Narrow Pane Behavior Across All Dashboards */
 @container (max-width: 560px) {
   .lib-kpi-ring {
     display: none;

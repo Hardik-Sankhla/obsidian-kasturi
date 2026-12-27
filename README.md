@@ -27,7 +27,7 @@
 ### New in v1.1.0 — Personal Library OS, Context-Aware Studio & Editorial Share Cards
 - **Unified `kasturi-pdf-studio` (Kasturi Research & PDF Studio):** Modular ES-bundled engine with a compact two-tier floating selection popover (Dark &amp; Light mode calibrated), **context-aware Right Sidebar** (`Reading & Notes` with Active Note, Continue Reading &amp; 1-click `Insert Quote` on Markdown notes; `Kasturi Studio` with a single-row 6-ink + `+` custom color bar, inline Opacity slider, `2×2` actions &amp; Paper/Zoom strips on PDFs), permanent `Kasturi Library` tab, observation types (`Note`, `Claim`, `Evidence`, `Method`, `Question`, `Limitation`), offline reading resume, companion Markdown sync, and **Synthesis Matrix / Flashcards / Bibliography** exporters.
 - **Unified Kasturi Design System &amp; Monochrome File Explorer:** Consistent `30px` / `7px` controls across theme, dashboards, and PDF Studio, WCAG AA contrast across all 4 flavors (`Dusk`, `Midnight`, `Vellum`, `Alabaster`), clean root-level dashboards (`Dashboard.md`, `Library Dashboard.md`, `Kanban Dashboard.md`), arrow-free File Explorer with unified warm Kasturi monochrome folder icons (`#a69b9f` → `#f5e0dc`), and non-destructive `[data-kpath]` priority (`Library/` first, zero numeric prefixes, zero `:has()`).
-- **Editorial Share &amp; GitHub Profile Studio (`Share Card`):** Minimal `.kasturi-share-btn` triggers in dashboard headers launch client-side PNG share cards (`16:9`, `1:1`, `9:16`) and standalone Dark/Light SVG + Markdown generators for your GitHub profile `README.md`.
+- **Editorial Share &amp; GitHub Profile Studio (`Share`):** Unified `.kasturi-share-btn` triggers across all dashboard headers launch a centered wide Share Studio popup (`16px` curved corners) with client-side PNG share cards (`16:9`, `1:1`, `9:16`) and standalone Dark/Light SVG + Markdown generators for your GitHub profile `README.md`.
 
 ## Choose Your Path
 
@@ -139,7 +139,7 @@ irm https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/insta
 
 ### 1. Cherry Blossom Sanctuary, Bento Dashboards &amp; Personal Library OS
 
-| Personal Library &amp; Research OS (`Library Dashboard.md`) | Bento Dashboard (`Dashboard.md` · `Share Card` &amp; `Reading & Notes`) |
+| Personal Library &amp; Research OS (`Library Dashboard.md`) | Bento Dashboard (`Dashboard.md` · `Share` &amp; `Reading & Notes`) |
 |---|---|
 | ![Personal Library OS](./assets/kasturi-library-dashboard.png) | ![Kasturi Bento Dashboard](./assets/kasturi-dashboard.png) |
 

@@ -1714,12 +1714,13 @@ var ShareableStudioModal = class extends import_obsidian4.Modal {
     const { contentEl } = this;
     contentEl.empty();
     contentEl.addClass("pdf-studio-share-modal");
+    if (this.modalEl && this.modalEl.classList) this.modalEl.classList.add("kasturi-wide-modal");
     const head = contentEl.createDiv({ cls: "pdf-studio-share-head" });
     head.createEl("h2", { text: "Kasturi Shareable & GitHub Profile Studio" });
-    head.createDiv({ cls: "pdf-studio-share-sub", text: "Export high-res PNG flex cards or SVG + Markdown widgets for your GitHub profile README.md." });
+    head.createDiv({ cls: "pdf-studio-share-sub", text: "Export high-res PNG share cards or SVG + Markdown widgets for your GitHub profile README.md." });
     const controls = contentEl.createDiv({ cls: "pdf-studio-share-controls" });
     const modeSel = controls.createEl("select", { cls: "pdf-studio-share-select" });
-    for (const [k, v] of [["reading", "Reading Wrapped"], ["workspace", "Workspace & Code Flex"], ["dual", "Dual Reading \xD7 Build"]]) {
+    for (const [k, v] of [["reading", "Reading Wrapped"], ["workspace", "Workspace & Engineering"], ["dual", "Dual Reading \xD7 Build"]]) {
       const o = modeSel.createEl("option", { value: k, text: v });
       if (k === this.mode) o.selected = true;
     }
@@ -4112,7 +4113,7 @@ var PdfStudioSettingTab = class extends import_obsidian6.PluginSettingTab {
         this.plugin.scheduleSave();
       })
     );
-    new import_obsidian6.Setting(containerEl).setName("Shareables export folder").setDesc("Vault folder for exported PNG flex cards and GitHub Profile README SVG cards.").addText(
+    new import_obsidian6.Setting(containerEl).setName("Shareables export folder").setDesc("Vault folder for exported PNG share cards and GitHub Profile README SVG cards.").addText(
       (tx) => tx.setValue(this.plugin.settings.shareablesFolder || "Attachments/Shareables").onChange((val) => {
         this.plugin.settings.shareablesFolder = normalizeSpace(val).replace(/^\/+|\/+$/g, "") || "Attachments/Shareables";
         this.plugin.scheduleSave();
