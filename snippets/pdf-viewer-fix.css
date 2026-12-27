@@ -500,6 +500,22 @@ body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-btn.is-primary
 }
 
 /* Sidebar Library & Inline Shareables */
+.pdf-studio-sb-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+
+.pdf-studio-sb-kpi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(var(--color-accent-rgb, 245, 224, 220), 0.16);
+  background: rgba(var(--color-accent-rgb, 245, 224, 220), 0.05);
+}
+
 .pdf-studio-sb-lib-list {
   display: flex;
   flex-direction: column;

@@ -2187,3 +2187,35 @@ body .workspace-split.mod-right-split .metadata-container {
 body .workspace-split.mod-right-split .metadata-property {
   min-height: 26px;
 }
+
+/* Compact 2x2 Responsive Grid for Library Dashboard in Narrow Splits */
+@container (max-width: 720px) {
+  .lib-dash-root .lin-header {
+    padding: 10px 14px;
+    margin-bottom: 10px;
+  }
+  .lib-dash-root .lin-header h1 {
+    font-size: 1.25em;
+  }
+  .lib-dash-root .lin-actions {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .lib-dash-root .lin-btn {
+    padding: 4px 9px;
+    font-size: 0.76em;
+  }
+  .lib-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .lib-kpi-grid .lin-kpi {
+    min-height: 68px;
+    padding: 9px 11px;
+  }
+  .lib-kpi-grid .lin-kpi-val {
+    font-size: 1.35em;
+    margin: 4px 0 2px;
+  }
+}
