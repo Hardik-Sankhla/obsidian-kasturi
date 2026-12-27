@@ -1866,6 +1866,27 @@ function openShareableStudio(app, plugin, opts = {}) {
 
 // src/sidebar-view.js
 var import_obsidian5 = require("obsidian");
+function buildCompactFlexButton(label, title, onClick) {
+  const btn = h(
+    "button",
+    { cls: "kasturi-flex-btn is-compact", title, label, onClick },
+    [
+      h("div", { cls: "kasturi-flex-wrap" }, [
+        h("span", { cls: "kasturi-flex-text", text: label }),
+        ...[1, 2, 3, 4, 5, 6].map(
+          (i) => h("div", { cls: `kasturi-flex-flower kf-${i}` }, [
+            h("div", { cls: "kasturi-flex-petal p1" }),
+            h("div", { cls: "kasturi-flex-petal p2" }),
+            h("div", { cls: "kasturi-flex-petal p3" }),
+            h("div", { cls: "kasturi-flex-petal p4" })
+          ])
+        )
+      ])
+    ]
+  );
+  btn.type = "button";
+  return btn;
+}
 var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
   constructor(leaf, plugin) {
     super(leaf);
@@ -1942,30 +1963,13 @@ var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
       title: "Search All Highlights & @Claims",
       onClick: () => new HighlightSearchModal(this.app, this.plugin).open()
     });
-    const mkFlexBtn = (label, onClick) => h(
-      "button",
-      { cls: "kasturi-flex-btn is-compact", title: "Open Kasturi Flex Share Studio", onClick },
-      [
-        h("div", { cls: "kasturi-flex-wrap" }, [
-          h("span", { cls: "kasturi-flex-text", text: label }),
-          ...[1, 2, 3, 4, 5, 6].map(
-            (i) => h("div", { cls: `kasturi-flex-flower kf-${i}` }, [
-              h("div", { cls: "kasturi-flex-petal p1" }),
-              h("div", { cls: "kasturi-flex-petal p2" }),
-              h("div", { cls: "kasturi-flex-petal p3" }),
-              h("div", { cls: "kasturi-flex-petal p4" })
-            ])
-          )
-        ])
-      ]
-    );
-    this.ui.shareTopBtn = mkFlexBtn("Flex", () => this.setTab("share"));
+    this.ui.shareTopBtn = buildCompactFlexButton("Flex", "Open Kasturi Flex Share Studio", () => this.setTab("share"));
     const topBar = h("div", { cls: "pdf-studio-sb-topbar" }, [
       h("div", { cls: "pdf-studio-sb-brand" }, [
         createIconEl("sparkles", 13),
-        h("span", { text: "Kasturi Studio" })
+        h("span", { text: "Kasturi" })
       ]),
-      h("div", { cls: "pdf-studio-row" }, [this.ui.shareTopBtn, this.ui.searchBtn, this.ui.undoBtn, this.ui.redoBtn])
+      h("div", { cls: "pdf-studio-sb-tools" }, [this.ui.shareTopBtn, this.ui.searchBtn, this.ui.undoBtn, this.ui.redoBtn])
     ]);
     const permanentNav = h("div", { cls: "pdf-studio-sb-quicknav" }, [
       h("button", {
@@ -2716,33 +2720,21 @@ var KasturiLibrarySidebarView = class extends import_obsidian5.ItemView {
     const topBar = h("div", { cls: "pdf-studio-sb-topbar" }, [
       h("div", { cls: "pdf-studio-sb-brand" }, [
         createIconEl("book", 13),
-        h("span", { text: "Kasturi Library" })
+        h("span", { text: "Library" })
       ]),
-      h("div", { cls: "pdf-studio-row" }, [
+      h("div", { cls: "pdf-studio-sb-tools" }, [
+        buildCompactFlexButton(
+          "Flex",
+          "Flex Reading Card & GitHub README",
+          () => void this.plugin.openSidebarTab("share", { mode: "reading" })
+        ),
         h("button", {
           cls: "pdf-studio-icon-btn is-small",
           icon: ["search", 13],
           label: "Search all highlights",
           title: "Search Highlights & @Claims",
           onClick: () => new HighlightSearchModal(this.app, this.plugin).open()
-        }),
-        h("button", {
-          cls: "kasturi-flex-btn is-compact",
-          title: "Flex Reading Card & GitHub README",
-          onClick: () => void this.plugin.openSidebarTab("share", { mode: "reading" })
-        }, [
-          h("div", { cls: "kasturi-flex-wrap" }, [
-            h("span", { cls: "kasturi-flex-text", text: "Flex" }),
-            ...[1, 2, 3, 4, 5, 6].map(
-              (i) => h("div", { cls: `kasturi-flex-flower kf-${i}` }, [
-                h("div", { cls: "kasturi-flex-petal p1" }),
-                h("div", { cls: "kasturi-flex-petal p2" }),
-                h("div", { cls: "kasturi-flex-petal p3" }),
-                h("div", { cls: "kasturi-flex-petal p4" })
-              ])
-            )
-          ])
-        ])
+        })
       ])
     ]);
     const permanentNav = h("div", { cls: "pdf-studio-sb-quicknav" }, [
@@ -2837,23 +2829,57 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
     this.registerEvent(ws.on("layout-change", onChange));
     this.registerEvent(ws.on("active-leaf-change", onChange));
     this.registerEvent(ws.on("file-open", onChange));
-    this.registerEvent(this.app.vault.on("rename", (file, oldPath) => this.onRename(file, oldPath)));
-    this.registerEvent(this.app.vault.on("delete", (file) => this.onDelete(file)));
+    this.registerEvent(this.app.vault.on("create", () => this.syncFileExplorerOrder()));
+    this.registerEvent(this.app.vault.on("rename", (file, oldPath) => {
+      this.onRename(file, oldPath);
+      this.syncFileExplorerOrder();
+    }));
+    this.registerEvent(this.app.vault.on("delete", (file) => {
+      this.onDelete(file);
+      this.syncFileExplorerOrder();
+    }));
     this.registerEvent(this.app.metadataCache.on("changed", (file) => handleMetadataChanged(this, file)));
     this.hookDocument(activeDocument);
     this.registerCommands();
     this.addSettingTab(new PdfStudioSettingTab(this.app, this));
-    this.registerInterval(window.setInterval(() => this.ensureMounts(), 1e3));
+    this.registerInterval(window.setInterval(() => {
+      this.ensureMounts();
+      this.syncFileExplorerOrder();
+    }, 1e3));
     this.registerInterval(window.setInterval(() => tickReadingTime(this), 3e4));
     ws.onLayoutReady(async () => {
       this.ensureMounts();
+      this.syncFileExplorerOrder();
       await this.ensureSidebarLeaf(Boolean(this.settings.autoOpenDrawer));
       await this.ensureLibrarySidebarLeaf(false);
       this.refreshSidebars();
     });
   }
+  /**
+   * Stamp root File Explorer `.tree-item` wrappers with `data-kpath` so Kasturi CSS
+   * can order core folders (`Library`, `Daily Logs`, etc.) without `:has()` or folder renames.
+   */
+  syncFileExplorerOrder() {
+    const ws = this.app && this.app.workspace;
+    if (!ws || typeof ws.getLeavesOfType !== "function") return;
+    const leaves = ws.getLeavesOfType("file-explorer") || [];
+    for (const leaf of leaves) {
+      const container = leaf && leaf.view && leaf.view.containerEl;
+      if (!container || typeof container.querySelectorAll !== "function") continue;
+      const items = container.querySelectorAll(".tree-item-self[data-path]");
+      for (const selfEl of items) {
+        const treeItem = selfEl.closest ? selfEl.closest(".tree-item") : selfEl.parentElement;
+        if (treeItem && selfEl.dataset && selfEl.dataset.path) {
+          if (treeItem.getAttribute("data-kpath") !== selfEl.dataset.path) {
+            treeItem.setAttribute("data-kpath", selfEl.dataset.path);
+          }
+        }
+      }
+    }
+  }
   onActiveOrOpen() {
     this.ensureMounts();
+    this.syncFileExplorerOrder();
     const leaf = this.app.workspace.activeLeaf;
     const isPdf = leaf && leaf.view && leaf.view.file && leaf.view.file.extension === "pdf";
     if (isPdf && this.settings.autoOpenDrawer) {
@@ -2956,11 +2982,12 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
     return true;
   }
   editInSidebar(path, id) {
-    const views = this.getSidebarViews();
-    if (!views.length) return false;
-    const view = views[0];
-    if (typeof this.app.workspace.revealLeaf === "function") {
-      void this.app.workspace.revealLeaf(view.leaf);
+    const ws = this.app && this.app.workspace;
+    const leaves = ws && typeof ws.getLeavesOfType === "function" && ws.getLeavesOfType(VIEW_TYPE_KASTURI_SIDEBAR) || [];
+    const view = leaves[0] && leaves[0].view;
+    if (!view || typeof view.beginEdit !== "function") return false;
+    if (typeof ws.revealLeaf === "function") {
+      void ws.revealLeaf(leaves[0]);
     }
     view.beginEdit(path, id);
     return true;

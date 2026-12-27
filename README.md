@@ -25,8 +25,9 @@
 ---
 
 ### New in v1.1.0 — Personal Library OS, Research Deliverables & Social Shareables
-- **Unified `kasturi-pdf-studio` (Kasturi Research & PDF Studio):** Modular TypeScript/ES-bundled engine with viewport-clamped floating selection popover, observation types (`Note`, `Claim`, `Evidence`, `Method`, `Question`, `Limitation`), offline reading resume, two-way fenced Companion Markdown sync, and 1-click **Literature Synthesis Matrix**, **Study Flashcards Pack**, and **Annotated Bibliography Dossier** exporters.
-- **Social & GitHub Profile Shareable Studio:** Built-in PNG flex card renderer (`16:9`, `1:1`, `9:16`) and standalone Dark/Light SVG + Markdown generator for your GitHub profile `README.md` across Reading Wrapped and Workspace Kanban.
+- **Unified `kasturi-pdf-studio` (Kasturi Research & PDF Studio):** Modular ES-bundled engine with a compact two-tier floating selection popover (Dark &amp; Light mode calibrated), docked Right Sidebar (`Kasturi Library` &amp; `Kasturi Studio`), observation types (`Note`, `Claim`, `Evidence`, `Method`, `Question`, `Limitation`), offline reading resume, two-way fenced Companion Markdown sync, and 1-click **Literature Synthesis Matrix**, **Study Flashcards Pack**, and **Annotated Bibliography Dossier** exporters.
+- **Unified Kasturi Design System &amp; Root Dashboards:** Consistent `30px` / `6px` controls across theme, dashboards, and PDF Studio, WCAG AA contrast across all 4 flavors (`Dusk`, `Midnight`, `Vellum`, `Alabaster`), clean root-level dashboards (`Dashboard.md`, `Library Dashboard.md`, `Kanban Dashboard.md`), and non-destructive `[data-kpath]` File Explorer priority (`Library/` first, zero numeric prefixes, zero `:has()`).
+- **Social &amp; GitHub Profile Shareable Studio (`Flex`):** Animated Cherry Blossom **Flex** triggers launch client-side PNG flex card rendering (`16:9`, `1:1`, `9:16`) and standalone Dark/Light SVG + Markdown generators for your GitHub profile `README.md` across Reading Wrapped and Workspace Kanban.
 
 ## Choose Your Path
 
@@ -91,7 +92,7 @@ irm https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/insta
 3. **Customize Flavors &amp; Stationery (`Settings → Community plugins → Style Settings`):**
    - Enable **Style Settings** (`kasturi-theme-settings`) to switch between **Kasturi Dusk**, **Kasturi Midnight**, **Kasturi Vellum**, and **Kasturi Alabaster**, change default **Notebook Paper** (`Plain`, `Dot Grid`, `Engineering Grid`, `Ruled Lined`), or toggle Cherry Blossom and workspace options individually.
    - *(All Cherry Blossom canopy, blooming checkboxes, floral dividers, and Dusk styling work cleanly even without extra plugins.)*
-4. **Confirm Kasturi PDF Studio (`Settings → Community plugins`):** Toggle **Kasturi PDF Studio** ON (or enable all plugins if using Mode `[3]` Kasturi Workspace OS), then open any `.pdf` and pull open the right-edge drawer.
+4. **Confirm Kasturi PDF Studio (`Settings → Community plugins`):** Toggle **Kasturi Research &amp; PDF Studio** ON (or enable all plugins if using Mode `[3]` Kasturi Workspace OS), then open any `.pdf` to use the docked **Right Sidebar** (`Library` &amp; `Studio`) and floating selection capsule.
 
 ---
 
@@ -115,7 +116,7 @@ irm https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/insta
 > Full HD MP4: [`./assets/kasturi-intro.mp4`](./assets/kasturi-intro.mp4)
 
 ### 2. Kasturi PDF Studio Tour (Zero-Reload Highlights, Marginalia &amp; Paper Modes)
-*Slide-out drawer → Text selection without focus theft → 20-color palette &amp; live Opacity slider → Underline mode → Anchored Note popover &amp; pin pulse → Markdown export → Sepia, Dark/Inverted &amp; Light Vellum Paper Modes.*
+*Docked Right Sidebar (`Library` &amp; `Studio`) → Two-tier floating selection capsule without focus theft → Calibrated palette &amp; live Opacity slider → Underline mode → Anchored Note popover &amp; pin pulse → Markdown &amp; Deliverable exports → Sepia, Dark/Inverted &amp; Light Vellum Paper Modes.*
 
 <p align="center">
   <img src="./assets/kasturi-pdf-studio-tour.gif" alt="Kasturi PDF Studio Walkthrough" width="94%" />
@@ -168,7 +169,7 @@ irm https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/insta
 
 ### 4. Kasturi PDF Studio &amp; Responsive Split-Pane Layouts
 
-| PDF Studio Drawer &amp; 20-Shade Palette | Text-Anchored Marginalia &amp; Markdown Export |
+| PDF Studio Right Sidebar &amp; Palette | Text-Anchored Marginalia &amp; Markdown Export |
 |---|---|
 | ![Kasturi PDF Studio](./assets/kasturi-hero-preview.png) | ![Kasturi Notes Editor](./assets/kasturi-notes-export.png) |
 
@@ -206,10 +207,11 @@ irm https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/insta
 ### 3. Editorial Typography &amp; Kasturi Multi-Column (`snippets/dev-productivity.css`, `snippets/kasturi-multi-column.css`)
 - **Translucent Gradient Headings**, responsive `> [!multi-column]` Flex/Grid callout cards, `.list-cards` grids, step-flow pipelines (`.flow-steps`), `.spec-grid` cards, sleek striped tables, and Obsidian `.base` tracker views.
 
-### 4. Kasturi PDF Studio ([`kasturi-pdf-studio`](https://github.com/Hardik-Sankhla/kasturi-pdf-studio))
-- **Zero-Reload Sidecar Persistence**: Annotations store as normalized page-relative coordinates (`0.0–1.0`) in plugin `data.json`—never modifying `.pdf` binaries or interrupting scroll/zoom—with automatic `vault.on("delete")` cleanup and orphan pruning in Settings.
-- **Virtualized PDF.js Sync &amp; Touch Support**: Hooks into `pagerendered` &amp; `textlayerrendered` (including async distant-page pulse timing), supports mouse + touch/stylus (`pointerup`) drag selection, and preserves zoom presets (`80%`, `100%`, `125%`, `Fit`).
-- **Full Annotation Toolset &amp; Command Palette**: Cursor, Chisel Highlighter, Underline, Anchored Note, Eraser, `Ctrl+Z` / `Ctrl+Y` undo/redo, 8 Obsidian Command Palette shortcuts, `PluginSettingTab` defaults, 20-color palette with recent strip, Opacity slider (`20%–75%`), Markdown export, and **Default / Sepia / Dark** canvas paper modes.
+### 4. Kasturi Research &amp; PDF Studio ([`kasturi-pdf-studio`](https://github.com/Hardik-Sankhla/kasturi-pdf-studio))
+- **Docked Right Sidebar &amp; Floating Selection Popover**: Permanent `Library` and `Kasturi Studio` right-sidebar tabs paired with an ultra-compact two-tier floating selection capsule, clean PDF toolbar strip (`Paper`, `Library`, `Studio`), and zero wasted vertical/horizontal space at any viewport (`390px`–`1440px`).
+- **Zero-Reload Sidecar Persistence &amp; Two-Way Companion Notes**: Annotations, observation types (`Claim`, `Evidence`, `Method`, `Question`, `Limitation`), and reading progress store in plugin `data.json` and fenced `Library/Notes/<Title> - Notes.md` blocks (`<!-- kasturi-annotations:start/end -->`)—never mutating `.pdf` binaries.
+- **Virtualized PDF.js Sync &amp; Touch Support**: Hooks into `pagerendered` &amp; `textlayerrendered` (including async distant-page pulse timing), supports mouse + touch/stylus (`pointerup`) drag selection, preserves zoom presets, and resumes your last page automatically.
+- **Full Research &amp; Shareable Suite**: Chisel Highlighter, Underline, Anchored Note, Eraser, `Ctrl+Z` / `Ctrl+Y` undo/redo, Obsidian Command Palette shortcuts, 1-click **Literature Synthesis Matrix / Flashcards / Bibliography** exporters, and **Cherry Blossom Flex** PNG + GitHub README SVG cards.
 
 ---
 

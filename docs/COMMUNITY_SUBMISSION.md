@@ -1,14 +1,14 @@
 # Publishing Kasturi to the Obsidian Community Directory
 
-> **Portal Ready:** Theme (`1.0.2`), companion plugin (`1.0.2`), `versions.json`, `screenshot.png`, MIT `LICENSE`, `eslint-plugin-obsidianmd` compliance checks, GitHub build provenance attestations, and Chromium E2E verification are complete.
+> **Portal Ready:** Theme (`1.1.0`), companion plugin (`1.1.0`), `versions.json`, `screenshot.png`, MIT `LICENSE`, `eslint-plugin-obsidianmd` compliance checks, GitHub build provenance attestations, and multi-viewport Chromium E2E verification are complete.
 
 ## 1. Repository Readiness Checklist (`Hardik-Sankhla/obsidian-kasturi`)
 
-- `manifest.json` is set to `1.0.2` (`minAppVersion: "1.6.0"`, author `"Hardik Sankhla ❤️ 🌸"`).
-- `theme.css` is original code authored by Hardik Sankhla (`MIT License`) at `~89 KB` with zero `!important`, zero `:has()`, zero `text-indent: 0`, and zero remote network requests.
+- `manifest.json` is set to `1.1.0` (`minAppVersion: "1.6.0"`, author `"Hardik Sankhla ❤️ 🌸"`).
+- `theme.css` is original code authored by Hardik Sankhla (`MIT License`) at `~89.6 KB` (`< 90 KB`) with zero `!important`, zero `:has()`, zero `text-indent: 0`, zero cyclic CSS variables, WCAG AA contrast across all 4 flavors, and zero remote network requests.
 - `LICENSE` contains the full MIT License (`Copyright (c) 2026 Hardik Sankhla`).
 - `screenshot.png` at repo root (`512 × 288`) has `3:2` center safe margins (plus `assets/kasturi-cover-3x2.png` at native `1200 × 800`).
-- Matching GitHub Release (`1.0.2`) attaches `manifest.json` and `theme.css`.
+- Matching GitHub Release (`1.1.0`) attaches `manifest.json` and `theme.css`.
 
 ## 2. Submit Kasturi Theme on Obsidian Community Portal
 
@@ -20,7 +20,7 @@
 
 ## 3. Submit Companion Plugin (`Hardik-Sankhla/kasturi-pdf-studio`)
 
-1. Ensure `manifest.json` (`1.0.2`, `minAppVersion: "1.6.0"`), `versions.json`, `package.json`, `package-lock.json`, and GitHub Release (`1.0.2`) attach attested `main.js`, `styles.css`, and `manifest.json`.
+1. Ensure `manifest.json` (`1.1.0`, `minAppVersion: "1.6.0"`), `versions.json`, `package.json`, `package-lock.json`, and GitHub Release (`1.1.0`) attach attested `main.js`, `styles.css`, and `manifest.json`.
 2. Open **Plugins → New plugin** (`https://community.obsidian.md/account/plugins/new`):
    - **GitHub repository URL:** `https://github.com/Hardik-Sankhla/kasturi-pdf-studio`
 3. Users can also install immediately via **BRAT** (`Hardik-Sankhla/kasturi-pdf-studio`) or the one-line installer in [README.md](../README.md).

@@ -7,14 +7,14 @@ Ready-to-post copy for when you choose to flip `obsidian-kasturi` and `kasturi-p
 ## 1. Reddit (`r/ObsidianMD`) — Image Gallery or Native Video Post
 
 **Suggested Title:**
-> Kasturi 🌸 — Official Obsidian Theme (Made with ❤️ &amp; 🌸 by Hardik Sankhla) — Translucent Cherry Blossoms, 4 Dusk/Light Flavors, Bento &amp; Heatmap Dashboards + Zero-Reload PDF Studio
+> Kasturi 🌸 — Official Obsidian Theme (Made with ❤️ &amp; 🌸 by Hardik Sankhla) — Personal Library OS, Translucent Cherry Blossoms, 4 WCAG AA Flavors, Root Dashboards, Cherry Blossom Flex Cards &amp; Zero-Reload PDF Studio
 
 **First Comment:**
 ```markdown
-Hey r/ObsidianMD! Here are the links and 1-command installer for **Kasturi 🌸 — Official Obsidian Theme** (MIT open source):
+Hey r/ObsidianMD! Here are the links and 1-command installer for **Kasturi 🌸 — Official Obsidian Theme** (v1.1.0, MIT open source):
 
 - **Theme (`obsidian-kasturi`):** https://github.com/Hardik-Sankhla/obsidian-kasturi
-- **Zero-Reload PDF Plugin (`kasturi-pdf-studio`, BRAT-ready):** https://github.com/Hardik-Sankhla/kasturi-pdf-studio
+- **Research & PDF Studio (`kasturi-pdf-studio`, BRAT-ready):** https://github.com/Hardik-Sankhla/kasturi-pdf-studio
 - **Pre-Wired Vault (`kasturi-workspace-os`):** https://github.com/Hardik-Sankhla/kasturi-workspace-os
 
 ### 1-Command Setup
@@ -30,7 +30,7 @@ On **Windows PowerShell**:
 ## 2. Official Obsidian Discord (`#share-and-showcase` / `#themes`)
 
 ```markdown
-✿ **Kasturi 🌸 — Official Obsidian Theme** (Made with ❤️ & 🌸 by Hardik Sankhla · https://github.com/Hardik-Sankhla · MIT) — Warm Rosewater (`#f5e0dc`) workspace with translucent background Cherry Blossoms, 4 calibrated Dark &amp; Light flavors (`Dusk`, `Midnight`, `Vellum`, `Alabaster`), Kasturi notebook paper modes (`kasturi-dots` / `kasturi-grid` / `kasturi-ruled`), Bento Dashboards, Multi-Column CSS, and **Kasturi PDF Studio** (zero-reload sidecar PDF highlights + anchored notes + adaptive Sepia/Dark paper modes).
+✿ **Kasturi 🌸 — Official Obsidian Theme v1.1.0** (Made with ❤️ & 🌸 by Hardik Sankhla · https://github.com/Hardik-Sankhla · MIT) — Warm Rosewater (`#f5e0dc`) workspace with translucent background Cherry Blossoms, 4 WCAG AA Dark &amp; Light flavors (`Dusk`, `Midnight`, `Vellum`, `Alabaster`), unified `30px` controls, Cherry Blossom **Flex** shareable cards (PNG + GitHub README SVG), Personal Library OS, Bento/Kanban root dashboards, Multi-Column CSS, and **Kasturi Research & PDF Studio** (docked Right Sidebar + floating selection capsule + 1-click Synthesis Matrix/Flashcards/Bibliography exporters).
 
 - **Theme &amp; Guided Installer:** https://github.com/Hardik-Sankhla/obsidian-kasturi
 - **PDF Studio Plugin (BRAT):** https://github.com/Hardik-Sankhla/kasturi-pdf-studio

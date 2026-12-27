@@ -7,11 +7,15 @@ This repository follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [1.1.0] — 2026-12-28 *(Personal Library & Offline Reading OS Release)*
+## [1.1.0] — 2026-12-28 *(Personal Library OS & Unified UI/UX Release)*
 
-### Added
-- **Library Dashboard & Shelf Styling (`snippets/erp-dashboard.css` & `theme.css`):** Added responsive `.lib-*` styles (book spine cards, Rosewater-to-Saffron progress bars, KPI progress ring, status filter tabs, search/sort bar, tag pills, and light-mode contrast rules) while keeping `theme.css` strictly under 90 KB.
-- **Research Observations, Deliverables & Shareables Studio:** Added `.ksh-*` modal and `.lib-obs-*` research observation/milestone styles to `snippets/erp-dashboard.css`, and synced modular **Kasturi Research & PDF Studio** (`kasturi-pdf-studio` v1.1.0 with Claim/Evidence/Method/Question/Limitation pills, Synthesis Matrix / Flashcards / Bibliography exporters, and Social PNG + GitHub README SVG Shareable Studio) into `plugins/kasturi-pdf-studio/` and `snippets/pdf-viewer-fix.css`.
+### Added & Redesigned
+- **Unified Kasturi Button & Surface Architecture (`theme.css`, `snippets/erp-dashboard.css`, `plugins/kasturi-pdf-studio/`):** Standardized controls across dashboards and PDF Studio (`height: 30px`, `border-radius: 6px`, `1px` hairline borders, `-1px` hover lift, `:focus-visible` rings, and `tabular-nums` alignment) alongside `10px` cards and `14px` modals.
+- **Cherry Blossom `Flex` Action Button:** Added the animated Rosewater/Saffron Cherry Blossom `Flex` button (adapted under MIT License from `yaroslavas2001/lovely-fox-50`) for contextual PNG & GitHub README SVG sharing across dashboards and Right Sidebar tabs.
+- **Clean File Explorer Hierarchy (`[data-kpath]`):** Ordered core folders (`Library` first, followed by `Daily Logs`, `Inbox`, `Projects`, `ML Systems`, `Engineering & Study`, `Career & Jobs`, `Templates`, and root dashboards) via CSS `order` on `data-kpath` with **zero `:has()`** selectors and zero numeric folder prefixes.
+- **Library Dashboard & Shelf Styling (`snippets/erp-dashboard.css` & `theme.css`):** Added responsive `.lib-*` styles (book spine cards, Rosewater-to-Saffron progress bars, KPI progress ring, status filter tabs, search/sort bar, tag pills, and light-mode contrast rules) while keeping `theme.css` strictly under 90 KB (`~89.6 KB`, zero `!important`, zero `:has()`).
+- **Light Mode WCAG AA & Reading Ergonomics (`theme.css` & `snippets/dev-productivity.css`):** Fixed cyclic `--kb` variable definition, added full `body.theme-light` `--kw3..--kw9` surface tokens, calibrated Vellum & Alabaster semantic badge/status/popover contrast to WCAG AA, and refined Markdown note ergonomics (`box-sizing: border-box`, `72ch` comfortable reading measure, responsive narrow-pane tables).
+- **Docked Right Sidebar, Observations & Deliverables:** Synced modular **Kasturi Research & PDF Studio** (`kasturi-pdf-studio` v1.1.0 with docked Right Sidebar `Kasturi Library` + `Kasturi Studio` tabs, compact two-tier Floating Selection Popover, `Claim/Evidence/Method/Question/Limitation` pills, Synthesis Matrix / Flashcards / Bibliography exporters, and Social PNG + GitHub README SVG Shareables Studio).
 
 ---
 
