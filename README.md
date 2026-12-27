@@ -24,10 +24,10 @@
 
 ---
 
-### New in v1.1.0 — Personal Library OS, Research Deliverables & Social Shareables
-- **Unified `kasturi-pdf-studio` (Kasturi Research & PDF Studio):** Modular ES-bundled engine with a compact two-tier floating selection popover (Dark &amp; Light mode calibrated), docked Right Sidebar (`Kasturi Library` &amp; `Kasturi Studio`), observation types (`Note`, `Claim`, `Evidence`, `Method`, `Question`, `Limitation`), offline reading resume, two-way fenced Companion Markdown sync, and 1-click **Literature Synthesis Matrix**, **Study Flashcards Pack**, and **Annotated Bibliography Dossier** exporters.
-- **Unified Kasturi Design System &amp; Root Dashboards:** Consistent `30px` / `7px` controls across theme, dashboards, and PDF Studio, WCAG AA contrast across all 4 flavors (`Dusk`, `Midnight`, `Vellum`, `Alabaster`), clean root-level dashboards (`Dashboard.md`, `Library Dashboard.md`, `Kanban Dashboard.md`), and non-destructive `[data-kpath]` File Explorer priority (`Library/` first, zero numeric prefixes, zero `:has()`).
-- **Social &amp; GitHub Profile Shareable Studio (`Flex`):** Animated Cherry Blossom **Flex** triggers launch client-side PNG flex card rendering (`16:9`, `1:1`, `9:16`) and standalone Dark/Light SVG + Markdown generators for your GitHub profile `README.md` across Reading Wrapped and Workspace Kanban.
+### New in v1.1.0 — Personal Library OS, Context-Aware Studio & Editorial Share Cards
+- **Unified `kasturi-pdf-studio` (Kasturi Research & PDF Studio):** Modular ES-bundled engine with a compact two-tier floating selection popover (Dark &amp; Light mode calibrated), **context-aware Right Sidebar** (`Reading & Notes` with Active Note, Continue Reading &amp; 1-click `Insert Quote` on Markdown notes; `Kasturi Studio` with a single-row 6-ink + `+` custom color bar, inline Opacity slider, `2×2` actions &amp; Paper/Zoom strips on PDFs), permanent `Kasturi Library` tab, observation types (`Note`, `Claim`, `Evidence`, `Method`, `Question`, `Limitation`), offline reading resume, companion Markdown sync, and **Synthesis Matrix / Flashcards / Bibliography** exporters.
+- **Unified Kasturi Design System &amp; Monochrome File Explorer:** Consistent `30px` / `7px` controls across theme, dashboards, and PDF Studio, WCAG AA contrast across all 4 flavors (`Dusk`, `Midnight`, `Vellum`, `Alabaster`), clean root-level dashboards (`Dashboard.md`, `Library Dashboard.md`, `Kanban Dashboard.md`), arrow-free File Explorer with unified warm Kasturi monochrome folder icons (`#a69b9f` → `#f5e0dc`), and non-destructive `[data-kpath]` priority (`Library/` first, zero numeric prefixes, zero `:has()`).
+- **Editorial Share &amp; GitHub Profile Studio (`Share Card`):** Minimal `.kasturi-share-btn` triggers in dashboard headers launch client-side PNG share cards (`16:9`, `1:1`, `9:16`) and standalone Dark/Light SVG + Markdown generators for your GitHub profile `README.md`.
 
 ## Choose Your Path
 
@@ -139,17 +139,17 @@ irm https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/insta
 
 ### 1. Cherry Blossom Sanctuary, Bento Dashboards &amp; Personal Library OS
 
-| Personal Library &amp; Research OS (`Library Dashboard.md`) | Bento Dashboard (`Dashboard.md` · `Flex` Header &amp; Continue Reading) |
+| Personal Library &amp; Research OS (`Library Dashboard.md`) | Bento Dashboard (`Dashboard.md` · `Share Card` &amp; `Reading & Notes`) |
 |---|---|
 | ![Personal Library OS](./assets/kasturi-library-dashboard.png) | ![Kasturi Bento Dashboard](./assets/kasturi-dashboard.png) |
 
-| Cherry Blossom Sanctuary (Clean File Explorer &amp; Empty Tab) | Scrolled Dashboard (Continue Reading, Heatmap, Tasks &amp; Quick Notes) |
+| Cherry Blossom Sanctuary (Arrow-Free Monochrome Explorer) | Scrolled Dashboard (Continue Reading, Heatmap, Tasks &amp; Quick Notes) |
 |---|---|
 | ![Kasturi Empty Sanctuary](./assets/kasturi-empty-sanctuary.png) | ![Kasturi Calendar &amp; Heatmap](./assets/kasturi-dashboard-calendar-tasks.png) |
 
-| Kasturi Flex Studio (PNG Cards &amp; GitHub Profile SVG) | Dual Interactive Terminals &amp; Split-Pane Cheatsheet |
+| Kasturi Share Studio (PNG Cards &amp; GitHub Profile SVG) | Dual Interactive Terminals &amp; Split-Pane Cheatsheet |
 |---|---|
-| ![Kasturi Flex Studio](./assets/kasturi-flex-studio.png) | ![Kasturi Dual Terminals](./assets/kasturi-terminals-cheatsheet.png) |
+| ![Kasturi Share Studio](./assets/kasturi-flex-studio.png) | ![Kasturi Dual Terminals](./assets/kasturi-terminals-cheatsheet.png) |
 
 ### 2. All 4 Curated Color Flavors (Dark &amp; Light)
 
@@ -212,10 +212,10 @@ irm https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/insta
 - **Translucent Gradient Headings**, responsive `> [!multi-column]` Flex/Grid callout cards, `.list-cards` grids, step-flow pipelines (`.flow-steps`), `.spec-grid` cards, sleek striped tables, and Obsidian `.base` tracker views.
 
 ### 4. Kasturi Research &amp; PDF Studio ([`kasturi-pdf-studio`](https://github.com/Hardik-Sankhla/kasturi-pdf-studio))
-- **Docked Right Sidebar &amp; Floating Selection Popover**: Permanent `Library` and `Kasturi Studio` right-sidebar tabs paired with an ultra-compact two-tier floating selection capsule, clean PDF toolbar strip (`Paper`, `Library`, `Studio`), and zero wasted vertical/horizontal space at any viewport (`390px`–`1440px`).
-- **Zero-Reload Sidecar Persistence &amp; Two-Way Companion Notes**: Annotations, observation types (`Claim`, `Evidence`, `Method`, `Question`, `Limitation`), and reading progress store in plugin `data.json` and fenced `Library/Notes/<Title> - Notes.md` blocks (`<!-- kasturi-annotations:start/end -->`)—never mutating `.pdf` binaries.
-- **Virtualized PDF.js Sync &amp; Touch Support**: Hooks into `pagerendered` &amp; `textlayerrendered` (including async distant-page pulse timing), supports mouse + touch/stylus (`pointerup`) drag selection, preserves zoom presets, and resumes your last page automatically.
-- **Full Research &amp; Shareable Suite**: Chisel Highlighter, Underline, Anchored Note, Eraser, `Ctrl+Z` / `Ctrl+Y` undo/redo, Obsidian Command Palette shortcuts, 1-click **Literature Synthesis Matrix / Flashcards / Bibliography** exporters, and **Cherry Blossom Flex** PNG + GitHub README SVG cards.
+- **Context-Aware Right Sidebar &amp; Floating Selection Popover:** Permanent `Library` and context-aware `Kasturi Studio` right-sidebar tabs—automatically switching between `Reading & Notes` (Active Note, Continue Reading, Recent Highlights w/ 1-click `Insert Quote`) on Markdown notes and full `Kasturi Studio` (`6`-ink bar + `+` custom picker, inline Opacity, `2×2` Selection Actions, Paper &amp; Zoom) on PDFs, paired with an ultra-compact two-tier floating selection capsule and clean PDF toolbar strip (`Paper`, `Library`, `Studio`).
+- **Zero-Reload Sidecar Persistence &amp; Two-Way Companion Notes:** Annotations, observation types (`Claim`, `Evidence`, `Method`, `Question`, `Limitation`), and reading progress store in plugin `data.json` and fenced `Library/Notes/<Title> - Notes.md` blocks (`<!-- kasturi-annotations:start/end -->`)—never mutating `.pdf` binaries.
+- **Virtualized PDF.js Sync &amp; Touch Support:** Hooks into `pagerendered` &amp; `textlayerrendered` (including async distant-page pulse timing), supports mouse + touch/stylus (`pointerup`) drag selection, preserves zoom presets, and resumes your last page automatically.
+- **Full Research &amp; Shareable Suite:** Chisel Highlighter, Underline, Anchored Note, Eraser, `Ctrl+Z` / `Ctrl+Y` undo/redo, Obsidian Command Palette shortcuts, 1-click **Literature Synthesis Matrix / Flashcards / Bibliography** exporters, and **Editorial Share** PNG + GitHub README SVG cards.
 
 ---
 

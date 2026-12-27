@@ -7,7 +7,7 @@ Ready-to-post copy for when you choose to flip `obsidian-kasturi` and `kasturi-p
 ## 1. Reddit (`r/ObsidianMD`) — Image Gallery or Native Video Post
 
 **Suggested Title:**
-> Kasturi 🌸 — Official Obsidian Theme (Made with ❤️ &amp; 🌸 by Hardik Sankhla) — Personal Library OS, Translucent Cherry Blossoms, 4 WCAG AA Flavors, Root Dashboards, Cherry Blossom Flex Cards &amp; Zero-Reload PDF Studio
+> Kasturi 🌸 — Official Obsidian Theme (Made with ❤️ &amp; 🌸 by Hardik Sankhla) — Personal Library OS, 4 WCAG AA Flavors, Context-Aware Reading &amp; Notes Sidebar, Editorial Share Cards &amp; Zero-Reload PDF Studio
 
 **First Comment:**
 ```markdown
@@ -30,7 +30,7 @@ On **Windows PowerShell**:
 ## 2. Official Obsidian Discord (`#share-and-showcase` / `#themes`)
 
 ```markdown
-✿ **Kasturi 🌸 — Official Obsidian Theme v1.1.0** (Made with ❤️ & 🌸 by Hardik Sankhla · https://github.com/Hardik-Sankhla · MIT) — Warm Rosewater (`#f5e0dc`) workspace with translucent background Cherry Blossoms, 4 WCAG AA Dark &amp; Light flavors (`Dusk`, `Midnight`, `Vellum`, `Alabaster`), unified `30px` controls, Cherry Blossom **Flex** shareable cards (PNG + GitHub README SVG), Personal Library OS, Bento/Kanban root dashboards, Multi-Column CSS, and **Kasturi Research & PDF Studio** (docked Right Sidebar + floating selection capsule + 1-click Synthesis Matrix/Flashcards/Bibliography exporters).
+✿ **Kasturi 🌸 — Official Obsidian Theme v1.1.0** (Made with ❤️ & 🌸 by Hardik Sankhla · https://github.com/Hardik-Sankhla · MIT) — Warm Rosewater (`#f5e0dc`) workspace with translucent background Cherry Blossoms, 4 WCAG AA Dark &amp; Light flavors (`Dusk`, `Midnight`, `Vellum`, `Alabaster`), unified `30px` controls, Editorial **Share** cards (PNG + GitHub README SVG), Personal Library OS, arrow-free monochrome File Explorer, Multi-Column CSS, and **Kasturi Research & PDF Studio** (context-aware Right Sidebar + floating selection capsule + 1-click Synthesis Matrix/Flashcards/Bibliography exporters).
 
 - **Theme &amp; Guided Installer:** https://github.com/Hardik-Sankhla/obsidian-kasturi
 - **PDF Studio Plugin (BRAT):** https://github.com/Hardik-Sankhla/kasturi-pdf-studio

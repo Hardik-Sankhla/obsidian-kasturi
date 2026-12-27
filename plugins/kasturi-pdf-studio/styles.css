@@ -392,6 +392,137 @@ body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-tab.is-active:
   display: flex;
 }
 
+.kasturi-sidebar-root .pdf-studio-vault-pane[hidden],
+.kasturi-sidebar-root .pdf-studio-pdf-pane[hidden],
+.kasturi-sidebar-root .pdf-studio-icon-btn[hidden] {
+  display: none;
+}
+
+/* ============================================================
+   State A: Context-Aware Markdown / Vault Mode
+   ============================================================ */
+.pdf-studio-vault-pane,
+.pdf-studio-pdf-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pdf-studio-vault-card,
+.pdf-studio-vault-read-item,
+.pdf-studio-quote-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--background-modifier-border) 72%, transparent);
+  background: var(--background-secondary);
+}
+
+.pdf-studio-quote-card {
+  border-left: 2.5px solid var(--pdf-studio-color, var(--interactive-accent, #f5e0dc));
+}
+
+.pdf-studio-vault-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-normal);
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdf-studio-vault-chip {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(var(--color-accent-rgb, 245, 224, 220), 0.08);
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdf-studio-vault-meta,
+.pdf-studio-vault-page,
+.pdf-studio-vault-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pdf-studio-vault-actions,
+.pdf-studio-quote-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.pdf-studio-vault-actions > button {
+  flex: 1;
+}
+
+.pdf-studio-vault-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pdf-studio-vault-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pdf-studio-vault-read-top,
+.pdf-studio-vault-read-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.pdf-studio-lib-track {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(var(--color-accent-rgb, 245, 224, 220), 0.14);
+  overflow: hidden;
+}
+
+.pdf-studio-vault-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px dashed rgba(var(--color-accent-rgb, 245, 224, 220), 0.28);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+body .kasturi-sidebar-root button.pdf-studio-text-action {
+  height: auto;
+  min-height: 0;
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--text-accent, #f5e0dc);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body .kasturi-sidebar-root button.pdf-studio-text-action:hover {
+  text-decoration: underline;
+}
+
 /* Annotation tool strip */
 .pdf-studio-modes {
   display: grid;
@@ -432,67 +563,97 @@ body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-mode.is-active
   color: var(--kasturi-on-accent, var(--text-on-accent, #161417));
 }
 
-.pdf-studio-palette {
-  display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: 4px;
-  padding: 5px 6px;
+/* Single-Row Curated 6-Ink Bar + Custom Color Picker + Inline Opacity */
+.pdf-studio-ink-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+  padding: 4px 8px;
   border-radius: 8px;
   background: rgba(var(--color-accent-rgb, 245, 224, 220), 0.05);
   border: 1px solid var(--background-modifier-border);
+}
+
+.pdf-studio-ink-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
 }
 
 body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-swatch {
   position: relative;
   width: 18px;
   height: 18px;
-  margin: 0 auto;
   padding: 0;
   border-radius: 50%;
-  border: 1.5px solid rgba(128, 128, 128, 0.28);
+  border: 1.5px solid rgba(128, 128, 128, 0.32);
   background: var(--pdf-studio-color);
   cursor: pointer;
-  transition: transform 0.12s ease, border-radius 0.14s ease;
-}
-
-body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-swatch.is-small {
-  width: 16px;
-  height: 16px;
-  margin: 0;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
 body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-swatch:hover {
-  transform: scale(1.1);
+  transform: scale(1.12);
 }
 
 body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-swatch.is-active {
-  border-radius: 6px;
-  transform: scale(1.08);
-  border-color: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 0 0 1.5px var(--background-primary, #161417), 0 0 0 3px var(--text-accent, #f5e0dc);
+  transform: scale(1.06);
 }
 
-.pdf-studio-swatch.is-active::after {
-  content: "✓";
-  position: absolute;
-  inset: 0;
-  display: flex;
+.pdf-studio-color-custom {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
-  font-weight: 900;
-  color: #141622;
-  text-shadow: 0 0 3px rgba(255, 255, 255, 0.75);
-  line-height: 1;
+  border-radius: 50%;
+  border: 1px dashed var(--text-muted);
+  background: rgba(var(--color-accent-rgb, 245, 224, 220), 0.08);
+  color: var(--text-normal);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.12s ease, border-color 0.12s ease;
 }
 
-.pdf-studio-swatch.is-small.is-active::after {
-  font-size: 9px;
+.pdf-studio-color-custom:hover {
+  transform: scale(1.12);
+  border-color: var(--interactive-accent, #f5e0dc);
+}
+
+.pdf-studio-color-custom.is-active {
+  border-style: solid;
+  border-color: var(--text-accent, #f5e0dc);
+  background: var(--pdf-studio-color, #f5e0dc);
+  color: #161417;
+  box-shadow: 0 0 0 1.5px var(--background-primary, #161417), 0 0 0 3px var(--text-accent, #f5e0dc);
+}
+
+.pdf-studio-custom-color-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  padding: 0;
+  border: 0;
 }
 
 .pdf-studio-slider {
   width: 100%;
   accent-color: var(--interactive-accent, #f5e0dc);
   cursor: pointer;
+}
+
+.pdf-studio-slider.is-inline {
+  flex: 1 1 64px;
+  min-width: 54px;
+  margin: 0;
 }
 
 .pdf-studio-actions {
@@ -546,139 +707,16 @@ body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-btn.is-primary
   color: var(--kasturi-on-accent, var(--text-on-accent, #161417));
 }
 
-/*
- * Cherry Blossom Kasturi "Flex" Button (Compact Sidebar & Studio Variant)
- * From Uiverse.io by yaroslavas2001 - https://uiverse.io/yaroslavas2001/lovely-fox-50
- * MIT License, Copyright (c) yaroslavas2001 (Iaroslava)
- */
-body :is(.pdf-container, .kasturi-sidebar-root) button.kasturi-flex-btn {
-  height: 30px;
-  min-width: 66px;
-  padding: 0 4px;
-  margin: 0 2px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-btn.is-subtle-danger {
+  height: 28px;
+  min-height: 28px;
+  border-color: color-mix(in srgb, var(--background-modifier-border) 70%, transparent);
   background: transparent;
-  border: 0 solid transparent;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 12px;
-  overflow: visible;
-  flex-shrink: 0;
+  color: var(--text-muted);
 }
 
-.kasturi-sidebar-root .kasturi-flex-wrap {
-  height: 30px;
-  width: 100%;
-  padding: 0 4px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.kasturi-sidebar-root .kasturi-flex-text {
-  height: 30px;
-  display: inline-flex;
-  align-items: center;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  z-index: 2;
-  color: var(--kasturi-accent, #f5e0dc);
-  padding: 0 11px;
-  border-radius: 8px;
-  border: 1px solid rgba(var(--color-accent-rgb, 245, 224, 220), 0.45);
-  background: rgba(22, 20, 23, 0.88);
-  white-space: nowrap;
-  transition: all 0.25s ease;
-}
-
-.kasturi-sidebar-root .kasturi-flex-btn:hover .kasturi-flex-text {
-  border-color: var(--kasturi-secondary, #e8b878);
-  background: rgba(29, 26, 31, 0.65);
-  color: #faece9;
-}
-
-.kasturi-sidebar-root .kasturi-flex-flower {
-  display: grid;
-  grid-template-columns: 0.56em 0.56em;
-  position: absolute;
-  z-index: 1;
-  pointer-events: none;
-  transition: grid-template-columns 0.7s ease;
-}
-
-.kasturi-sidebar-root .kasturi-flex-flower.kf-1 { top: -3px; left: -1px; transform: rotate(5deg); }
-.kasturi-sidebar-root .kasturi-flex-flower.kf-2 { bottom: -2px; left: 6px; transform: rotate(35deg); }
-.kasturi-sidebar-root .kasturi-flex-flower.kf-3 { bottom: -4px; left: 42%; transform: rotate(0deg); }
-.kasturi-sidebar-root .kasturi-flex-flower.kf-4 { top: -4px; right: 38%; transform: rotate(15deg); }
-.kasturi-sidebar-root .kasturi-flex-flower.kf-5 { right: 5px; top: -2px; transform: rotate(25deg); }
-.kasturi-sidebar-root .kasturi-flex-flower.kf-6 { right: -1px; bottom: -3px; transform: rotate(30deg); }
-
-.kasturi-sidebar-root .kasturi-flex-petal {
-  height: 0.56em;
-  width: 0.56em;
-  border-radius: 40% 70% / 7% 90%;
-  background: linear-gradient(135deg, #f5e0dc, #df91a5);
-  border: 0.5px solid rgba(250, 236, 233, 0.75);
-  transition: width 0.7s ease, height 0.7s ease, background 0.45s ease;
-}
-
-.kasturi-sidebar-root .kasturi-flex-petal.p2 { transform: rotate(90deg); }
-.kasturi-sidebar-root .kasturi-flex-petal.p3 { transform: rotate(270deg); }
-.kasturi-sidebar-root .kasturi-flex-petal.p4 { transform: rotate(180deg); }
-
-.kasturi-sidebar-root .kasturi-flex-btn:hover .kasturi-flex-petal {
-  width: 0.85em;
-  height: 0.85em;
-  background: linear-gradient(135deg, #faece9, #e8b878);
-}
-
-.kasturi-sidebar-root .kasturi-flex-btn:hover .kasturi-flex-flower {
-  grid-template-columns: 0.85em 0.85em;
-}
-
-.kasturi-sidebar-root .kasturi-flex-btn:hover .kasturi-flex-flower.kf-1 { animation: 15s linear 0s infinite kf-spin-1; }
-.kasturi-sidebar-root .kasturi-flex-btn:hover .kasturi-flex-flower.kf-2 { animation: 13s linear 1s infinite kf-spin-2; }
-.kasturi-sidebar-root .kasturi-flex-btn:hover .kasturi-flex-flower.kf-3 { animation: 16s linear 1s infinite kf-spin-3; }
-.kasturi-sidebar-root .kasturi-flex-btn:hover .kasturi-flex-flower.kf-4 { animation: 17s linear 1s infinite kf-spin-4; }
-.kasturi-sidebar-root .kasturi-flex-btn:hover .kasturi-flex-flower.kf-5 { animation: 20s linear 1s infinite kf-spin-5; }
-.kasturi-sidebar-root .kasturi-flex-btn:hover .kasturi-flex-flower.kf-6 { animation: 15s linear 1s infinite kf-spin-6; }
-
-@keyframes kf-spin-1 { 0% { transform: rotate(5deg); } 100% { transform: rotate(365deg); } }
-@keyframes kf-spin-2 { 0% { transform: rotate(35deg); } 100% { transform: rotate(-325deg); } }
-@keyframes kf-spin-3 { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-@keyframes kf-spin-4 { 0% { transform: rotate(15deg); } 100% { transform: rotate(375deg); } }
-@keyframes kf-spin-5 { 0% { transform: rotate(25deg); } 100% { transform: rotate(-335deg); } }
-@keyframes kf-spin-6 { 0% { transform: rotate(30deg); } 100% { transform: rotate(390deg); } }
-
-body.theme-light .kasturi-sidebar-root .kasturi-flex-text {
-  color: #883149;
-  border-color: rgba(159, 62, 89, 0.46);
-  background: rgba(255, 255, 255, 0.9);
-}
-
-body.theme-light .kasturi-sidebar-root .kasturi-flex-btn:hover .kasturi-flex-text {
-  background: rgba(255, 255, 255, 0.65);
-  border-color: #8a4b08;
-  color: #7c2d3d;
-}
-
-body.theme-light .kasturi-sidebar-root .kasturi-flex-petal {
-  background: linear-gradient(135deg, #b4506a, #f2b7c6);
-  border-color: rgba(180, 80, 106, 0.55);
-}
-
-body .kasturi-sidebar-root button.pdf-studio-tab.is-shareflex:not(.is-active) {
-  color: var(--kasturi-secondary, #e8b878);
-  border-color: rgba(232, 184, 120, 0.34);
-  background: rgba(232, 184, 120, 0.08);
-}
-
-body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-btn.is-danger {
-  border-color: rgba(var(--color-red-rgb, 239, 68, 68), 0.45);
+body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-btn.is-subtle-danger:hover {
+  border-color: rgba(var(--color-red-rgb, 239, 68, 68), 0.5);
   background: rgba(var(--color-red-rgb, 239, 68, 68), 0.1);
   color: var(--text-error);
 }
