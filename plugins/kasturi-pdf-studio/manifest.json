@@ -1,9 +1,9 @@
 {
   "id": "kasturi-pdf-studio",
   "name": "Kasturi PDF Studio",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "minAppVersion": "1.6.0",
-  "description": "Zero-reload PDF highlights, underlines, paper modes, and text-anchored notes stored in sidecar data.",
+  "description": "Offline reading & Personal Library OS: zero-reload PDF highlights, floating selection popover, companion Markdown note sync, and reading telemetry.",
   "author": "Hardik Sankhla ❤️ 🌸",
   "authorUrl": "https://github.com/Hardik-Sankhla",
   "isDesktopOnly": false

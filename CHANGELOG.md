@@ -7,6 +7,14 @@ This repository follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.1.0] — 2026-12-28 *(Personal Library & Offline Reading OS Release)*
+
+### Added
+- **Library Dashboard & Shelf Styling (`snippets/erp-dashboard.css` & `theme.css`):** Added responsive `.lib-*` styles (book spine cards, Rosewater-to-Saffron progress bars, KPI progress ring, status filter tabs, search/sort bar, tag pills, and light-mode contrast rules) while keeping `theme.css` strictly under 90 KB.
+- **Bundled `kasturi-pdf-studio` v1.1.0:** Synced upgraded PDF Studio (context-aware selection popover, Schema v3 tags + library tracking, offline resume, and two-way fenced companion Markdown sync) and updated `snippets/pdf-viewer-fix.css`.
+
+---
+
 ## [1.0.2] — 2026-12-26 *(Sub-90 KB Size Optimization & 3:2 Safe Cover)*
 
 ### Changed & Fixed
