@@ -230,7 +230,7 @@ printf "${MUTED}     Warm precision for deep reading, dashboards & zero-reload P
 # 1. Select mode
 if [ -z "$MODE" ]; then
   printf "${BOLD}Choose installation mode:${RESET}\n"
-  printf "  ${ROSE}[1]${RESET} Theme Only           ${MUTED}— Installs Kasturi theme (4 flavors + Sakura + Bento CSS)${RESET}\n"
+  printf "  ${ROSE}[1]${RESET} Theme Only           ${MUTED}— Installs Kasturi theme (4 flavors + Kasturi Stationery + Bento CSS)${RESET}\n"
   printf "  ${ROSE}[2]${RESET} Recommended Setup    ${MUTED}— Kasturi Theme + Kasturi PDF Studio + Style Settings preset${RESET}\n"
   printf "  ${ROSE}[3]${RESET} Kasturi Workspace OS ${MUTED}— Complete pre-wired vault (Dashboards, Kanban, Examples)${RESET}\n\n"
   choice="$(prompt_read "Enter choice [1/2/3] (default 2): ")"
@@ -284,7 +284,7 @@ if [ "$MODE" = "vault" ]; then
   printf "\n${AMBER}Next steps in Obsidian:${RESET}\n"
   printf "  1. Open Obsidian -> ${BOLD}Open folder as vault${RESET} -> select ${ROSE}%s${RESET}\n" "$VAULT_PATH"
   printf "  2. Click ${BOLD}Trust author and enable plugins${RESET} when prompted.\n"
-  printf "  3. Dashboard.md, Kanban, Sakura Notebooks & Kasturi PDF Studio work out of the box.\n\n"
+  printf "  3. Dashboard.md, Kanban, Kasturi Notebooks & Kasturi PDF Studio work out of the box.\n\n"
   exit 0
 fi
 
@@ -355,8 +355,8 @@ printf "\n${SAGE}${BOLD}✿ Setup complete!${RESET}\n"
 printf "${AMBER}Next steps in Obsidian:${RESET}\n"
 printf "  1. Reload Obsidian (${BOLD}Ctrl/Cmd+P -> Reload app without saving${RESET}).\n"
 if [ "$MODE" = "recommended" ]; then
-  printf "  2. Open ${BOLD}Settings -> Community plugins${RESET} and verify ${ROSE}Kasturi PDF Studio${RESET} is enabled (install ${ROSE}Style Settings${RESET} to customize Dusk/Midnight/Vellum/Alabaster & Sakura toggles).\n"
-  printf "  3. Open any PDF to use the right-edge ${ROSE}Kasturi PDF Studio${RESET} pull drawer, or add ${MUTED}cssclasses: [sakura-dots]${RESET} / ${MUTED}[sakura-grid]${RESET} / ${MUTED}[sakura-ruled]${RESET} to notes.\n\n"
+  printf "  2. Open ${BOLD}Settings -> Community plugins${RESET} and verify ${ROSE}Kasturi PDF Studio${RESET} is enabled (install ${ROSE}Style Settings${RESET} to customize Dusk/Midnight/Vellum/Alabaster & Kasturi toggles).\n"
+  printf "  3. Open any PDF to use the right-edge ${ROSE}Kasturi PDF Studio${RESET} pull drawer, or add ${MUTED}cssclasses: [kasturi-dots]${RESET} / ${MUTED}[kasturi-grid]${RESET} / ${MUTED}[kasturi-ruled]${RESET} to notes.\n\n"
 else
   printf "  2. Open ${BOLD}Settings -> Appearance${RESET} and confirm ${ROSE}Kasturi${RESET} is active (install ${ROSE}Style Settings${RESET} anytime to toggle flavors & notebook paper styles).\n\n"
 fi

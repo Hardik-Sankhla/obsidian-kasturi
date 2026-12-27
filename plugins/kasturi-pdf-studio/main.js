@@ -1293,9 +1293,9 @@ async function exportAnnotatedBibliography(plugin, opts = {}) {
 // src/shareables.js
 var import_obsidian4 = require("obsidian");
 var SHARE_THEMES = {
-  sakuraDark: {
-    id: "sakuraDark",
-    label: "Sakura Night",
+  kasturiDark: {
+    id: "kasturiDark",
+    label: "Kasturi Night",
     bg1: "#161417",
     bg2: "#221b22",
     cardBg: "rgba(255,255,255,0.045)",
@@ -1429,7 +1429,7 @@ function drawRoundedRect(ctx, x, y, w, h2, r) {
   ctx.arcTo(x, y, x + w, y, rad);
   ctx.closePath();
 }
-function drawSakuraPetal(ctx, cx, cy, scale, rot, fill) {
+function drawKasturiBlossom(ctx, cx, cy, scale, rot, fill) {
   ctx.save();
   ctx.translate(cx, cy);
   ctx.rotate(rot);
@@ -1448,7 +1448,7 @@ function drawSakuraPetal(ctx, cx, cy, scale, rot, fill) {
   ctx.restore();
 }
 function renderShareCardCanvas(canvas, stats, options = {}) {
-  const theme = SHARE_THEMES[options.themeId] || SHARE_THEMES.sakuraDark;
+  const theme = SHARE_THEMES[options.themeId] || SHARE_THEMES.kasturiDark;
   const ratio = SHARE_RATIOS[options.ratioId] || SHARE_RATIOS.post;
   const mode = options.mode || "reading";
   const handle = String(options.handle || "@kasturi.reader").trim();
@@ -1467,8 +1467,8 @@ function renderShareCardCanvas(canvas, stats, options = {}) {
   glow.addColorStop(1, "transparent");
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, W, H);
-  drawSakuraPetal(ctx, W - 95, 92, 1.35, 0.25, theme.pillBg);
-  drawSakuraPetal(ctx, 110, H - 90, 1.05, -0.4, theme.badgeBg);
+  drawKasturiBlossom(ctx, W - 95, 92, 1.35, 0.25, theme.pillBg);
+  drawKasturiBlossom(ctx, 110, H - 90, 1.05, -0.4, theme.badgeBg);
   const pad = Math.round(W * 0.055);
   const innerW = W - pad * 2;
   const isTall = ratio.id !== "post";
@@ -1603,14 +1603,14 @@ function renderShareCardCanvas(canvas, stats, options = {}) {
   ctx.fillText("github.com/Hardik-Sankhla/obsidian-kasturi", pad, H - pad + 10);
   ctx.textAlign = "right";
   ctx.fillStyle = theme.accent;
-  ctx.fillText("Kasturi Sakura OS \u{1F338}", W - pad, H - pad + 10);
+  ctx.fillText("Kasturi OS", W - pad, H - pad + 10);
   ctx.textAlign = "left";
 }
 function escapeXml(str) {
   return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 function buildGithubStatsSvg(stats, opts = {}) {
-  const theme = SHARE_THEMES[opts.themeId] || SHARE_THEMES.sakuraDark;
+  const theme = SHARE_THEMES[opts.themeId] || SHARE_THEMES.kasturiDark;
   const mode = opts.mode || "dual";
   const handle = escapeXml(opts.handle || "@kasturi.reader");
   const fb = stats.featuredBook;
@@ -1694,7 +1694,7 @@ var ShareableStudioModal = class extends import_obsidian4.Modal {
   constructor(app, plugin, opts = {}) {
     super(app);
     this.plugin = plugin;
-    this.themeId = opts.themeId || "sakuraDark";
+    this.themeId = opts.themeId || "kasturiDark";
     this.ratioId = opts.ratioId || "post";
     this.mode = opts.mode || "reading";
     this.handle = opts.handle || "@kasturi.reader";
@@ -1828,7 +1828,7 @@ var ShareableStudioModal = class extends import_obsidian4.Modal {
     });
     saveSvgBtn.addEventListener("click", async () => {
       const folder = this.plugin && this.plugin.settings.shareablesFolder || "Attachments/Shareables";
-      const darkSvg = buildGithubStatsSvg(this.stats, { themeId: "sakuraDark", mode: this.mode, handle: this.handle });
+      const darkSvg = buildGithubStatsSvg(this.stats, { themeId: "kasturiDark", mode: this.mode, handle: this.handle });
       const lightSvg = buildGithubStatsSvg(this.stats, { themeId: "alabasterLight", mode: this.mode, handle: this.handle });
       await ensureParentFolder(this.app, `${folder}/kasturi-stats.svg`);
       for (const [name, content] of [["kasturi-stats.svg", darkSvg], ["kasturi-stats-light.svg", lightSvg]]) {
@@ -1876,7 +1876,7 @@ var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
     this.librarySearch = "";
     this.shareState = {
       mode: "reading",
-      themeId: "sakuraDark",
+      themeId: "kasturiDark",
       ratioId: "post",
       handle: "@kasturi.reader",
       showGithub: false
@@ -1942,12 +1942,19 @@ var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
       title: "Search All Highlights & @Claims",
       onClick: () => new HighlightSearchModal(this.app, this.plugin).open()
     });
+    this.ui.shareTopBtn = h("button", {
+      cls: "pdf-studio-btn is-small pdf-studio-shareflex-btn",
+      icon: ["sparkles", 11],
+      text: "ShareFlex",
+      title: "Open ShareFlex Studio & GitHub Cards",
+      onClick: () => this.setTab("share")
+    });
     const topBar = h("div", { cls: "pdf-studio-sb-topbar" }, [
       h("div", { cls: "pdf-studio-sb-brand" }, [
         createIconEl("sparkles", 13),
         h("span", { text: "Kasturi Studio" })
       ]),
-      h("div", { cls: "pdf-studio-row" }, [this.ui.searchBtn, this.ui.undoBtn, this.ui.redoBtn])
+      h("div", { cls: "pdf-studio-row" }, [this.ui.shareTopBtn, this.ui.searchBtn, this.ui.undoBtn, this.ui.redoBtn])
     ]);
     const permanentNav = h("div", { cls: "pdf-studio-sb-quicknav" }, [
       h("button", {
@@ -1977,10 +1984,10 @@ var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
       ["tools", "Studio"],
       ["notes", "Notes (0)"],
       ["library", "Library"],
-      ["share", "Share"]
+      ["share", "ShareFlex"]
     ]) {
       const btn = h("button", {
-        cls: `pdf-studio-tab${this.activeTab === id ? " is-active" : ""}`,
+        cls: `pdf-studio-tab${id === "share" ? " is-shareflex" : ""}${this.activeTab === id ? " is-active" : ""}`,
         text: label,
         data: { tab: id },
         onClick: () => this.setTab(id)
@@ -2334,7 +2341,7 @@ var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
         const folder = this.plugin.settings.shareablesFolder || "Attachments/Shareables";
         const stats = computeLiveShareStats(this.plugin, this.app);
         await ensureParentFolder(this.app, `${folder}/kasturi-stats.svg`);
-        for (const [fn, tid] of [["kasturi-stats.svg", "sakuraDark"], ["kasturi-stats-light.svg", "alabasterLight"]]) {
+        for (const [fn, tid] of [["kasturi-stats.svg", "kasturiDark"], ["kasturi-stats-light.svg", "alabasterLight"]]) {
           const svg = buildGithubStatsSvg(stats, { themeId: tid, mode: this.shareState.mode, handle: this.shareState.handle });
           const p = `${folder}/${fn}`;
           const ex = this.app.vault.getAbstractFileByPath(p);
@@ -2709,9 +2716,9 @@ var KasturiLibrarySidebarView = class extends import_obsidian5.ItemView {
           onClick: () => new HighlightSearchModal(this.app, this.plugin).open()
         }),
         h("button", {
-          cls: "pdf-studio-icon-btn is-small",
-          icon: ["share", 13],
-          label: "Share Reading Wrapped",
+          cls: "pdf-studio-btn is-small pdf-studio-shareflex-btn",
+          icon: ["sparkles", 11],
+          text: "ShareFlex",
           title: "Share Reading Card & GitHub README",
           onClick: () => void this.plugin.openSidebarTab("share", { mode: "reading" })
         })

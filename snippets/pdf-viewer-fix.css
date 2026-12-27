@@ -462,6 +462,31 @@ body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-btn.is-primary
   color: var(--kasturi-on-accent, var(--text-on-accent, #161417));
 }
 
+body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-btn.pdf-studio-shareflex-btn {
+  background: linear-gradient(135deg, rgba(245, 224, 220, 0.22), rgba(232, 184, 120, 0.16));
+  border: 1px solid rgba(245, 224, 220, 0.52);
+  color: var(--kasturi-accent, #f5e0dc);
+  font-weight: 700;
+}
+
+body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-btn.pdf-studio-shareflex-btn:hover {
+  border-color: var(--kasturi-secondary, #e8b878);
+  background: linear-gradient(135deg, rgba(245, 224, 220, 0.32), rgba(232, 184, 120, 0.26));
+  color: var(--kasturi-secondary, #e8b878);
+}
+
+body.theme-light :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-btn.pdf-studio-shareflex-btn {
+  background: linear-gradient(135deg, rgba(168, 75, 92, 0.15), rgba(223, 142, 29, 0.15));
+  border-color: rgba(168, 75, 92, 0.45);
+  color: #8f3d4d;
+}
+
+body .kasturi-sidebar-root button.pdf-studio-tab.is-shareflex:not(.is-active) {
+  color: var(--kasturi-secondary, #e8b878);
+  border-color: rgba(232, 184, 120, 0.34);
+  background: rgba(232, 184, 120, 0.08);
+}
+
 body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-btn.is-danger {
   border-color: rgba(var(--color-red-rgb, 239, 68, 68), 0.45);
   background: rgba(var(--color-red-rgb, 239, 68, 68), 0.1);

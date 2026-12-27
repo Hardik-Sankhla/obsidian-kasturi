@@ -1,6 +1,6 @@
 # Kasturi Community Launch Kit
 
-Ready-to-post copy for when you choose to flip `obsidian-kasturi` and `kasturi-pdf-studio` to Public. Attach `assets/kasturi-intro.mp4` (or carousel PNGs: `kasturi-dashboard.png`, `kasturi-light-vellum.png`, `kasturi-kanban.png`, `kasturi-hero-preview.png`, `kasturi-notebook-sakura.png`, `kasturi-canvas.png`).
+Ready-to-post copy for when you choose to flip `obsidian-kasturi` and `kasturi-pdf-studio` to Public. Attach `assets/kasturi-intro.mp4` (or carousel PNGs: `kasturi-dashboard.png`, `kasturi-light-vellum.png`, `kasturi-kanban.png`, `kasturi-hero-preview.png`, `kasturi-notebook-modes.png`, `kasturi-canvas.png`).
 
 ---
 
@@ -30,7 +30,7 @@ On **Windows PowerShell**:
 ## 2. Official Obsidian Discord (`#share-and-showcase` / `#themes`)
 
 ```markdown
-✿ **Kasturi 🌸 — Official Obsidian Theme** (Made with ❤️ & 🌸 by Hardik Sankhla · https://github.com/Hardik-Sankhla · MIT) — Warm Rosewater (`#f5e0dc`) workspace with translucent background Cherry Blossoms, 4 calibrated Dark &amp; Light flavors (`Dusk`, `Midnight`, `Vellum`, `Alabaster`), Sakura notebook paper modes (`sakura-dots` / `sakura-grid` / `sakura-ruled`), Bento Dashboards, Multi-Column CSS, and **Kasturi PDF Studio** (zero-reload sidecar PDF highlights + anchored notes + adaptive Sepia/Dark paper modes).
+✿ **Kasturi 🌸 — Official Obsidian Theme** (Made with ❤️ & 🌸 by Hardik Sankhla · https://github.com/Hardik-Sankhla · MIT) — Warm Rosewater (`#f5e0dc`) workspace with translucent background Cherry Blossoms, 4 calibrated Dark &amp; Light flavors (`Dusk`, `Midnight`, `Vellum`, `Alabaster`), Kasturi notebook paper modes (`kasturi-dots` / `kasturi-grid` / `kasturi-ruled`), Bento Dashboards, Multi-Column CSS, and **Kasturi PDF Studio** (zero-reload sidecar PDF highlights + anchored notes + adaptive Sepia/Dark paper modes).
 
 - **Theme &amp; Guided Installer:** https://github.com/Hardik-Sankhla/obsidian-kasturi
 - **PDF Studio Plugin (BRAT):** https://github.com/Hardik-Sankhla/kasturi-pdf-studio

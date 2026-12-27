@@ -26,7 +26,7 @@ Write-Host ""
 
 if ([string]::IsNullOrWhiteSpace($Mode)) {
   Write-Host "Choose installation mode:" -ForegroundColor White
-  Write-Host "  [1] Theme Only           - Installs Kasturi theme (4 flavors + Sakura + Bento CSS)"
+  Write-Host "  [1] Theme Only           - Installs Kasturi theme (4 flavors + Kasturi Stationery + Bento CSS)"
   Write-Host "  [2] Recommended Setup    - Kasturi Theme + Kasturi PDF Studio + Style Settings preset"
   Write-Host "  [3] Kasturi Workspace OS - Complete pre-wired vault (Dashboards, Kanban, Examples)"
   $choice = Read-Host "Enter choice [1/2/3] (default 2)"

@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Kasturi 🌸 — Official Obsidian Theme
-   Made with ❤️ & 🌸 by Hardik Sankhla (https://github.com/Hardik-Sankhla)
+   Kasturi — Official Obsidian Theme
+   Made with ❤️ by Hardik Sankhla (https://github.com/Hardik-Sankhla)
    Editorial Typography, Headings & Developer Reading Tokens
    ========================================================================== */
 body {
@@ -18,16 +18,16 @@ body {
    Universal Semantic Notebook Theme (Theme & Mode Adaptive)
    ============================================================ */
 
-/* Elevated Document Card (Both Live Preview & Reading View) */
+/* Clean Fluid Editorial Canvas (Zero Redundant Outer Box Chrome) */
 .markdown-preview-view:not(.erp-dashboard) .markdown-preview-sizer,
 .markdown-source-view.mod-cm6:not(.erp-dashboard) .cm-sizer {
-  max-width: 100% !important;
-  width: calc(100% - 20px) !important;
-  margin: var(--space-sm) auto var(--space-lg) auto !important;
-  padding: var(--space-lg) var(--space-xl) !important;
-  background-color: var(--background-primary-alt, var(--background-secondary));
-  border: 1px solid var(--background-modifier-border);
-  border-radius: var(--radius-lg) !important;
+  max-width: min(100%, var(--file-line-width, 920px)) !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: clamp(8px, 2cqi, 18px) clamp(12px, 2.8cqi, 24px) 28px !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
 }
 
 /* Clean Color-Psychology Heading Hierarchy (No Boxy Headings, No Canvas Clutter) */
@@ -173,9 +173,9 @@ a.tag,
 .metadata-container {
   background-color: var(--background-secondary) !important;
   border: 1px solid var(--background-modifier-border) !important;
-  border-radius: var(--radius-lg) !important;
-  padding: var(--space-sm) var(--space-md) !important;
-  margin-bottom: var(--space-lg) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 6px 10px !important;
+  margin-bottom: 12px !important;
 }
 
 /* Inline Code & Code Blocks */
@@ -273,20 +273,20 @@ a.tag,
   background-color: rgba(var(--color-purple-rgb, 139, 92, 246), 0.08) !important;
 }
 
-/* Bento Cards for Lists & Timelines */
+/* Clean Unboxed Lists & Sleek Indented Timelines */
 .markdown-rendered:not(.erp-dashboard) ul.contains-task-list,
 .markdown-preview-section > div > ul:not(.contains-task-list) {
-  background-color: var(--background-secondary);
-  border: 1px solid var(--background-modifier-border);
-  border-radius: var(--radius-lg);
-  padding: var(--space-sm) var(--space-md) var(--space-sm) calc(var(--space-xl) + 4px) !important;
-  margin: var(--space-sm) 0 var(--space-md) 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 2px 0 2px 1.35em !important;
+  margin: 4px 0 10px 0;
 }
 
 .markdown-rendered:not(.erp-dashboard) ol {
-  border-left: 2px solid rgba(var(--color-accent-rgb, 99, 102, 241), 0.35);
-  padding-left: 22px !important;
-  margin: var(--space-md) 0 var(--space-lg) var(--space-xs);
+  border-left: 2px solid rgba(var(--color-accent-rgb, 99, 102, 241), 0.28);
+  padding-left: 1.35em !important;
+  margin: 6px 0 12px 2px;
 }
 
 input[type="checkbox"].task-list-item-checkbox {
@@ -380,8 +380,8 @@ kbd {
 
 .callout[data-callout="multi-column"] > .callout-content {
   display: grid !important;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)) !important;
-  gap: var(--space-md) !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)) !important;
+  gap: 10px !important;
   width: 100% !important;
   padding: 0 !important;
   background: transparent !important;
@@ -415,10 +415,10 @@ kbd {
 }
 
 .callout[data-callout="multi-column"] .callout > .callout-content {
-  padding: var(--space-md) !important;
+  padding: 10px 12px !important;
   display: flex !important;
   flex-direction: column !important;
-  gap: var(--space-sm) !important;
+  gap: 6px !important;
 }
 
 .callout[data-callout="multi-column"] .callout .callout {
@@ -691,11 +691,16 @@ kbd {
 @container (max-width: 620px) {
   .markdown-preview-view:not(.erp-dashboard) .markdown-preview-sizer,
   .markdown-source-view.mod-cm6:not(.erp-dashboard) .cm-sizer {
-    padding: var(--space-md) var(--space-md) !important;
-    width: calc(100% - 12px) !important;
+    padding: 8px 10px 22px !important;
+    width: 100% !important;
+  }
+  .markdown-rendered:not(.erp-dashboard) th,
+  .markdown-rendered:not(.erp-dashboard) td {
+    padding: 6px 8px !important;
   }
   .callout[data-callout="multi-column"] > .callout-content {
     grid-template-columns: 1fr !important;
+    gap: 8px !important;
   }
   .callout[data-callout="multi-column"] .callout {
     height: auto !important;
@@ -706,29 +711,32 @@ kbd {
   }
 }
 
-/* === Subtle Translucent Heading Boxes (Notes only, excluded from Canvas) === */
+/* === Clean Typographic Hairline Headings (Zero Box Bloat) === */
 .markdown-preview-view:not(.erp-dashboard) .inline-title,
 .markdown-source-view.mod-cm6:not(.erp-dashboard) .inline-title {
-  background-color: rgba(var(--color-accent-rgb, 99, 102, 241), 0.04) !important;
-  border: 1px solid rgba(var(--color-accent-rgb, 99, 102, 241), 0.12) !important;
-  border-radius: var(--radius-md) !important;
-  padding: 10px 16px !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid rgba(var(--color-accent-rgb, 245, 224, 220), 0.3) !important;
+  border-radius: 0 !important;
+  padding: 0 0 6px 0 !important;
 }
 
 .markdown-rendered:not(.erp-dashboard) h1,
 .cm-s-obsidian .HyperMD-header-1 {
-  background-color: rgba(var(--color-blue-rgb, 59, 130, 246), 0.035) !important;
-  border: 1px solid rgba(var(--color-blue-rgb, 59, 130, 246), 0.11) !important;
-  border-radius: var(--radius-md) !important;
-  padding: 7px 14px !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(var(--color-blue-rgb, 59, 130, 246), 0.24) !important;
+  border-radius: 0 !important;
+  padding: 0 0 4px 0 !important;
 }
 
 .markdown-rendered:not(.erp-dashboard) h2,
 .cm-s-obsidian .HyperMD-header-2 {
-  background-color: rgba(var(--color-green-rgb, 16, 185, 129), 0.03) !important;
-  border: 1px solid rgba(var(--color-green-rgb, 16, 185, 129), 0.10) !important;
-  border-radius: var(--radius-md) !important;
-  padding: 6px 14px !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(var(--color-green-rgb, 16, 185, 129), 0.22) !important;
+  border-radius: 0 !important;
+  padding: 0 0 4px 0 !important;
 }
 
 .canvas-node .inline-title,

@@ -20,7 +20,7 @@
 
 ---
 
-**Kasturi** is an original **Obsidian** theme, multi-column layout system, and productivity workspace crafted from the ground up under the [MIT License](./LICENSE). It unifies four calibrated Dark &amp; Light flavors (**Kasturi Dusk**, **Kasturi Midnight**, **Kasturi Vellum**, **Kasturi Alabaster**), translucent **Cherry Blossom (Sakura)** stationery layers, **Kasturi Multi-Column** cards, Bento analytics dashboards, master Kanban workflows, dual terminals, Obsidian Canvas styling, **[Kasturi Research & PDF Studio](https://github.com/Hardik-Sankhla/kasturi-pdf-studio)**, and **[Kasturi Workspace OS](https://github.com/Hardik-Sankhla/kasturi-workspace-os)**.
+**Kasturi** is an original **Obsidian** theme, multi-column layout system, and productivity workspace crafted from the ground up under the [MIT License](./LICENSE). It unifies four calibrated Dark &amp; Light flavors (**Kasturi Dusk**, **Kasturi Midnight**, **Kasturi Vellum**, **Kasturi Alabaster**), translucent **Cherry Blossom** stationery layers, **Kasturi Multi-Column** cards, Bento analytics dashboards, master Kanban workflows, dual terminals, Obsidian Canvas styling, **[Kasturi Research & PDF Studio](https://github.com/Hardik-Sankhla/kasturi-pdf-studio)**, and **[Kasturi Workspace OS](https://github.com/Hardik-Sankhla/kasturi-workspace-os)**.
 
 ---
 
@@ -32,7 +32,7 @@
 
 | Mode | Best For | What Gets Installed |
 |---|---|---|
-| **`[1]` Theme Only** | Upgrading an existing vault's look &amp; typography | `Kasturi` theme (`4` flavors + translucent Sakura + Bento/Multi-Column CSS) |
+| **`[1]` Theme Only** | Upgrading an existing vault's look &amp; typography | `Kasturi` theme (`4` flavors + translucent Kasturi + Bento/Multi-Column CSS) |
 | **`[2]` Recommended Setup** *(Default)* | Obsidian researchers, engineers &amp; power users | **Kasturi Theme** + **[Kasturi Research & PDF Studio](https://github.com/Hardik-Sankhla/kasturi-pdf-studio)** + Style Settings &amp; snippet presets |
 | **`[3]` Kasturi Workspace OS** | Starting immediately with live Dashboards, Kanban &amp; examples | Clones [`Hardik-Sankhla/kasturi-workspace-os`](https://github.com/Hardik-Sankhla/kasturi-workspace-os) pre-wired with Dataview, Kanban, Calendar, Canvas &amp; `.base` trackers |
 
@@ -76,7 +76,7 @@ irm https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/insta
 
 ## Guided Setup Walkthrough
 
-*Watch the complete 5-step flow: running `install.sh` → auto-selecting a vault → verifying `Settings → Appearance → Kasturi` → choosing Dusk/Midnight/Vellum/Alabaster &amp; Sakura options in `Style Settings` → confirming `Kasturi PDF Studio` in `Community plugins` → landing inside the live workspace.*
+*Watch the complete 5-step flow: running `install.sh` → auto-selecting a vault → verifying `Settings → Appearance → Kasturi` → choosing Dusk/Midnight/Vellum/Alabaster &amp; Kasturi options in `Style Settings` → confirming `Kasturi PDF Studio` in `Community plugins` → landing inside the live workspace.*
 
 <p align="center">
   <img src="./assets/kasturi-setup-guide.gif" alt="Kasturi Guided Setup Walkthrough" width="94%" />
@@ -88,7 +88,7 @@ irm https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/insta
 
 1. **Reload Obsidian** after running the installer (`Ctrl/Cmd + P` → **Reload app without saving**).
 2. **Confirm Appearance (`Settings → Appearance`):** Ensure **Themes** is set to **Kasturi** and Accent Color is `#f5e0dc`.
-3. **Customize Flavors &amp; Sakura (`Settings → Community plugins → Style Settings`):**
+3. **Customize Flavors &amp; Stationery (`Settings → Community plugins → Style Settings`):**
    - Enable **Style Settings** (`kasturi-theme-settings`) to switch between **Kasturi Dusk**, **Kasturi Midnight**, **Kasturi Vellum**, and **Kasturi Alabaster**, change default **Notebook Paper** (`Plain`, `Dot Grid`, `Engineering Grid`, `Ruled Lined`), or toggle Cherry Blossom and workspace options individually.
    - *(All Cherry Blossom canopy, blooming checkboxes, floral dividers, and Dusk styling work cleanly even without extra plugins.)*
 4. **Confirm Kasturi PDF Studio (`Settings → Community plugins`):** Toggle **Kasturi PDF Studio** ON (or enable all plugins if using Mode `[3]` Kasturi Workspace OS), then open any `.pdf` and pull open the right-edge drawer.
@@ -105,8 +105,8 @@ irm https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/insta
 
 ## Full Feature Walkthrough Videos
 
-### 1. Complete Workspace &amp; Sakura Sanctuary Tour
-*Empty Sanctuary → Bento Dashboard → Scrolled Calendar, Heatmap, Focus Tasks &amp; Dual Interactive Terminals → Master Kanban → Sakura Notebooks → Obsidian Canvas → Light Vellum.*
+### 1. Complete Workspace &amp; Kasturi Sanctuary Tour
+*Empty Sanctuary → Bento Dashboard → Scrolled Calendar, Heatmap, Focus Tasks &amp; Dual Interactive Terminals → Master Kanban → Kasturi Notebooks → Obsidian Canvas → Light Vellum.*
 
 <p align="center">
   <img src="./assets/kasturi-intro.gif" alt="Kasturi Complete Workspace Walkthrough" width="94%" />
@@ -124,7 +124,7 @@ irm https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/insta
 > Full HD MP4: [`./assets/kasturi-pdf-studio-tour.mp4`](./assets/kasturi-pdf-studio-tour.mp4)
 
 ### 3. All 4 Theme Flavors, Notebook Paper &amp; Responsive Split-Pane Adaptation
-*Live transitions across Dusk, OLED Midnight, Vellum, Alabaster, Sakura Stationery (`dots`, `grid`, `ruled`), and container-query multi-pane resizing.*
+*Live transitions across Dusk, OLED Midnight, Vellum, Alabaster, Kasturi Stationery (`dots`, `grid`, `ruled`), and container-query multi-pane resizing.*
 
 <p align="center">
   <img src="./assets/kasturi-flavors-responsive.gif" alt="Kasturi 4 Flavors and Responsive Split-Pane Tour" width="94%" />
@@ -156,13 +156,13 @@ irm https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/insta
 |---|---|
 | ![Kasturi Light Vellum](./assets/kasturi-light-vellum.png) | ![Kasturi Light Alabaster](./assets/kasturi-light-alabaster.png) |
 
-### 3. Master Kanban, Sakura Notebooks, Canvas &amp; `.base` Trackers
+### 3. Master Kanban, Kasturi Notebooks, Canvas &amp; `.base` Trackers
 
-| Unified Master Kanban &amp; Live Filter Chips | Sakura Notebooks (`sakura-grid` &amp; `sakura-ruled`) |
+| Unified Master Kanban &amp; Live Filter Chips | Kasturi Notebooks (`kasturi-grid` &amp; `kasturi-ruled`) |
 |---|---|
-| ![Kasturi Kanban](./assets/kasturi-kanban.png) | ![Kasturi Sakura Notebooks](./assets/kasturi-notebook-sakura.png) |
+| ![Kasturi Kanban](./assets/kasturi-kanban.png) | ![Kasturi Notebooks](./assets/kasturi-notebook-modes.png) |
 
-| Obsidian Canvas (Sakura Dot-Grid &amp; Branch Backdrop) | Engineering Study Example &amp; `.base` Tracker |
+| Obsidian Canvas (Kasturi Dot-Grid &amp; Branch Backdrop) | Engineering Study Example &amp; `.base` Tracker |
 |---|---|
 | ![Kasturi Canvas](./assets/kasturi-canvas.png) | ![Kasturi Examples and Base View](./assets/kasturi-examples-base.png) |
 
@@ -192,15 +192,15 @@ irm https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/insta
 ## Complete Feature Suite
 
 ### 1. Translucent Background Cherry Blossoms (`theme.css`)
-- **Organic, Asymmetric Background Layering**: Delicate 5-petal notched Sakura blossoms, trailing bark branches, buds, and wind-drifted petals sit strictly in the workspace background (`opacity 0.16–0.34`), while elevated frosted-glass cards (`backdrop-filter: blur(8px)`), prose, task dates, and metrics stay crisp in the foreground (`z-index: 2`).
-- **Notebook Paper Modes**: Switch globally via **Style Settings → Kasturi** or per-note via YAML `cssclasses: [sakura-dots]`, `[sakura-grid]`, or `[sakura-ruled]`.
-- **Blooming UI Details**: Notched 5-petal Sakura task checkboxes (`input[type="checkbox"]`) + WCAG-calibrated Dark &amp; Light `!`, `?`, `>`, `*`, `i`, `-` task glyphs, transparent-backdrop floral horizontal rules (`---`), `[!sakura]` callouts, and narrow-pane-aware `Kasturi · ❤️ Hardik 🌸` status emblem.
+- **Organic, Asymmetric Background Layering**: Delicate 5-petal notched Kasturi blossoms, trailing bark branches, buds, and wind-drifted petals sit strictly in the workspace background (`opacity 0.16–0.34`), while elevated frosted-glass cards (`backdrop-filter: blur(8px)`), prose, task dates, and metrics stay crisp in the foreground (`z-index: 2`).
+- **Notebook Paper Modes**: Switch globally via **Style Settings → Kasturi** or per-note via YAML `cssclasses: [kasturi-dots]`, `[kasturi-grid]`, or `[kasturi-ruled]`.
+- **Blooming UI Details**: Notched 5-petal Kasturi blossom task checkboxes (`input[type="checkbox"]`) + WCAG-calibrated Dark &amp; Light `!`, `?`, `>`, `*`, `i`, `-` task glyphs, transparent-backdrop floral horizontal rules (`---`), `[!kasturi]` callouts, and narrow-pane-aware `Kasturi · ❤️ Hardik 🌸` status emblem.
 - **Full Core UI &amp; Syntax Calibration**: Complete CodeMirror 6 &amp; Prism `--code-*` syntax spectrum across all 4 flavors, plus dedicated styles for **Obsidian Core Bases** (`.bases-*`), **Command Palette** (`.prompt`), **Graph Controls**, and **Mobile** navigation drawers.
 - **Zero-Config Defaults + Opt-Out Toggles**: Active out of the box without requiring extra setup; every layer can be hidden individually via **Style Settings**.
 
 ### 2. Bento Dashboards, Analytics &amp; Dual Terminals (`snippets/erp-dashboard.css`)
 - **Responsive `@container` Grid**: 4-column KPI cards (`4 -> 2x2 -> 1 col`), Grafana-style domain bars, SVG completion ring, editable Pomodoro Focus Timer, 12-week Activity Heatmap, and sliding Semantic Horizontal Calendar.
-- **Unified Master Kanban**: Domain/tag filter chips above translucent lanes and cards forward over the Sakura backdrop.
+- **Unified Master Kanban**: Domain/tag filter chips above translucent lanes and cards forward over the Kasturi backdrop.
 - **Dual Interactive Terminals**: Separate **Obsidian Terminal** and **System Terminal** panes with translucent command echoes, tabs, quick command chips, and a side-by-side Split-Pane Cheatsheet.
 
 ### 3. Editorial Typography &amp; Kasturi Multi-Column (`snippets/dev-productivity.css`, `snippets/kasturi-multi-column.css`)
@@ -229,7 +229,7 @@ irm https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/insta
 │   ├── kasturi-banner.svg                # GitHub hero banner with Cherry Blossoms & UI preview
 │   ├── kasturi-logo.svg                  # 64x64 Kasturi nib-and-blossom emblem
 │   ├── kasturi-setup-guide.{mp4,gif}     # Step-by-step guided installer & Obsidian setup video
-│   ├── kasturi-intro.{mp4,gif}           # Complete workspace & Sakura walkthrough
+│   ├── kasturi-intro.{mp4,gif}           # Complete workspace & Kasturi walkthrough
 │   ├── kasturi-pdf-studio-tour.{mp4,gif} # Kasturi PDF Studio interactive walkthrough
 │   ├── kasturi-flavors-responsive.{mp4,gif} # 4 flavors & responsive split-pane walkthrough
 │   └── kasturi-*.png                     # 15 crisp 1280x800 showcase screenshots
