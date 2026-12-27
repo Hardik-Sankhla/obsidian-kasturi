@@ -139,6 +139,12 @@ body .pdf-container button.pdf-studio-pin {
   color: var(--text-accent, #f5e0dc);
 }
 
+.pdf-studio-sb-quicknav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
 .pdf-studio-sb-tabs {
   grid-template-columns: repeat(4, 1fr);
 }
