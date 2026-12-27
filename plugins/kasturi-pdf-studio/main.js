@@ -185,6 +185,10 @@ var ICON_SHAPES = {
   copy: [
     ["rect", { width: "14", height: "14", x: "8", y: "8", rx: "2", ry: "2" }],
     ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" }]
+  ],
+  refresh: [
+    ["path", { d: "M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" }],
+    ["path", { d: "M21 3v5h-5" }]
   ]
 };
 function createIconEl(name, size = 16) {
@@ -1876,6 +1880,12 @@ function openShareableStudio(app, plugin, opts = {}) {
 
 // src/sidebar-view.js
 var import_obsidian5 = require("obsidian");
+var STATUS_SHORT_LABEL = {
+  unread: "Unread",
+  reading: "Reading",
+  completed: "Done",
+  reference: "Ref"
+};
 var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
   constructor(leaf, plugin) {
     super(leaf);
@@ -1919,30 +1929,42 @@ var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
     root.empty();
     root.addClass("kasturi-sidebar-root");
     this.ui.brandText = h("span", { text: "Reading & Notes" });
+    this.ui.searchTopBtn = h("button", {
+      cls: "pdf-studio-icon-btn is-small is-ghost",
+      icon: ["search", 13],
+      label: "Search all highlights",
+      title: "Search Highlights & @Claims",
+      onClick: () => new HighlightSearchModal(this.app, this.plugin).open()
+    });
     this.ui.undoBtn = h("button", {
-      cls: "pdf-studio-icon-btn is-small",
+      cls: "pdf-studio-icon-btn is-small is-ghost",
       icon: ["undo", 13],
       label: "Undo",
       title: "Undo (Ctrl+Z)",
       onClick: () => this.plugin.undo()
     });
     this.ui.redoBtn = h("button", {
-      cls: "pdf-studio-icon-btn is-small",
+      cls: "pdf-studio-icon-btn is-small is-ghost",
       icon: ["redo", 13],
       label: "Redo",
       title: "Redo (Ctrl+Y)",
       onClick: () => this.plugin.redo()
     });
     this.ui.libraryTopBtn = h("button", {
-      cls: "pdf-studio-icon-btn is-small",
+      cls: "pdf-studio-icon-btn is-small is-ghost",
       icon: ["book", 13],
       label: "Open Kasturi Library",
-      title: "Switch to Kasturi Library sidebar",
+      title: "Switch to Kasturi Library",
       onClick: () => void this.plugin.openLibrarySidebar()
     });
     const topBar = h("div", { cls: "pdf-studio-sb-topbar" }, [
       h("div", { cls: "pdf-studio-sb-brand" }, [createIconEl("sparkles", 13), this.ui.brandText]),
-      h("div", { cls: "pdf-studio-sb-tools" }, [this.ui.undoBtn, this.ui.redoBtn, this.ui.libraryTopBtn])
+      h("div", { cls: "pdf-studio-sb-tools" }, [
+        this.ui.undoBtn,
+        this.ui.redoBtn,
+        this.ui.searchTopBtn,
+        this.ui.libraryTopBtn
+      ])
     ]);
     this.ui.vaultPane = this.buildVaultContextPane();
     this.ui.pdfPane = this.buildPdfContextPane();
@@ -1952,7 +1974,7 @@ var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
     this.setTab(this.activeTab);
   }
   buildVaultContextPane() {
-    this.ui.noteTitle = h("div", { cls: "pdf-studio-vault-title", text: "Workspace" });
+    this.ui.noteTitle = h("div", { cls: "pdf-studio-vault-title", text: "Obsidian Workspace" });
     this.ui.noteFolder = h("span", { cls: "pdf-studio-vault-chip", text: "Vault Root" });
     this.ui.noteStats = h("div", { cls: "pdf-studio-vault-meta", text: "Active Markdown view" });
     const copyLinkBtn = h(
@@ -1976,11 +1998,11 @@ var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
     const openLibDashBtn = h(
       "button",
       {
-        cls: "pdf-studio-btn is-small is-primary",
+        cls: "pdf-studio-btn is-small",
         title: "Open Library Dashboard.md",
         onClick: () => void this.app.workspace.openLinkText("Library Dashboard.md", "", false)
       },
-      [createIconEl("book", 12), h("span", { text: "Open Library" })]
+      [createIconEl("layoutDashboard", 12), h("span", { text: "Open Library" })]
     );
     const activeNoteCard = h("div", { cls: "pdf-studio-vault-card" }, [
       h("div", { cls: "pdf-studio-label-row" }, [
@@ -2002,7 +2024,7 @@ var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
         this.renderVaultContext();
       }
     });
-    const continueCard = h("div", { cls: "pdf-studio-vault-section" }, [
+    const continueSection = h("div", { cls: "pdf-studio-vault-section" }, [
       h("div", { cls: "pdf-studio-label-row" }, [
         h("span", { cls: "pdf-studio-label", text: "Continue Reading" }),
         scanTrigger
@@ -2010,21 +2032,15 @@ var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
       this.ui.vaultContinueList
     ]);
     this.ui.vaultRecentList = h("div", { cls: "pdf-studio-vault-list" });
-    const searchBtn = h("button", {
-      cls: "pdf-studio-icon-btn is-small",
-      icon: ["search", 12],
-      label: "Search all highlights",
-      title: "Search Highlights & @Claims",
-      onClick: () => new HighlightSearchModal(this.app, this.plugin).open()
-    });
-    const recentCard = h("div", { cls: "pdf-studio-vault-section" }, [
+    const recentHint = h("span", { cls: "pdf-studio-vault-sub", text: "Click to insert quote" });
+    const recentSection = h("div", { cls: "pdf-studio-vault-section" }, [
       h("div", { cls: "pdf-studio-label-row" }, [
         h("span", { cls: "pdf-studio-label", text: "Recent Highlights" }),
-        searchBtn
+        recentHint
       ]),
       this.ui.vaultRecentList
     ]);
-    return h("div", { cls: "pdf-studio-vault-pane" }, [activeNoteCard, continueCard, recentCard]);
+    return h("div", { cls: "pdf-studio-vault-pane" }, [activeNoteCard, continueSection, recentSection]);
   }
   buildPdfContextPane() {
     const tabsStrip = h("div", { cls: "pdf-studio-tabs pdf-studio-sb-tabs" });
@@ -2041,23 +2057,11 @@ var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
       this.tabBtns[id] = btn;
       tabsStrip.appendChild(btn);
     }
-    this.ui.libStatus = h("select", { cls: "pdf-studio-lib-select" });
-    for (const st of LIBRARY_STATUSES) {
-      const opt = activeDocument.createElement("option");
-      opt.value = st;
-      opt.textContent = st.charAt(0).toUpperCase() + st.slice(1);
-      this.ui.libStatus.appendChild(opt);
-    }
-    this.ui.libStatus.addEventListener("change", () => {
-      const m = this.plugin.activeMount();
-      const path = m && this.plugin.pathOf(m);
-      if (path) this.plugin.setLibraryStatus(path, this.ui.libStatus.value);
-    });
-    this.ui.libPageLabel = h("span", { cls: "pdf-studio-doc-page", text: "p. 1" });
-    this.ui.libProgressFill = h("div", { cls: "pdf-studio-lib-fill" });
+    this.ui.libPageLabel = h("span", { cls: "pdf-studio-doc-page", text: "Page 1" });
+    this.ui.libTimeLabel = h("span", { cls: "pdf-studio-doc-time", text: "0m read" });
     this.ui.libNoteBtn = h("button", {
-      cls: "pdf-studio-icon-btn is-small pdf-studio-doc-note-btn",
-      icon: ["book", 13],
+      cls: "pdf-studio-row-icon",
+      icon: ["note", 13],
       label: "Open Companion Note",
       title: "Open Companion Markdown Note",
       onClick: () => {
@@ -2066,10 +2070,33 @@ var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
         if (path) void this.plugin.openCompanionNote(path);
       }
     });
-    this.ui.libCard = h("div", { cls: "pdf-studio-doc-strip" }, [
-      this.ui.libStatus,
-      this.ui.libPageLabel,
-      this.ui.libNoteBtn,
+    this.ui.statusPills = {};
+    const statusBar = h("div", { cls: "pdf-studio-status-pills" });
+    for (const st of LIBRARY_STATUSES) {
+      const pill = h("button", {
+        cls: "pdf-studio-status-pill",
+        text: STATUS_SHORT_LABEL[st] || st,
+        data: { status: st },
+        title: `Mark document as ${st}`,
+        onClick: () => {
+          const m = this.plugin.activeMount();
+          const path = m && this.plugin.pathOf(m);
+          if (path) {
+            this.plugin.setLibraryStatus(path, st);
+            this.refresh();
+          }
+        }
+      });
+      this.ui.statusPills[st] = pill;
+      statusBar.appendChild(pill);
+    }
+    this.ui.libProgressFill = h("div", { cls: "pdf-studio-lib-fill" });
+    this.ui.libCard = h("div", { cls: "pdf-studio-doc-strip pdf-studio-doc-card" }, [
+      h("div", { cls: "pdf-studio-doc-top" }, [
+        this.ui.libPageLabel,
+        h("div", { cls: "pdf-studio-doc-right" }, [this.ui.libTimeLabel, this.ui.libNoteBtn])
+      ]),
+      statusBar,
       h("div", { cls: "pdf-studio-doc-track" }, [this.ui.libProgressFill])
     ]);
     const toolsPane = this.buildToolsPane();
@@ -2315,7 +2342,7 @@ var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
             text: "Scan Vault PDFs",
             onClick: async () => {
               const n = await scanVaultPdfs(this.plugin);
-              new import_obsidian5.Notice(n > 0 ? `Indexed ${n} PDF(s)` : "No PDF files found in vault");
+              new import_obsidian5.Notice(n > 0 ? `Indexed ${n} new PDF(s)` : "No PDF files found in vault");
               this.renderVaultContext();
             }
           })
@@ -2324,26 +2351,45 @@ var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
     } else {
       for (const it of queue) {
         const pct = it.totalPages > 0 ? it.percentComplete : it.currentPage > 1 ? 10 : 0;
-        const pageStr = it.totalPages > 0 ? `Page ${it.currentPage} / ${it.totalPages}` : `Page ${it.currentPage}`;
-        this.ui.vaultContinueList.appendChild(
-          h("div", { cls: "pdf-studio-vault-read-item" }, [
+        const pageStr = it.totalPages > 0 ? `p.${it.currentPage}/${it.totalPages} \xB7 ${pct}%` : `p.${it.currentPage}`;
+        const noteBtn = h("button", {
+          cls: "pdf-studio-row-icon pdf-studio-row-reveal",
+          icon: ["note", 12],
+          label: "Open Companion Note",
+          title: "Open Companion Markdown Note",
+          onClick: (e) => {
+            e.stopPropagation();
+            void this.plugin.openCompanionNote(it.path);
+          }
+        });
+        const itemRow = h(
+          "div",
+          {
+            cls: "pdf-studio-vault-read-item is-interactive",
+            title: `Click to resume at page ${it.currentPage || 1}`,
+            onClick: () => void this.plugin.openPdfAtPage(it.path, it.currentPage || 1)
+          },
+          [
             h("div", { cls: "pdf-studio-vault-read-top" }, [
               h("span", { cls: "pdf-studio-sb-lib-title", text: it.title }),
-              h("span", { cls: "pdf-studio-vault-page", text: pageStr })
+              h("div", { cls: "pdf-studio-row-right" }, [
+                h("span", { cls: "pdf-studio-vault-page", text: pageStr }),
+                noteBtn
+              ])
             ]),
             h("div", { cls: "pdf-studio-lib-track" }, [
               h("div", { cls: "pdf-studio-lib-fill", style: { width: `${pct}%` } })
             ]),
             h("div", { cls: "pdf-studio-vault-read-foot" }, [
-              h("span", { cls: "pdf-studio-vault-sub", text: `${it.annotationsCount} highlight${it.annotationsCount === 1 ? "" : "s"}` }),
-              h("button", {
-                cls: "pdf-studio-btn is-small is-primary",
-                text: it.currentPage > 1 ? `Resume p.${it.currentPage}` : "Resume",
-                onClick: () => void this.plugin.openPdfAtPage(it.path, it.currentPage || 1)
-              })
+              h("span", {
+                cls: "pdf-studio-vault-sub",
+                text: `${it.annotationsCount} highlight${it.annotationsCount === 1 ? "" : "s"} \xB7 Click row to resume`
+              }),
+              createIconEl("chevronRight", 12)
             ])
-          ])
+          ]
         );
+        this.ui.vaultContinueList.appendChild(itemRow);
       }
     }
     const recents = this.plugin.getRecentHighlights(4);
@@ -2358,44 +2404,62 @@ var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
     } else {
       for (const item of recents) {
         const obs = observationMeta(item.observationType);
-        this.ui.vaultRecentList.appendChild(
-          h("div", { cls: "pdf-studio-quote-card", style: { "--pdf-studio-color": item.color || "#f5e0dc" } }, [
+        const insertAction = h("button", {
+          cls: "pdf-studio-row-icon pdf-studio-row-reveal",
+          icon: ["quote", 11],
+          label: "Insert Quote",
+          title: "Insert quote into active Markdown note",
+          onClick: (e) => {
+            e.stopPropagation();
+            void this.plugin.insertQuoteIntoActiveNote(item);
+          }
+        });
+        const openPdfAction = h("button", {
+          cls: "pdf-studio-row-icon pdf-studio-row-reveal",
+          icon: ["book", 11],
+          label: "Open PDF",
+          title: `Open ${item.pdfTitle} at page ${item.page}`,
+          onClick: (e) => {
+            e.stopPropagation();
+            void this.plugin.openPdfAtAnnotation(item.pdfPath, item);
+          }
+        });
+        const quoteCard = h(
+          "div",
+          {
+            cls: "pdf-studio-quote-card is-interactive",
+            title: "Click to insert formatted quote into active note",
+            style: { "--pdf-studio-color": item.color || "#f5e0dc" },
+            onClick: () => void this.plugin.insertQuoteIntoActiveNote(item)
+          },
+          [
             h("div", { cls: "pdf-studio-note-card-head" }, [
               h("span", { cls: "pdf-studio-note-page", text: `${item.pdfTitle} \xB7 p.${item.page}` }),
-              obs.id !== "note" ? h("span", { cls: "pdf-studio-card-obs", text: obs.label, style: { "--pdf-studio-obs-color": obs.color } }) : null
+              obs.id !== "note" ? h("span", { cls: "pdf-studio-card-obs", text: obs.label, style: { "--pdf-studio-obs-color": obs.color } }) : null,
+              h("span", { cls: "pdf-studio-spacer" }),
+              insertAction,
+              openPdfAction
             ]),
             item.selectedText ? h("div", { cls: "pdf-studio-note-quote", text: item.selectedText }) : null,
-            item.note ? h("div", { cls: "pdf-studio-note-body", text: item.note }) : null,
-            h("div", { cls: "pdf-studio-quote-foot" }, [
-              h(
-                "button",
-                {
-                  cls: "pdf-studio-btn is-small",
-                  title: "Insert formatted quote into active Markdown note (or copy to clipboard)",
-                  onClick: () => void this.plugin.insertQuoteIntoActiveNote(item)
-                },
-                [createIconEl("quote", 12), h("span", { text: "Insert Quote" })]
-              ),
-              h("button", {
-                cls: "pdf-studio-btn is-small",
-                text: "Open PDF",
-                onClick: () => void this.plugin.openPdfAtAnnotation(item.pdfPath, item)
-              })
-            ])
-          ])
+            item.note ? h("div", { cls: "pdf-studio-note-body", text: item.note }) : null
+          ]
         );
+        this.ui.vaultRecentList.appendChild(quoteCard);
       }
     }
   }
   renderPdfContext(m, path) {
     const entry = ensureLibraryEntry(this.plugin, path, m.viewer && m.viewer.pagesCount || 0);
-    this.ui.libCard.title = `${entry.title || path.split("/").pop()} (${Math.round(entry.readingTimeMinutes || 0)}m read)`;
-    if (this.ui.libStatus.value !== entry.status) this.ui.libStatus.value = entry.status;
     const cur = entry.currentPage || 1;
     const total = entry.totalPages || 0;
     const pct = entry.status === "completed" ? 100 : total > 0 ? Math.min(100, Math.round(cur / total * 100)) : 0;
-    this.ui.libPageLabel.textContent = total > 0 ? `p. ${cur} / ${total}` : `p. ${cur}`;
+    this.ui.libCard.title = entry.title || path.split("/").pop();
+    this.ui.libPageLabel.textContent = total > 0 ? `p. ${cur} / ${total} (${pct}%)` : `p. ${cur}`;
+    this.ui.libTimeLabel.textContent = `${Math.round(entry.readingTimeMinutes || 0)}m read`;
     this.ui.libProgressFill.style.width = `${pct}%`;
+    for (const [st, pill] of Object.entries(this.ui.statusPills || {})) {
+      pill.classList.toggle("is-active", st === entry.status);
+    }
     for (const [mode, btn] of Object.entries(this.ui.modeBtns || {})) {
       btn.classList.toggle("is-active", mode === this.plugin.toolMode);
     }
@@ -2560,19 +2624,21 @@ var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
             obs.id !== "note" ? h("span", { cls: "pdf-studio-card-obs", text: obs.label, style: { "--pdf-studio-obs-color": obs.color } }) : null,
             h("span", { cls: "pdf-studio-spacer" }),
             h("button", {
-              cls: "pdf-studio-icon-btn is-small",
+              cls: "pdf-studio-row-icon pdf-studio-row-reveal",
               icon: ["pencil", 12],
               label: "Edit",
-              onClick: () => {
+              onClick: (e) => {
+                e.stopPropagation();
                 this.editingId = a.id;
                 this.renderNotesPane();
               }
             }),
             h("button", {
-              cls: "pdf-studio-icon-btn is-small",
+              cls: "pdf-studio-row-icon pdf-studio-row-reveal",
               icon: ["trash", 12],
               label: "Delete",
-              onClick: () => {
+              onClick: (e) => {
+                e.stopPropagation();
                 if (m) this.plugin.removeAnnotations(m, [a.id]);
               }
             })
@@ -2594,6 +2660,8 @@ var KasturiLibrarySidebarView = class extends import_obsidian5.ItemView {
     super(leaf);
     this.plugin = plugin;
     this.librarySearch = "";
+    this.libraryStatusFilter = "all";
+    this.filterBtns = {};
     this.ui = {};
   }
   getViewType() {
@@ -2623,14 +2691,32 @@ var KasturiLibrarySidebarView = class extends import_obsidian5.ItemView {
       ]),
       h("div", { cls: "pdf-studio-sb-tools" }, [
         h("button", {
-          cls: "pdf-studio-icon-btn is-small",
+          cls: "pdf-studio-icon-btn is-small is-ghost",
+          icon: ["refresh", 13],
+          label: "Index Vault PDFs",
+          title: "Scan & index all vault PDFs",
+          onClick: async () => {
+            const n = await scanVaultPdfs(this.plugin);
+            new import_obsidian5.Notice(n > 0 ? `Indexed ${n} new PDF(s)` : "All PDFs already indexed");
+            this.refresh();
+          }
+        }),
+        h("button", {
+          cls: "pdf-studio-icon-btn is-small is-ghost",
           icon: ["search", 13],
           label: "Search all highlights",
           title: "Search Highlights & @Claims",
           onClick: () => new HighlightSearchModal(this.app, this.plugin).open()
         }),
         h("button", {
-          cls: "pdf-studio-icon-btn is-small",
+          cls: "pdf-studio-icon-btn is-small is-ghost",
+          icon: ["layoutDashboard", 13],
+          label: "Open Library Dashboard",
+          title: "Open Library Dashboard.md",
+          onClick: () => void this.app.workspace.openLinkText("Library Dashboard.md", "", "tab")
+        }),
+        h("button", {
+          cls: "pdf-studio-icon-btn is-small is-ghost",
           icon: ["highlighter", 13],
           label: "Switch to Kasturi Studio",
           title: "Switch to Reading & Notes / PDF Studio",
@@ -2639,40 +2725,46 @@ var KasturiLibrarySidebarView = class extends import_obsidian5.ItemView {
       ])
     ]);
     this.ui.libKpis = h("div", { cls: "pdf-studio-sb-kpis" });
-    const delivRow = h("div", { cls: "pdf-studio-deliverables-bar" }, [
-      h("button", { cls: "pdf-studio-btn is-small", text: "Matrix", onClick: () => void exportSynthesisMatrix(this.plugin) }),
-      h("button", { cls: "pdf-studio-btn is-small", text: "Flashcards", onClick: () => void exportStudyFlashcards(this.plugin) }),
-      h("button", { cls: "pdf-studio-btn is-small", text: "Bib", onClick: () => void exportAnnotatedBibliography(this.plugin) }),
-      h("button", {
-        cls: "pdf-studio-btn is-small is-primary",
-        text: "Dashboard",
-        title: "Open Library Dashboard.md",
-        onClick: () => void this.app.workspace.openLinkText("Library Dashboard.md", "", "tab")
-      })
-    ]);
+    const filterRow = h("div", { cls: "pdf-studio-status-pills is-lib-filter" });
+    for (const [id, label] of [
+      ["all", "All"],
+      ["reading", "Reading"],
+      ["completed", "Done"]
+    ]) {
+      const btn = h("button", {
+        cls: `pdf-studio-status-pill${this.libraryStatusFilter === id ? " is-active" : ""}`,
+        text: label,
+        onClick: () => {
+          this.libraryStatusFilter = id;
+          for (const [k, el] of Object.entries(this.filterBtns)) el.classList.toggle("is-active", k === id);
+          this.refresh();
+        }
+      });
+      this.filterBtns[id] = btn;
+      filterRow.appendChild(btn);
+    }
     this.ui.libSearch = h("input", { cls: "pdf-studio-notes-search" });
     this.ui.libSearch.type = "text";
-    this.ui.libSearch.placeholder = "Search books, papers, authors...";
+    this.ui.libSearch.placeholder = "Filter books, papers, authors...";
     this.ui.libSearch.addEventListener("input", () => {
       this.librarySearch = this.ui.libSearch.value.trim().toLowerCase();
       this.refresh();
     });
-    const scanBtn = h("button", {
-      cls: "pdf-studio-btn is-small",
-      text: "Index",
-      title: "Scan & index all vault PDFs",
-      onClick: async () => {
-        const n = await scanVaultPdfs(this.plugin);
-        new import_obsidian5.Notice(n > 0 ? `Indexed ${n} new PDF(s)` : "All PDFs already indexed");
-        this.refresh();
-      }
-    });
     this.ui.libraryList = h("div", { cls: "pdf-studio-sb-lib-list" });
+    const exportFooter = h("div", { cls: "pdf-studio-sb-footer" }, [
+      h("span", { cls: "pdf-studio-label", text: "Export" }),
+      h("div", { cls: "pdf-studio-deliverables-bar" }, [
+        h("button", { cls: "pdf-studio-btn is-small", text: "Matrix", onClick: () => void exportSynthesisMatrix(this.plugin) }),
+        h("button", { cls: "pdf-studio-btn is-small", text: "Flashcards", onClick: () => void exportStudyFlashcards(this.plugin) }),
+        h("button", { cls: "pdf-studio-btn is-small", text: "Bib", onClick: () => void exportAnnotatedBibliography(this.plugin) })
+      ])
+    ]);
     root.appendChild(topBar);
     root.appendChild(this.ui.libKpis);
-    root.appendChild(delivRow);
-    root.appendChild(h("div", { cls: "pdf-studio-row" }, [this.ui.libSearch, scanBtn]));
+    root.appendChild(filterRow);
+    root.appendChild(this.ui.libSearch);
     root.appendChild(this.ui.libraryList);
+    root.appendChild(exportFooter);
   }
   refresh() {
     var _a;
@@ -2701,48 +2793,65 @@ var KasturiLibrarySidebarView = class extends import_obsidian5.ItemView {
       const totalMins = Math.round(allItems.reduce((s, i) => s + (i.readingTimeMinutes || 0), 0));
       const tracked = allItems.filter((i) => i.totalPages > 0 || i.percentComplete > 0);
       const avgPct = tracked.length ? Math.round(tracked.reduce((s, i) => s + i.percentComplete, 0) / tracked.length) : 0;
+      const timeLabel = totalMins >= 60 ? `${(totalMins / 60).toFixed(1)}h` : `${totalMins}m`;
       this.ui.libKpis.replaceChildren(
-        h("div", { cls: "pdf-studio-sb-kpi" }, [h("span", { cls: "pdf-studio-label", text: "Reading" }), h("span", { cls: "pdf-studio-value", text: `${readingCnt}/${allItems.length}` })]),
-        h("div", { cls: "pdf-studio-sb-kpi" }, [h("span", { cls: "pdf-studio-label", text: "Progress" }), h("span", { cls: "pdf-studio-value", text: `${avgPct}%` })]),
+        h("div", { cls: "pdf-studio-sb-kpi" }, [h("span", { cls: "pdf-studio-label", text: "Active" }), h("span", { cls: "pdf-studio-value", text: `${readingCnt}/${allItems.length}` })]),
+        h("div", { cls: "pdf-studio-sb-kpi" }, [h("span", { cls: "pdf-studio-label", text: "Avg" }), h("span", { cls: "pdf-studio-value", text: `${avgPct}%` })]),
         h("div", { cls: "pdf-studio-sb-kpi" }, [h("span", { cls: "pdf-studio-label", text: "Marks" }), h("span", { cls: "pdf-studio-value", text: String(totalMarks) })]),
-        h("div", { cls: "pdf-studio-sb-kpi" }, [h("span", { cls: "pdf-studio-label", text: "Study" }), h("span", { cls: "pdf-studio-value", text: `${totalMins}m` })])
+        h("div", { cls: "pdf-studio-sb-kpi" }, [h("span", { cls: "pdf-studio-label", text: "Study" }), h("span", { cls: "pdf-studio-value", text: timeLabel })])
       );
     }
     let items = allItems;
+    if (this.libraryStatusFilter !== "all") {
+      items = items.filter((i) => i.status === this.libraryStatusFilter);
+    }
     if (this.librarySearch) {
       items = items.filter((i) => `${i.title} ${i.author || ""} ${i.path}`.toLowerCase().includes(this.librarySearch));
     }
     items.sort((a, b) => (b.lastReadAt || 0) - (a.lastReadAt || 0));
     this.ui.libraryList.replaceChildren();
     if (!items.length) {
-      this.ui.libraryList.appendChild(h("div", { cls: "pdf-studio-empty", text: "No PDFs matched." }));
+      this.ui.libraryList.appendChild(h("div", { cls: "pdf-studio-empty", text: "No matching items in Library." }));
       return;
     }
     for (const it of items) {
-      const row = h("div", { cls: "pdf-studio-sb-lib-item" }, [
-        h("div", { cls: "pdf-studio-sb-lib-top" }, [
-          h("span", { cls: "pdf-studio-sb-lib-title", text: it.title }),
-          h("span", { cls: "pdf-studio-value", text: it.totalPages ? `${it.percentComplete}%` : it.status })
-        ]),
-        h("div", { cls: "pdf-studio-lib-track" }, [
-          h("div", { cls: "pdf-studio-lib-fill", style: { width: `${it.percentComplete}%` } })
-        ]),
-        h("div", { cls: "pdf-studio-sb-lib-foot" }, [
-          h("span", { cls: "pdf-studio-label", text: `p.${it.currentPage}${it.totalPages ? "/" + it.totalPages : ""} \xB7 ${it.annotationsCount} marks` }),
-          h("div", { cls: "pdf-studio-row" }, [
-            h("button", {
-              cls: "pdf-studio-btn is-small",
-              text: "Note",
-              onClick: () => void this.plugin.openCompanionNote(it.path)
+      const noteBtn = h("button", {
+        cls: "pdf-studio-row-icon pdf-studio-row-reveal",
+        icon: ["note", 12],
+        label: "Open Companion Note",
+        title: "Open Companion Markdown Note",
+        onClick: (e) => {
+          e.stopPropagation();
+          void this.plugin.openCompanionNote(it.path);
+        }
+      });
+      const row = h(
+        "div",
+        {
+          cls: "pdf-studio-sb-lib-item is-interactive",
+          title: `Click to open ${it.title} at page ${it.currentPage || 1}`,
+          onClick: () => void this.plugin.openPdfAtPage(it.path, it.currentPage || 1)
+        },
+        [
+          h("div", { cls: "pdf-studio-sb-lib-top" }, [
+            h("span", { cls: "pdf-studio-sb-lib-title", text: it.title }),
+            h("div", { cls: "pdf-studio-row-right" }, [
+              h("span", { cls: "pdf-studio-value", text: it.totalPages ? `${it.percentComplete}%` : STATUS_SHORT_LABEL[it.status] || it.status }),
+              noteBtn
+            ])
+          ]),
+          h("div", { cls: "pdf-studio-lib-track" }, [
+            h("div", { cls: "pdf-studio-lib-fill", style: { width: `${it.percentComplete}%` } })
+          ]),
+          h("div", { cls: "pdf-studio-sb-lib-foot" }, [
+            h("span", {
+              cls: "pdf-studio-vault-sub",
+              text: `p.${it.currentPage}${it.totalPages ? "/" + it.totalPages : ""} \xB7 ${it.annotationsCount} marks`
             }),
-            h("button", {
-              cls: "pdf-studio-btn is-small is-primary",
-              text: it.currentPage > 1 ? `p.${it.currentPage}` : "Open",
-              onClick: () => void this.plugin.openPdfAtPage(it.path, it.currentPage || 1)
-            })
+            createIconEl("chevronRight", 12)
           ])
-        ])
-      ]);
+        ]
+      );
       this.ui.libraryList.appendChild(row);
     }
   }
