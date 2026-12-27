@@ -4,7 +4,7 @@
     "color": "#ffd000",
     "opacity": 0.4,
     "paperMode": "sepia",
-    "autoOpenDrawer": false,
+    "autoOpenDrawer": true,
     "recentColors": [
       "#ffd000",
       "#0bb57d",
