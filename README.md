@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <strong>Kasturi 🌸 — Official Obsidian Theme</strong> · v1.0.2 (<a href="./CHANGELOG.md">Changelog</a>)<br/>
+  <strong>Kasturi 🌸 — Official Obsidian Theme</strong> · v1.1.0 (<a href="./CHANGELOG.md">Changelog</a>)<br/>
   Made with ❤️ &amp; 🌸 by <a href="https://github.com/Hardik-Sankhla">Hardik Sankhla</a> (<a href="https://github.com/Hardik-Sankhla">https://github.com/Hardik-Sankhla</a>)<br/>
   <sub>Warm precision for deep reading, research, engineering dashboards, and knowledge craft.</sub>
 </p>
@@ -15,21 +15,25 @@
   <a href="#complete-visual-showcase-15-views">Showcase</a> ·
   <a href="https://github.com/Hardik-Sankhla/kasturi-pdf-studio">PDF Studio Plugin</a> ·
   <a href="https://github.com/Hardik-Sankhla/kasturi-workspace-os">Workspace OS Vault</a> ·
-  <a href="./CHANGELOG.md">Changelog (v1.0.2)</a>
+  <a href="./CHANGELOG.md">Changelog (v1.1.0)</a>
 </p>
 
 ---
 
-**Kasturi** is an original **Obsidian** theme, multi-column layout system, and productivity workspace crafted from the ground up under the [MIT License](./LICENSE). It unifies four calibrated Dark &amp; Light flavors (**Kasturi Dusk**, **Kasturi Midnight**, **Kasturi Vellum**, **Kasturi Alabaster**), translucent **Cherry Blossom (Sakura)** stationery layers, **Kasturi Multi-Column** cards, Bento analytics dashboards, master Kanban workflows, dual terminals, Obsidian Canvas styling, **[Kasturi PDF Studio](https://github.com/Hardik-Sankhla/kasturi-pdf-studio)**, and **[Kasturi Workspace OS](https://github.com/Hardik-Sankhla/kasturi-workspace-os)**.
+**Kasturi** is an original **Obsidian** theme, multi-column layout system, and productivity workspace crafted from the ground up under the [MIT License](./LICENSE). It unifies four calibrated Dark &amp; Light flavors (**Kasturi Dusk**, **Kasturi Midnight**, **Kasturi Vellum**, **Kasturi Alabaster**), translucent **Cherry Blossom (Sakura)** stationery layers, **Kasturi Multi-Column** cards, Bento analytics dashboards, master Kanban workflows, dual terminals, Obsidian Canvas styling, **[Kasturi Research & PDF Studio](https://github.com/Hardik-Sankhla/kasturi-pdf-studio)**, and **[Kasturi Workspace OS](https://github.com/Hardik-Sankhla/kasturi-workspace-os)**.
 
 ---
+
+### New in v1.1.0 — Personal Library OS, Research Deliverables & Social Shareables
+- **Unified `kasturi-pdf-studio` (Kasturi Research & PDF Studio):** Modular TypeScript/ES-bundled engine with viewport-clamped floating selection popover, observation types (`Note`, `Claim`, `Evidence`, `Method`, `Question`, `Limitation`), offline reading resume, two-way fenced Companion Markdown sync, and 1-click **Literature Synthesis Matrix**, **Study Flashcards Pack**, and **Annotated Bibliography Dossier** exporters.
+- **Social & GitHub Profile Shareable Studio:** Built-in PNG flex card renderer (`16:9`, `1:1`, `9:16`) and standalone Dark/Light SVG + Markdown generator for your GitHub profile `README.md` across Reading Wrapped and Workspace Kanban.
 
 ## Choose Your Path
 
 | Mode | Best For | What Gets Installed |
 |---|---|---|
 | **`[1]` Theme Only** | Upgrading an existing vault's look &amp; typography | `Kasturi` theme (`4` flavors + translucent Sakura + Bento/Multi-Column CSS) |
-| **`[2]` Recommended Setup** *(Default)* | Obsidian researchers, engineers &amp; power users | **Kasturi Theme** + **[Kasturi PDF Studio](https://github.com/Hardik-Sankhla/kasturi-pdf-studio)** + Style Settings &amp; snippet presets |
+| **`[2]` Recommended Setup** *(Default)* | Obsidian researchers, engineers &amp; power users | **Kasturi Theme** + **[Kasturi Research & PDF Studio](https://github.com/Hardik-Sankhla/kasturi-pdf-studio)** + Style Settings &amp; snippet presets |
 | **`[3]` Kasturi Workspace OS** | Starting immediately with live Dashboards, Kanban &amp; examples | Clones [`Hardik-Sankhla/kasturi-workspace-os`](https://github.com/Hardik-Sankhla/kasturi-workspace-os) pre-wired with Dataview, Kanban, Calendar, Canvas &amp; `.base` trackers |
 
 ---
@@ -213,8 +217,8 @@ irm https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/insta
 
 ```text
 .
-├── manifest.json                         # Kasturi theme manifest (v1.0.2, by Hardik Sankhla)
-├── CHANGELOG.md                          # Release history & v1.0.2 details
+├── manifest.json                         # Kasturi theme manifest (v1.1.0, by Hardik Sankhla)
+├── CHANGELOG.md                          # Release history & v1.1.0 details
 ├── CONTRIBUTING.md                       # Theme & CSS contribution guidelines
 ├── theme.css                             # Original standalone Kasturi theme (MIT)
 ├── screenshot.png                        # 512x288 Community Theme preview image
@@ -241,6 +245,6 @@ irm https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/insta
 ---
 
 <p align="center">
-  <strong>Kasturi 🌸 — Official Obsidian Theme</strong> · v1.0.2 (<a href="./CHANGELOG.md">Changelog</a>)<br/>
+  <strong>Kasturi 🌸 — Official Obsidian Theme</strong> · v1.1.0 (<a href="./CHANGELOG.md">Changelog</a>)<br/>
   Made with ❤️ &amp; 🌸 by <a href="https://github.com/Hardik-Sankhla">Hardik Sankhla</a> (<a href="https://github.com/Hardik-Sankhla">https://github.com/Hardik-Sankhla</a>) · <a href="./LICENSE">MIT License</a>.
 </p>

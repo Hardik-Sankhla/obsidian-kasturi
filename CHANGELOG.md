@@ -11,7 +11,7 @@ This repository follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 - **Library Dashboard & Shelf Styling (`snippets/erp-dashboard.css` & `theme.css`):** Added responsive `.lib-*` styles (book spine cards, Rosewater-to-Saffron progress bars, KPI progress ring, status filter tabs, search/sort bar, tag pills, and light-mode contrast rules) while keeping `theme.css` strictly under 90 KB.
-- **Bundled `kasturi-pdf-studio` v1.1.0:** Synced upgraded PDF Studio (context-aware selection popover, Schema v3 tags + library tracking, offline resume, and two-way fenced companion Markdown sync) and updated `snippets/pdf-viewer-fix.css`.
+- **Research Observations, Deliverables & Shareables Studio:** Added `.ksh-*` modal and `.lib-obs-*` research observation/milestone styles to `snippets/erp-dashboard.css`, and synced modular **Kasturi Research & PDF Studio** (`kasturi-pdf-studio` v1.1.0 with Claim/Evidence/Method/Question/Limitation pills, Synthesis Matrix / Flashcards / Bibliography exporters, and Social PNG + GitHub README SVG Shareable Studio) into `plugins/kasturi-pdf-studio/` and `snippets/pdf-viewer-fix.css`.
 
 ---
 

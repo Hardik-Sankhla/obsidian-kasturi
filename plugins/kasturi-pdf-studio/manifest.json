@@ -1,9 +1,9 @@
 {
   "id": "kasturi-pdf-studio",
-  "name": "Kasturi PDF Studio",
+  "name": "Kasturi Research & PDF Studio",
   "version": "1.1.0",
   "minAppVersion": "1.6.0",
-  "description": "Offline reading & Personal Library OS: zero-reload PDF highlights, floating selection popover, companion Markdown note sync, and reading telemetry.",
+  "description": "Offline Research & Library Studio: zero-reload PDF highlights, observation types, selection popover, companion Markdown sync, deliverable exporters, and shareable stat cards.",
   "author": "Hardik Sankhla ❤️ 🌸",
   "authorUrl": "https://github.com/Hardik-Sankhla",
   "isDesktopOnly": false
