@@ -367,7 +367,45 @@
   font-size: 0.86em;
 }
 
-/* === Refined Sidebar Folder Colors + Icons === */
+/* === Refined Sidebar Folder Colors + Core-First Ordering (No Ugly Numbering) === */
+.workspace-leaf-content[data-type="file-explorer"] .tree-item.mod-root > .nav-folder-children {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-folder-children > .tree-item.nav-folder { order: 8; }
+.nav-folder-children > .tree-item.nav-file { order: 30; }
+
+/* Core Domain & Research Folders on Top */
+.nav-folder-children > .tree-item:has(> .nav-folder-title[data-path="Library"]) { order: 1; }
+.nav-folder-children > .tree-item:has(> .nav-folder-title[data-path="ML Systems"]) { order: 2; }
+.nav-folder-children > .tree-item:has(> .nav-folder-title[data-path="Engineering & Study"]) { order: 3; }
+.nav-folder-children > .tree-item:has(> .nav-folder-title[data-path="Career & Jobs"]) { order: 4; }
+.nav-folder-children > .tree-item:has(> .nav-folder-title[data-path="Projects"]) { order: 5; }
+.nav-folder-children > .tree-item:has(> .nav-folder-title[data-path="Daily Logs"]) { order: 6; }
+.nav-folder-children > .tree-item:has(> .nav-folder-title[data-path="Inbox"]) { order: 7; }
+
+/* Supporting Workspace Folders */
+.nav-folder-children > .tree-item:has(> .nav-folder-title[data-path="Examples"]) { order: 10; }
+.nav-folder-children > .tree-item:has(> .nav-folder-title[data-path="Templates"]) { order: 11; }
+.nav-folder-children > .tree-item:has(> .nav-folder-title[data-path="Attachments"]) { order: 12; }
+
+/* Root Dashboards Grouped Together cleanly right below folders */
+.nav-folder-children > .tree-item:has(> .nav-file-title[data-path="Dashboard.md"]) { order: 20; }
+.nav-folder-children > .tree-item:has(> .nav-file-title[data-path="Library Dashboard.md"]) { order: 21; }
+.nav-folder-children > .tree-item:has(> .nav-file-title[data-path="Kanban Dashboard.md"]) { order: 22; }
+.nav-folder-children > .tree-item:has(> .nav-file-title[data-path="ML Systems Dashboard.md"]) { order: 23; }
+.nav-folder-children > .tree-item:has(> .nav-file-title[data-path="Engineering Dashboard.md"]) { order: 24; }
+.nav-folder-children > .tree-item:has(> .nav-file-title[data-path="Career Dashboard.md"]) { order: 25; }
+
+.nav-folder-title[data-path="Library"] {
+  border-left: 2px solid var(--kasturi-accent, #f5e0dc);
+  background-color: rgba(245, 224, 220, 0.09);
+  color: #faece9;
+  border-radius: 6px;
+  margin-bottom: 3px;
+}
+
 .nav-folder-title[data-path="ML Systems"] {
   border-left: 2px solid #60a5fa;
   background-color: rgba(59, 130, 246, 0.08);
@@ -433,6 +471,11 @@
 }
 
 /* Light Mode: high-contrast jewel-ink folder colors */
+body.theme-light .nav-folder-title[data-path="Library"] {
+  border-left: 3px solid #b4506a;
+  background-color: rgba(180, 80, 106, 0.09);
+  color: #8f3d4d;
+}
 body.theme-light .nav-folder-title[data-path="ML Systems"] {
   border-left: 3px solid #2563eb;
   background-color: rgba(37, 99, 235, 0.09);
@@ -474,103 +517,206 @@ body.theme-light .nav-folder-title[data-path="Attachments"] {
   color: #991b1b;
 }
 
-/* Interactive Action Bar */
+/* Interactive Action Bar & Unified Kasturi Button System */
 .lin-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 12px;
+  gap: 8px 7px;
+  padding: 4px 2px;
+  margin-bottom: 10px;
 }
 
-.lin-btn {
-  padding: 5px 10px;
+.lin-btn,
+body :is(.modal, .setting-item-control) button:not(.mod-cta):not(.clickable-icon):not(.kasturi-flex-btn) {
+  padding: 5px 11px;
   border-radius: 7px;
-  background-color: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background-color: rgba(var(--color-accent-rgb, 245, 224, 220), 0.06);
+  border: 1px solid rgba(var(--color-accent-rgb, 245, 224, 220), 0.18);
   color: var(--text-normal);
   font-size: 0.78em;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
 
-.lin-btn:hover {
-  border-color: rgba(99, 102, 241, 0.6);
-  background-color: rgba(99, 102, 241, 0.10);
-  color: #a5b4fc;
+.lin-btn:hover,
+body :is(.modal, .setting-item-control) button:not(.mod-cta):not(.clickable-icon):not(.kasturi-flex-btn):hover {
+  border-color: rgba(var(--color-accent-rgb, 245, 224, 220), 0.48);
+  background-color: rgba(var(--color-accent-rgb, 245, 224, 220), 0.14);
+  color: var(--kasturi-accent, #f5e0dc);
 }
 
 .lin-btn.primary {
-  background-color: rgba(59, 130, 246, 0.16);
-  border-color: rgba(59, 130, 246, 0.4);
-  color: #93c5fd;
+  background-color: rgba(var(--color-accent-rgb, 245, 224, 220), 0.18);
+  border-color: rgba(var(--color-accent-rgb, 245, 224, 220), 0.5);
+  color: #faece9;
 }
 
 .lin-btn.primary:hover {
-  background-color: rgba(59, 130, 246, 0.26);
+  background-color: rgba(var(--color-accent-rgb, 245, 224, 220), 0.28);
+  border-color: var(--kasturi-accent, #f5e0dc);
+  color: #ffffff;
 }
 
-/* Signature ShareFlex Buttons (Distinct Highlighted Social/Export Triggers) */
-.kasturi-shareflex-btn {
+body.theme-light .lin-btn {
+  background-color: rgba(180, 80, 106, 0.06);
+  border-color: rgba(180, 80, 106, 0.22);
+  color: var(--text-normal);
+}
+
+body.theme-light .lin-btn:hover {
+  background-color: rgba(180, 80, 106, 0.14);
+  border-color: rgba(180, 80, 106, 0.5);
+  color: #8f3d4d;
+}
+
+body.theme-light .lin-btn.primary,
+body.theme-light .lin-btn.primary:hover {
+  background-color: rgba(180, 80, 106, 0.18);
+  border-color: rgba(180, 80, 106, 0.54);
+  color: #8f3d4d;
+}
+
+/*
+ * Cherry Blossom Kasturi "Flex" Shareable Button
+ * From Uiverse.io by yaroslavas2001 - https://uiverse.io/yaroslavas2001/lovely-fox-50
+ * MIT License, Copyright (c) yaroslavas2001 (Iaroslava)
+ */
+.kasturi-flex-btn {
+  height: 2.95em;
+  min-width: 6.8em;
+  width: auto;
+  padding: 0 0.55em;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 11px;
-  border-radius: 7px;
-  background: linear-gradient(135deg, rgba(245, 224, 220, 0.2), rgba(232, 184, 120, 0.14));
-  border: 1px solid rgba(245, 224, 220, 0.5);
-  color: var(--kasturi-accent, #f5e0dc);
-  font-size: 0.78em;
-  font-weight: 700;
+  justify-content: center;
+  background: transparent;
+  border: 0 solid transparent;
   cursor: pointer;
+  font-size: 13px;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+.kasturi-flex-btn.is-compact {
+  height: 2.3em;
+  min-width: 4.8em;
+  font-size: 11px;
+}
+
+.kasturi-flex-wrap {
+  height: 1.9em;
+  width: 100%;
+  padding: 0 0.5em;
+  position: relative;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.kasturi-flex-text {
+  font-size: 0.94em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  z-index: 2;
+  color: var(--kasturi-accent, #f5e0dc);
+  padding: 4px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(245, 224, 220, 0.44);
+  background: rgba(22, 20, 23, 0.8);
+  backdrop-filter: blur(4px);
   white-space: nowrap;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 8px rgba(0, 0, 0, 0.18);
-  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+  transition: all 0.45s ease;
 }
 
-.kasturi-shareflex-btn:hover {
+.kasturi-flex-btn:hover .kasturi-flex-text {
+  background: rgba(29, 26, 31, 0.56);
   border-color: var(--kasturi-secondary, #e8b878);
-  background: linear-gradient(135deg, rgba(245, 224, 220, 0.3), rgba(232, 184, 120, 0.24));
-  box-shadow: 0 4px 14px rgba(245, 224, 220, 0.18);
-  transform: translateY(-1px);
+  color: #faece9;
 }
 
-.kasturi-shareflex-btn.is-compact {
-  padding: 3px 9px;
-  font-size: 0.73em;
+.kasturi-flex-flower {
+  display: grid;
+  grid-template-columns: 0.68em 0.68em;
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  transition: grid-template-columns 0.7s ease;
 }
 
-.kasturi-shareflex-tag {
-  font-family: var(--font-monospace);
-  font-size: 0.88em;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: var(--kasturi-secondary, #e8b878);
+.kasturi-flex-flower.kf-1 { top: -7px; left: -4px; transform: rotate(5deg); }
+.kasturi-flex-flower.kf-2 { bottom: -4px; left: 8px; transform: rotate(35deg); }
+.kasturi-flex-flower.kf-3 { bottom: -9px; left: 42%; transform: rotate(0deg); }
+.kasturi-flex-flower.kf-4 { top: -9px; right: 38%; transform: rotate(15deg); }
+.kasturi-flex-flower.kf-5 { right: 6px; top: -4px; transform: rotate(25deg); }
+.kasturi-flex-flower.kf-6 { right: -5px; bottom: -8px; transform: rotate(30deg); }
+
+.kasturi-flex-petal {
+  height: 0.68em;
+  width: 0.68em;
+  border-radius: 40% 70% / 7% 90%;
+  background: linear-gradient(135deg, #f5e0dc, #df91a5);
+  border: 0.5px solid rgba(250, 236, 233, 0.75);
+  z-index: 0;
+  transition: width 0.7s ease, height 0.7s ease, background 0.45s ease, border-color 0.45s ease;
 }
 
-.kasturi-shareflex-sub {
-  color: var(--text-normal);
-  font-weight: 600;
-  text-transform: none;
-  letter-spacing: 0;
+.kasturi-flex-petal.p2 { transform: rotate(90deg); }
+.kasturi-flex-petal.p3 { transform: rotate(270deg); }
+.kasturi-flex-petal.p4 { transform: rotate(180deg); }
+
+.kasturi-flex-btn:hover .kasturi-flex-petal {
+  background: linear-gradient(135deg, #faece9, #e8b878);
+  border: 0.5px solid rgba(232, 184, 120, 0.85);
 }
 
-body.theme-light .kasturi-shareflex-btn {
-  background: linear-gradient(135deg, rgba(168, 75, 92, 0.14), rgba(223, 142, 29, 0.14));
-  border-color: rgba(168, 75, 92, 0.45);
+.kasturi-flex-btn:hover .kasturi-flex-flower {
+  grid-template-columns: 1.05em 1.05em;
+}
+
+.kasturi-flex-btn:hover .kasturi-flex-petal {
+  width: 1.05em;
+  height: 1.05em;
+}
+
+body.theme-light .kasturi-flex-text {
   color: #8f3d4d;
-  box-shadow: 0 2px 6px rgba(76, 79, 105, 0.08);
+  border-color: rgba(180, 80, 106, 0.46);
+  background: rgba(255, 255, 255, 0.82);
 }
 
-body.theme-light .kasturi-shareflex-tag {
-  color: #9c5906;
+body.theme-light .kasturi-flex-btn:hover .kasturi-flex-text {
+  background: rgba(255, 255, 255, 0.52);
+  border-color: #df8e1d;
+  color: #7c2d3d;
 }
 
-body.theme-light .kasturi-shareflex-sub {
-  color: var(--text-normal);
+body.theme-light .kasturi-flex-petal {
+  background: linear-gradient(135deg, #b4506a, #f2b7c6);
+  border: 0.5px solid rgba(180, 80, 106, 0.55);
 }
+
+body.theme-light .kasturi-flex-btn:hover .kasturi-flex-petal {
+  background: linear-gradient(135deg, #9c3f58, #df8e1d);
+  border-color: rgba(223, 142, 29, 0.85);
+}
+
+.kasturi-flex-btn:hover .kasturi-flex-flower.kf-1 { animation: 15s linear 0s normal none infinite running kf-spin-1; }
+.kasturi-flex-btn:hover .kasturi-flex-flower.kf-2 { animation: 13s linear 1s normal none infinite running kf-spin-2; }
+.kasturi-flex-btn:hover .kasturi-flex-flower.kf-3 { animation: 16s linear 1s normal none infinite running kf-spin-3; }
+.kasturi-flex-btn:hover .kasturi-flex-flower.kf-4 { animation: 17s linear 1s normal none infinite running kf-spin-4; }
+.kasturi-flex-btn:hover .kasturi-flex-flower.kf-5 { animation: 20s linear 1s normal none infinite running kf-spin-5; }
+.kasturi-flex-btn:hover .kasturi-flex-flower.kf-6 { animation: 15s linear 1s normal none infinite running kf-spin-6; }
+
+@keyframes kf-spin-1 { 0% { transform: rotate(5deg); } 100% { transform: rotate(365deg); } }
+@keyframes kf-spin-2 { 0% { transform: rotate(35deg); } 100% { transform: rotate(-325deg); } }
+@keyframes kf-spin-3 { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes kf-spin-4 { 0% { transform: rotate(15deg); } 100% { transform: rotate(375deg); } }
+@keyframes kf-spin-5 { 0% { transform: rotate(25deg); } 100% { transform: rotate(-335deg); } }
+@keyframes kf-spin-6 { 0% { transform: rotate(30deg); } 100% { transform: rotate(390deg); } }
 
 /* === Semantic Horizontal Calendar Strip === */
 .lin-cal-wrap {
@@ -731,18 +877,20 @@ body.theme-light .kasturi-shareflex-sub {
 }
 
 .lin-cal-nav-btn {
-  padding: 3px 9px;
+  padding: 4px 9px;
   border-radius: 6px;
-  background-color: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(var(--color-accent-rgb, 245, 224, 220), 0.06);
+  border: 1px solid rgba(var(--color-accent-rgb, 245, 224, 220), 0.18);
   color: var(--text-normal);
-  font-size: 0.85em;
+  font-size: 0.82em;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .lin-cal-nav-btn:hover {
-  border-color: #3b82f6;
-  color: #93c5fd;
+  border-color: rgba(var(--color-accent-rgb, 245, 224, 220), 0.48);
+  background-color: rgba(var(--color-accent-rgb, 245, 224, 220), 0.14);
+  color: var(--kasturi-accent, #f5e0dc);
 }
 
 .lin-cal-scroll {
@@ -986,14 +1134,14 @@ body.theme-light .kasturi-shareflex-sub {
 }
 
 .lin-kb-col {
-  padding: 12px;
+  padding: 10px;
   border-radius: 10px;
   background-color: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(255, 255, 255, 0.09);
   display: flex;
   flex-direction: column;
   gap: 8px;
-  min-height: 220px;
+  min-height: 130px;
 }
 
 .lin-kb-col-head {
@@ -1030,7 +1178,7 @@ body.theme-light .kasturi-shareflex-sub {
 }
 
 .lin-kb-card:hover {
-  border-color: rgba(99, 102, 241, 0.55);
+  border-color: rgba(var(--color-accent-rgb, 245, 224, 220), 0.5);
 }
 
 .lin-kb-card-top {
@@ -1069,8 +1217,8 @@ body.theme-light .kasturi-shareflex-sub {
 }
 
 .lin-kb-col.is-drop-over {
-  border-color: #3b82f6 !important;
-  background-color: rgba(59, 130, 246, 0.08) !important;
+  border-color: rgba(var(--color-accent-rgb, 245, 224, 220), 0.65) !important;
+  background-color: rgba(var(--color-accent-rgb, 245, 224, 220), 0.07) !important;
 }
 
 .lin-kb-actions {
@@ -1080,19 +1228,19 @@ body.theme-light .kasturi-shareflex-sub {
 }
 
 .lin-kb-move {
-  padding: 1px 6px;
-  border-radius: 5px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(var(--color-accent-rgb, 245, 224, 220), 0.06);
+  border: 1px solid rgba(var(--color-accent-rgb, 245, 224, 220), 0.16);
   color: var(--text-muted);
-  font-size: 0.9em;
+  font-size: 0.88em;
   cursor: pointer;
   line-height: 1.3;
 }
 
 .lin-kb-move:hover {
-  border-color: #6366f1;
-  color: #a5b4fc;
+  border-color: rgba(var(--color-accent-rgb, 245, 224, 220), 0.48);
+  color: var(--kasturi-accent, #f5e0dc);
 }
 
 .lin-kb-add-wrap {

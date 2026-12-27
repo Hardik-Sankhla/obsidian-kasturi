@@ -1942,13 +1942,24 @@ var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
       title: "Search All Highlights & @Claims",
       onClick: () => new HighlightSearchModal(this.app, this.plugin).open()
     });
-    this.ui.shareTopBtn = h("button", {
-      cls: "pdf-studio-btn is-small pdf-studio-shareflex-btn",
-      icon: ["sparkles", 11],
-      text: "ShareFlex",
-      title: "Open ShareFlex Studio & GitHub Cards",
-      onClick: () => this.setTab("share")
-    });
+    const mkFlexBtn = (label, onClick) => h(
+      "button",
+      { cls: "kasturi-flex-btn is-compact", title: "Open Kasturi Flex Share Studio", onClick },
+      [
+        h("div", { cls: "kasturi-flex-wrap" }, [
+          h("span", { cls: "kasturi-flex-text", text: label }),
+          ...[1, 2, 3, 4, 5, 6].map(
+            (i) => h("div", { cls: `kasturi-flex-flower kf-${i}` }, [
+              h("div", { cls: "kasturi-flex-petal p1" }),
+              h("div", { cls: "kasturi-flex-petal p2" }),
+              h("div", { cls: "kasturi-flex-petal p3" }),
+              h("div", { cls: "kasturi-flex-petal p4" })
+            ])
+          )
+        ])
+      ]
+    );
+    this.ui.shareTopBtn = mkFlexBtn("Flex", () => this.setTab("share"));
     const topBar = h("div", { cls: "pdf-studio-sb-topbar" }, [
       h("div", { cls: "pdf-studio-sb-brand" }, [
         createIconEl("sparkles", 13),
@@ -1968,8 +1979,8 @@ var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
         cls: "pdf-studio-btn is-small is-primary pdf-studio-sb-nav-libdash",
         icon: ["layoutDashboard", 12],
         text: "Library Dash",
-        title: "Open Library/Library Dashboard.md",
-        onClick: () => void this.app.workspace.openLinkText("Library/Library Dashboard.md", "", "tab")
+        title: "Open Library Dashboard.md",
+        onClick: () => void this.app.workspace.openLinkText("Library Dashboard.md", "", "tab")
       }),
       h("button", {
         cls: "pdf-studio-btn is-small pdf-studio-sb-nav-homedash",
@@ -1984,7 +1995,7 @@ var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
       ["tools", "Studio"],
       ["notes", "Notes (0)"],
       ["library", "Library"],
-      ["share", "ShareFlex"]
+      ["share", "Flex"]
     ]) {
       const btn = h("button", {
         cls: `pdf-studio-tab${id === "share" ? " is-shareflex" : ""}${this.activeTab === id ? " is-active" : ""}`,
@@ -2209,7 +2220,7 @@ var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
         cls: "pdf-studio-btn is-small",
         text: "Full",
         title: "Open Library Dashboard tab",
-        onClick: () => void this.app.workspace.openLinkText("Library/Library Dashboard.md", "", "tab")
+        onClick: () => void this.app.workspace.openLinkText("Library Dashboard.md", "", "tab")
       })
     ]);
     this.ui.libraryList = h("div", { cls: "pdf-studio-sb-lib-list" });
@@ -2716,12 +2727,22 @@ var KasturiLibrarySidebarView = class extends import_obsidian5.ItemView {
           onClick: () => new HighlightSearchModal(this.app, this.plugin).open()
         }),
         h("button", {
-          cls: "pdf-studio-btn is-small pdf-studio-shareflex-btn",
-          icon: ["sparkles", 11],
-          text: "ShareFlex",
-          title: "Share Reading Card & GitHub README",
+          cls: "kasturi-flex-btn is-compact",
+          title: "Flex Reading Card & GitHub README",
           onClick: () => void this.plugin.openSidebarTab("share", { mode: "reading" })
-        })
+        }, [
+          h("div", { cls: "kasturi-flex-wrap" }, [
+            h("span", { cls: "kasturi-flex-text", text: "Flex" }),
+            ...[1, 2, 3, 4, 5, 6].map(
+              (i) => h("div", { cls: `kasturi-flex-flower kf-${i}` }, [
+                h("div", { cls: "kasturi-flex-petal p1" }),
+                h("div", { cls: "kasturi-flex-petal p2" }),
+                h("div", { cls: "kasturi-flex-petal p3" }),
+                h("div", { cls: "kasturi-flex-petal p4" })
+              ])
+            )
+          ])
+        ])
       ])
     ]);
     const permanentNav = h("div", { cls: "pdf-studio-sb-quicknav" }, [
@@ -2729,8 +2750,8 @@ var KasturiLibrarySidebarView = class extends import_obsidian5.ItemView {
         cls: "pdf-studio-btn is-small is-primary pdf-studio-sb-nav-libdash",
         icon: ["layoutDashboard", 12],
         text: "Library Dash",
-        title: "Open Library/Library Dashboard.md",
-        onClick: () => void this.app.workspace.openLinkText("Library/Library Dashboard.md", "", "tab")
+        title: "Open Library Dashboard.md",
+        onClick: () => void this.app.workspace.openLinkText("Library Dashboard.md", "", "tab")
       }),
       h("button", {
         cls: "pdf-studio-btn is-small pdf-studio-sb-nav-homedash",
@@ -3089,7 +3110,7 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
     this.addCommand({
       id: "open-library-dashboard",
       name: "Kasturi Library: Open Library Dashboard",
-      callback: () => void this.app.workspace.openLinkText("Library/Library Dashboard.md", "", "tab")
+      callback: () => void this.app.workspace.openLinkText("Library Dashboard.md", "", "tab")
     });
     this.addCommand({
       id: "highlight-selection",

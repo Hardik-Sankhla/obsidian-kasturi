@@ -124,8 +124,9 @@ body .pdf-container button.pdf-studio-pin {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  padding-bottom: 5px;
+  padding: 4px 2px 6px 2px;
   border-bottom: 1px solid rgba(var(--color-accent-rgb, 245, 224, 220), 0.2);
+  overflow: visible;
 }
 
 .pdf-studio-sb-brand {
@@ -462,23 +463,117 @@ body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-btn.is-primary
   color: var(--kasturi-on-accent, var(--text-on-accent, #161417));
 }
 
-body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-btn.pdf-studio-shareflex-btn {
-  background: linear-gradient(135deg, rgba(245, 224, 220, 0.22), rgba(232, 184, 120, 0.16));
-  border: 1px solid rgba(245, 224, 220, 0.52);
-  color: var(--kasturi-accent, #f5e0dc);
+/*
+ * Cherry Blossom Kasturi "Flex" Button (Compact Sidebar & Studio Variant)
+ * From Uiverse.io by yaroslavas2001 - https://uiverse.io/yaroslavas2001/lovely-fox-50
+ * MIT License, Copyright (c) yaroslavas2001 (Iaroslava)
+ */
+body :is(.pdf-container, .kasturi-sidebar-root) button.kasturi-flex-btn {
+  height: 2.35em;
+  min-width: 4.8em;
+  padding: 0 0.45em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0 solid transparent;
+  cursor: pointer;
+  font-size: 11px;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+.kasturi-sidebar-root .kasturi-flex-wrap {
+  height: 1.85em;
+  width: 100%;
+  padding: 0 0.45em;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kasturi-sidebar-root .kasturi-flex-text {
+  font-size: 0.94em;
   font-weight: 700;
+  z-index: 2;
+  color: var(--kasturi-accent, #f5e0dc);
+  padding: 2px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(var(--color-accent-rgb, 245, 224, 220), 0.45);
+  background: rgba(22, 20, 23, 0.82);
+  white-space: nowrap;
+  transition: all 0.4s ease;
 }
 
-body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-btn.pdf-studio-shareflex-btn:hover {
+.kasturi-sidebar-root .kasturi-flex-btn:hover .kasturi-flex-text {
   border-color: var(--kasturi-secondary, #e8b878);
-  background: linear-gradient(135deg, rgba(245, 224, 220, 0.32), rgba(232, 184, 120, 0.26));
-  color: var(--kasturi-secondary, #e8b878);
+  background: rgba(29, 26, 31, 0.56);
+  color: #faece9;
 }
 
-body.theme-light :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-btn.pdf-studio-shareflex-btn {
-  background: linear-gradient(135deg, rgba(168, 75, 92, 0.15), rgba(223, 142, 29, 0.15));
-  border-color: rgba(168, 75, 92, 0.45);
+.kasturi-sidebar-root .kasturi-flex-flower {
+  display: grid;
+  grid-template-columns: 0.62em 0.62em;
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  transition: grid-template-columns 0.7s ease;
+}
+
+.kasturi-sidebar-root .kasturi-flex-flower.kf-1 { top: -5px; left: -3px; transform: rotate(5deg); }
+.kasturi-sidebar-root .kasturi-flex-flower.kf-2 { bottom: -3px; left: 6px; transform: rotate(35deg); }
+.kasturi-sidebar-root .kasturi-flex-flower.kf-3 { bottom: -7px; left: 42%; transform: rotate(0deg); }
+.kasturi-sidebar-root .kasturi-flex-flower.kf-4 { top: -7px; right: 38%; transform: rotate(15deg); }
+.kasturi-sidebar-root .kasturi-flex-flower.kf-5 { right: 5px; top: -3px; transform: rotate(25deg); }
+.kasturi-sidebar-root .kasturi-flex-flower.kf-6 { right: -3px; bottom: -6px; transform: rotate(30deg); }
+
+.kasturi-sidebar-root .kasturi-flex-petal {
+  height: 0.62em;
+  width: 0.62em;
+  border-radius: 40% 70% / 7% 90%;
+  background: linear-gradient(135deg, #f5e0dc, #df91a5);
+  border: 0.5px solid rgba(250, 236, 233, 0.75);
+  transition: width 0.7s ease, height 0.7s ease, background 0.45s ease;
+}
+
+.kasturi-sidebar-root .kasturi-flex-petal.p2 { transform: rotate(90deg); }
+.kasturi-sidebar-root .kasturi-flex-petal.p3 { transform: rotate(270deg); }
+.kasturi-sidebar-root .kasturi-flex-petal.p4 { transform: rotate(180deg); }
+
+.kasturi-sidebar-root .kasturi-flex-btn:hover .kasturi-flex-petal {
+  width: 0.95em;
+  height: 0.95em;
+  background: linear-gradient(135deg, #faece9, #e8b878);
+}
+
+.kasturi-sidebar-root .kasturi-flex-btn:hover .kasturi-flex-flower {
+  grid-template-columns: 0.95em 0.95em;
+}
+
+.kasturi-sidebar-root .kasturi-flex-btn:hover .kasturi-flex-flower.kf-1 { animation: 15s linear 0s infinite kf-spin-1; }
+.kasturi-sidebar-root .kasturi-flex-btn:hover .kasturi-flex-flower.kf-2 { animation: 13s linear 1s infinite kf-spin-2; }
+.kasturi-sidebar-root .kasturi-flex-btn:hover .kasturi-flex-flower.kf-3 { animation: 16s linear 1s infinite kf-spin-3; }
+.kasturi-sidebar-root .kasturi-flex-btn:hover .kasturi-flex-flower.kf-4 { animation: 17s linear 1s infinite kf-spin-4; }
+.kasturi-sidebar-root .kasturi-flex-btn:hover .kasturi-flex-flower.kf-5 { animation: 20s linear 1s infinite kf-spin-5; }
+.kasturi-sidebar-root .kasturi-flex-btn:hover .kasturi-flex-flower.kf-6 { animation: 15s linear 1s infinite kf-spin-6; }
+
+@keyframes kf-spin-1 { 0% { transform: rotate(5deg); } 100% { transform: rotate(365deg); } }
+@keyframes kf-spin-2 { 0% { transform: rotate(35deg); } 100% { transform: rotate(-325deg); } }
+@keyframes kf-spin-3 { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes kf-spin-4 { 0% { transform: rotate(15deg); } 100% { transform: rotate(375deg); } }
+@keyframes kf-spin-5 { 0% { transform: rotate(25deg); } 100% { transform: rotate(-335deg); } }
+@keyframes kf-spin-6 { 0% { transform: rotate(30deg); } 100% { transform: rotate(390deg); } }
+
+body.theme-light .kasturi-sidebar-root .kasturi-flex-text {
   color: #8f3d4d;
+  border-color: rgba(180, 80, 106, 0.46);
+  background: rgba(255, 255, 255, 0.82);
+}
+
+body.theme-light .kasturi-sidebar-root .kasturi-flex-petal {
+  background: linear-gradient(135deg, #b4506a, #f2b7c6);
+  border-color: rgba(180, 80, 106, 0.55);
 }
 
 body .kasturi-sidebar-root button.pdf-studio-tab.is-shareflex:not(.is-active) {
