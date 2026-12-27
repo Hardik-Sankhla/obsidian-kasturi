@@ -12,7 +12,7 @@
   <a href="#one-command-terminal-setup">Terminal Installer</a> ·
   <a href="#guided-setup-walkthrough">Setup Video</a> ·
   <a href="#manual-installation">Manual Setup</a> ·
-  <a href="#complete-visual-showcase-15-views">Showcase</a> ·
+  <a href="#complete-visual-showcase-18-views">Showcase</a> ·
   <a href="https://github.com/Hardik-Sankhla/kasturi-pdf-studio">PDF Studio Plugin</a> ·
   <a href="https://github.com/Hardik-Sankhla/kasturi-workspace-os">Workspace OS Vault</a> ·
   <a href="./CHANGELOG.md">Changelog (v1.1.0)</a>
@@ -26,7 +26,7 @@
 
 ### New in v1.1.0 — Personal Library OS, Research Deliverables & Social Shareables
 - **Unified `kasturi-pdf-studio` (Kasturi Research & PDF Studio):** Modular ES-bundled engine with a compact two-tier floating selection popover (Dark &amp; Light mode calibrated), docked Right Sidebar (`Kasturi Library` &amp; `Kasturi Studio`), observation types (`Note`, `Claim`, `Evidence`, `Method`, `Question`, `Limitation`), offline reading resume, two-way fenced Companion Markdown sync, and 1-click **Literature Synthesis Matrix**, **Study Flashcards Pack**, and **Annotated Bibliography Dossier** exporters.
-- **Unified Kasturi Design System &amp; Root Dashboards:** Consistent `30px` / `6px` controls across theme, dashboards, and PDF Studio, WCAG AA contrast across all 4 flavors (`Dusk`, `Midnight`, `Vellum`, `Alabaster`), clean root-level dashboards (`Dashboard.md`, `Library Dashboard.md`, `Kanban Dashboard.md`), and non-destructive `[data-kpath]` File Explorer priority (`Library/` first, zero numeric prefixes, zero `:has()`).
+- **Unified Kasturi Design System &amp; Root Dashboards:** Consistent `30px` / `7px` controls across theme, dashboards, and PDF Studio, WCAG AA contrast across all 4 flavors (`Dusk`, `Midnight`, `Vellum`, `Alabaster`), clean root-level dashboards (`Dashboard.md`, `Library Dashboard.md`, `Kanban Dashboard.md`), and non-destructive `[data-kpath]` File Explorer priority (`Library/` first, zero numeric prefixes, zero `:has()`).
 - **Social &amp; GitHub Profile Shareable Studio (`Flex`):** Animated Cherry Blossom **Flex** triggers launch client-side PNG flex card rendering (`16:9`, `1:1`, `9:16`) and standalone Dark/Light SVG + Markdown generators for your GitHub profile `README.md` across Reading Wrapped and Workspace Kanban.
 
 ## Choose Your Path
@@ -135,17 +135,21 @@ irm https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/insta
 
 ---
 
-## Complete Visual Showcase (15 Views)
+## Complete Visual Showcase (18 Views · `1440×900` @ 2x DPR)
 
-### 1. Cherry Blossom Sanctuary, Bento Dashboards &amp; Dual Terminals
+### 1. Cherry Blossom Sanctuary, Bento Dashboards &amp; Personal Library OS
 
-| Cherry Blossom Sanctuary (Empty Tab &amp; Status Emblem) | Bento Dashboard Top (KPIs, Grafana Bars, Ring &amp; Timer) |
+| Personal Library &amp; Research OS (`Library Dashboard.md`) | Bento Dashboard (`Dashboard.md` · `Flex` Header &amp; Continue Reading) |
 |---|---|
-| ![Kasturi Empty Sanctuary](./assets/kasturi-empty-sanctuary.png) | ![Kasturi Bento Dashboard](./assets/kasturi-dashboard.png) |
+| ![Personal Library OS](./assets/kasturi-library-dashboard.png) | ![Kasturi Bento Dashboard](./assets/kasturi-dashboard.png) |
 
-| Scrolled Dashboard (12-Week Heatmap, Tasks &amp; Calendar) | Dual Interactive Terminals &amp; Split-Pane Cheatsheet |
+| Cherry Blossom Sanctuary (Clean File Explorer &amp; Empty Tab) | Scrolled Dashboard (Continue Reading, Heatmap, Tasks &amp; Quick Notes) |
 |---|---|
-| ![Kasturi Calendar &amp; Heatmap](./assets/kasturi-dashboard-calendar-tasks.png) | ![Kasturi Dual Terminals](./assets/kasturi-terminals-cheatsheet.png) |
+| ![Kasturi Empty Sanctuary](./assets/kasturi-empty-sanctuary.png) | ![Kasturi Calendar &amp; Heatmap](./assets/kasturi-dashboard-calendar-tasks.png) |
+
+| Kasturi Flex Studio (PNG Cards &amp; GitHub Profile SVG) | Dual Interactive Terminals &amp; Split-Pane Cheatsheet |
+|---|---|
+| ![Kasturi Flex Studio](./assets/kasturi-flex-studio.png) | ![Kasturi Dual Terminals](./assets/kasturi-terminals-cheatsheet.png) |
 
 ### 2. All 4 Curated Color Flavors (Dark &amp; Light)
 
@@ -234,7 +238,7 @@ irm https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/insta
 │   ├── kasturi-intro.{mp4,gif}           # Complete workspace & Kasturi walkthrough
 │   ├── kasturi-pdf-studio-tour.{mp4,gif} # Kasturi PDF Studio interactive walkthrough
 │   ├── kasturi-flavors-responsive.{mp4,gif} # 4 flavors & responsive split-pane walkthrough
-│   └── kasturi-*.png                     # 15 crisp 1280x800 showcase screenshots
+│   └── kasturi-*.png                     # 18 crisp 1440x900 @ 2x showcase screenshots (+ cover)
 ├── config/                               # Reference appearance, plugins & Style Settings JSON
 ├── docs/
 │   ├── COMMUNITY_SUBMISSION.md           # Obsidian Community directory submission checklist

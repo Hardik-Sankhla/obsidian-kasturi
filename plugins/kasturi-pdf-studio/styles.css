@@ -153,12 +153,16 @@ body .pdf-container button.pdf-studio-pin {
 }
 
 .pdf-studio-sb-topbar {
+  box-sizing: border-box;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px 8px;
-  padding: 4px 2px 8px 2px;
+  height: 36px;
+  min-height: 34px;
+  max-height: 36px;
+  gap: 6px;
+  padding: 0 2px 3px 2px;
   border-bottom: 1px solid rgba(var(--color-accent-rgb, 245, 224, 220), 0.22);
   overflow: visible;
 }
@@ -168,8 +172,8 @@ body .pdf-container button.pdf-studio-pin {
   align-items: center;
   gap: 5px;
   font-weight: 800;
-  font-size: 11.5px;
-  letter-spacing: 0.07em;
+  font-size: 11px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--text-accent, #f5e0dc);
@@ -179,17 +183,12 @@ body .pdf-container button.pdf-studio-pin {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  flex-wrap: wrap;
-}
-
-.pdf-studio-sb-quicknav {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 5px;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
 }
 
 .pdf-studio-sb-tabs {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .pdf-studio-sb-doc {
@@ -225,9 +224,9 @@ body .pdf-container button.pdf-studio-pin {
 }
 
 .pdf-studio-label {
-  font-size: 0.7em;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
@@ -243,7 +242,7 @@ body .pdf-container button.pdf-studio-pin {
 }
 
 .pdf-studio-value {
-  font-size: 0.78em;
+  font-size: 11px;
   color: var(--text-accent, #f5e0dc);
 }
 
@@ -261,33 +260,54 @@ body .pdf-container button.pdf-studio-pin {
   flex: 1;
 }
 
-/* Compact Library status & progress card inside Sidebar */
-.pdf-studio-lib-card {
+/* Compact 1-Row Document Status Strip (max 32px tall) */
+.pdf-studio-doc-strip {
+  position: relative;
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: 6px;
-  padding: 9px 10px;
-  border-radius: 10px;
-  border: 1px solid rgba(var(--color-accent-rgb, 245, 224, 220), 0.22);
-  background: rgba(var(--color-accent-rgb, 245, 224, 220), 0.05);
+  height: 32px;
+  min-height: 32px;
+  max-height: 32px;
+  padding: 0 3px 0 6px;
+  border-radius: 7px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  overflow: hidden;
 }
 
 body :is(.pdf-container, .kasturi-sidebar-root) select.pdf-studio-lib-select {
-  height: 30px;
-  padding: 0 8px;
+  height: 28px;
+  padding: 0 4px;
   border-radius: 6px;
-  border: 1px solid rgba(var(--color-accent-rgb, 245, 224, 220), 0.24);
-  background: var(--background-primary);
+  border: 0;
+  background: transparent;
   color: var(--text-normal);
   font-size: 12px;
   font-weight: 600;
+  cursor: pointer;
 }
 
-.pdf-studio-lib-track {
-  height: 5px;
-  border-radius: 999px;
-  background: rgba(var(--color-accent-rgb, 245, 224, 220), 0.14);
+.pdf-studio-doc-page {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pdf-studio-doc-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(var(--color-accent-rgb, 245, 224, 220), 0.14);
 }
 
 .pdf-studio-lib-fill {
@@ -305,12 +325,12 @@ body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
-  border: 1px solid rgba(var(--color-accent-rgb, 245, 224, 220), 0.24);
+  border-radius: 7px;
+  border: 1px solid var(--background-modifier-border);
   background: rgba(var(--color-accent-rgb, 245, 224, 220), 0.07);
   color: var(--text-normal);
   cursor: pointer;
-  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
 }
 
 body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-icon-btn.is-small {
@@ -332,26 +352,27 @@ body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-icon-btn:disab
 
 .pdf-studio-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px;
-  padding: 4px;
-  border-radius: 10px;
-  background: rgba(var(--color-accent-rgb, 245, 224, 220), 0.06);
-  border: 1px solid rgba(var(--color-accent-rgb, 245, 224, 220), 0.18);
+  padding: 3px;
+  border-radius: 9px;
+  background: rgba(var(--color-accent-rgb, 245, 224, 220), 0.05);
+  border: 1px solid var(--background-modifier-border);
 }
 
 body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-tab {
   height: 30px;
-  padding: 0 5px;
+  padding: 0 8px;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: 7px;
   background: transparent;
   color: var(--text-muted);
-  font-size: 11.5px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   white-space: nowrap;
   cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
 }
 
 body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-tab.is-active,
@@ -388,12 +409,14 @@ body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-mode {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(var(--color-accent-rgb, 245, 224, 220), 0.16);
-  border-radius: 6px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 7px;
   background: rgba(var(--color-accent-rgb, 245, 224, 220), 0.05);
   color: var(--text-normal);
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
-  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
 }
 
 body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-mode:hover {
@@ -411,30 +434,30 @@ body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-mode.is-active
 
 .pdf-studio-palette {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
-  padding: 6px;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  padding: 5px 6px;
   border-radius: 8px;
-  background: rgba(var(--color-accent-rgb, 245, 224, 220), 0.06);
-  border: 1px solid rgba(var(--color-accent-rgb, 245, 224, 220), 0.16);
+  background: rgba(var(--color-accent-rgb, 245, 224, 220), 0.05);
+  border: 1px solid var(--background-modifier-border);
 }
 
 body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-swatch {
   position: relative;
-  width: 21px;
-  height: 21px;
+  width: 18px;
+  height: 18px;
   margin: 0 auto;
   padding: 0;
   border-radius: 50%;
   border: 1.5px solid rgba(128, 128, 128, 0.28);
   background: var(--pdf-studio-color);
   cursor: pointer;
-  transition: transform 0.12s ease, border-radius 0.15s ease;
+  transition: transform 0.12s ease, border-radius 0.14s ease;
 }
 
 body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-swatch.is-small {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
   margin: 0;
 }
 
@@ -486,22 +509,23 @@ body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-btn {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  border-radius: 6px;
-  border: 1px solid rgba(var(--color-accent-rgb, 245, 224, 220), 0.22);
+  border-radius: 7px;
+  border: 1px solid var(--background-modifier-border);
   background: rgba(var(--color-accent-rgb, 245, 224, 220), 0.07);
   color: var(--text-normal);
   font-size: 12px;
   font-weight: 600;
+  letter-spacing: 0.01em;
   white-space: nowrap;
   cursor: pointer;
-  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
 }
 
 body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-btn.is-small {
   min-height: 30px;
   height: 30px;
   padding: 0 8px;
-  font-size: 11.5px;
+  font-size: 12px;
 }
 
 body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-btn:hover {
@@ -529,22 +553,23 @@ body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-btn.is-primary
  */
 body :is(.pdf-container, .kasturi-sidebar-root) button.kasturi-flex-btn {
   height: 30px;
-  min-width: 5.2em;
-  padding: 0 5px;
-  margin: 0 3px;
+  min-width: 66px;
+  padding: 0 4px;
+  margin: 0 2px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background: transparent;
   border: 0 solid transparent;
+  border-radius: 8px;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 12px;
   overflow: visible;
   flex-shrink: 0;
 }
 
 .kasturi-sidebar-root .kasturi-flex-wrap {
-  height: 26px;
+  height: 30px;
   width: 100%;
   padding: 0 4px;
   position: relative;
@@ -554,19 +579,20 @@ body :is(.pdf-container, .kasturi-sidebar-root) button.kasturi-flex-btn {
 }
 
 .kasturi-sidebar-root .kasturi-flex-text {
-  height: 26px;
+  height: 30px;
   display: inline-flex;
   align-items: center;
-  font-size: 11.5px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   z-index: 2;
   color: var(--kasturi-accent, #f5e0dc);
-  padding: 0 10px;
-  border-radius: 6px;
+  padding: 0 11px;
+  border-radius: 8px;
   border: 1px solid rgba(var(--color-accent-rgb, 245, 224, 220), 0.45);
-  background: rgba(22, 20, 23, 0.86);
+  background: rgba(22, 20, 23, 0.88);
   white-space: nowrap;
-  transition: all 0.4s ease;
+  transition: all 0.25s ease;
 }
 
 .kasturi-sidebar-root .kasturi-flex-btn:hover .kasturi-flex-text {
@@ -667,14 +693,15 @@ body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-btn.is-danger 
 body .kasturi-sidebar-root button.pdf-studio-seg-btn {
   height: 30px;
   padding: 0 6px;
-  border-radius: 6px;
-  border: 1px solid rgba(var(--color-accent-rgb, 245, 224, 220), 0.22);
+  border-radius: 7px;
+  border: 1px solid var(--background-modifier-border);
   background: rgba(var(--color-accent-rgb, 245, 224, 220), 0.07);
   color: var(--text-normal);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   cursor: pointer;
-  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
 }
 
 body .kasturi-sidebar-root button.pdf-studio-seg-btn:hover {
@@ -819,16 +846,17 @@ body .pdf-container .pdf-studio-popover .pdf-studio-popover-body {
 body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-popover-mode,
 body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-popover-expand {
   height: 30px;
-  padding: 0 8px;
+  padding: 0 9px;
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  border-radius: 6px;
-  border: 1px solid rgba(245, 224, 220, 0.28);
+  gap: 4px;
+  border-radius: 7px;
+  border: 1px solid var(--background-modifier-border);
   background: rgba(245, 224, 220, 0.08);
   color: var(--text-normal);
-  font-size: 11.5px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   cursor: pointer;
 }
 
@@ -949,13 +977,13 @@ body.theme-light .pdf-studio-share-canvas {
 
 body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-chip,
 body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-tag-pill.is-clickable {
-  padding: 1px 6px;
-  min-height: 19px;
+  padding: 2px 7px;
+  min-height: 22px;
   border-radius: 999px;
   border: 1px solid rgba(245, 224, 220, 0.28);
   background: rgba(245, 224, 220, 0.08);
   color: var(--text-muted);
-  font-size: 0.7em;
+  font-size: 11px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -976,12 +1004,12 @@ body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-tag-pill.is-cl
 .pdf-studio-tag-pill {
   display: inline-flex;
   align-items: center;
-  padding: 1px 5px;
+  padding: 2px 6px;
   border-radius: 999px;
   background: rgba(232, 184, 120, 0.14);
   border: 1px solid rgba(232, 184, 120, 0.35);
   color: #e8b878;
-  font-size: 0.69em;
+  font-size: 11px;
   font-weight: 600;
 }
 
@@ -1000,14 +1028,14 @@ body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-filter-dot.is-
 }
 
 body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-obs-pill {
-  padding: 1px 6px;
-  min-height: 19px;
+  padding: 2px 7px;
+  min-height: 22px;
   border-radius: 5px;
   border: 1px solid color-mix(in srgb, var(--pdf-studio-obs-color, #f5e0dc) 38%, transparent);
   background: color-mix(in srgb, var(--pdf-studio-obs-color, #f5e0dc) 10%, transparent);
   color: var(--text-muted);
-  font-size: 0.7em;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -1026,13 +1054,13 @@ body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-obs-pill.is-ac
 .pdf-studio-search-obs {
   display: inline-flex;
   align-items: center;
-  padding: 1px 5px;
+  padding: 2px 6px;
   border-radius: 5px;
   border: 1px solid color-mix(in srgb, var(--pdf-studio-obs-color, #f5e0dc) 45%, transparent);
   background: color-mix(in srgb, var(--pdf-studio-obs-color, #f5e0dc) 16%, transparent);
   color: var(--text-normal);
-  font-size: 0.68em;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
 }
 
 .pdf-studio-deliverables-bar {
@@ -1113,9 +1141,9 @@ body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-obs-pill.is-ac
 }
 
 .pdf-studio-note-page {
-  font-size: 0.7em;
-  font-weight: 800;
-  letter-spacing: 0.05em;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-accent, #f5e0dc);
 }

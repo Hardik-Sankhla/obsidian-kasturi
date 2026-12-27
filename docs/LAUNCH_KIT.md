@@ -1,6 +1,6 @@
 # Kasturi Community Launch Kit
 
-Ready-to-post copy for when you choose to flip `obsidian-kasturi` and `kasturi-pdf-studio` to Public. Attach `assets/kasturi-intro.mp4` (or carousel PNGs: `kasturi-dashboard.png`, `kasturi-light-vellum.png`, `kasturi-kanban.png`, `kasturi-hero-preview.png`, `kasturi-notebook-modes.png`, `kasturi-canvas.png`).
+Ready-to-post copy for when you choose to flip `obsidian-kasturi` and `kasturi-pdf-studio` to Public. Attach `assets/kasturi-intro.mp4` (or carousel PNGs: `kasturi-dashboard.png`, `kasturi-library-dashboard.png`, `kasturi-flex-studio.png`, `kasturi-hero-preview.png`, `kasturi-light-vellum.png`, `kasturi-kanban.png`).
 
 ---
 
