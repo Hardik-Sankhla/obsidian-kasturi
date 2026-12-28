@@ -390,21 +390,42 @@
   font-size: 0.86em;
 }
 
-/* === Harmonized Kasturi File Explorer (Zero Arrows, Monochrome Icons, Core-First Ordering) === */
-.workspace-leaf-content[data-type="file-explorer"] :is(.nav-files-container > div, .tree-item.mod-root > .nav-folder-children) {
+/* === Harmonized Kasturi File Explorer (Zero Guide Lines, Zero Arrows, Monochrome Icons, Root-Only Ordering) === */
+body .workspace-leaf-content[data-type="file-explorer"] {
+  --indentation-guide-width: 0px;
+  --nav-indentation-guide-width: 0px;
+  --nav-indentation-guide-color: transparent;
+}
+
+body .workspace-leaf-content[data-type="file-explorer"] :is(.nav-files-container > div, .tree-item.mod-root > .nav-folder-children) {
   display: flex;
   flex-direction: column;
   padding-inline-start: 0;
 }
 
-.workspace-leaf-content[data-type="file-explorer"] .nav-folder-collapse-indicator {
+body .workspace-leaf-content[data-type="file-explorer"] :is(.tree-item-children, .nav-folder-children) {
+  border-inline-start: 0;
+  border-left: 0;
+  box-shadow: none;
+  margin-inline-start: 0;
+  padding-inline-start: 14px;
+}
+
+body .workspace-leaf-content[data-type="file-explorer"] :is(.tree-item-children, .nav-folder-children)::before,
+body .workspace-leaf-content[data-type="file-explorer"] :is(.tree-item-children, .nav-folder-children)::after {
+  display: none;
+  content: none;
+}
+
+body .workspace-leaf-content[data-type="file-explorer"] :is(.nav-folder-collapse-indicator, .collapse-icon, .tree-item-self > .tree-item-icon.collapse-icon) {
   display: none;
 }
 
-.workspace-leaf-content[data-type="file-explorer"] :is(.nav-folder-title, .nav-file-title) {
+body .workspace-leaf-content[data-type="file-explorer"] :is(.nav-folder-title, .nav-file-title) {
   display: flex;
   align-items: center;
   gap: 7px;
+  margin-inline-start: 0;
   padding: 4px 10px;
   font-size: 13px;
   line-height: 1.35;
@@ -473,54 +494,33 @@ body.theme-light .workspace-leaf-content[data-type="file-explorer"] .nav-folder-
   background-color: #9f3e59;
 }
 
-.nav-folder-children > .tree-item.nav-folder,
-.nav-files-container > div > .tree-item.nav-folder { order: 12; }
-.nav-folder-children > .tree-item.nav-file,
-.nav-files-container > div > .tree-item.nav-file { order: 35; }
+:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item.nav-folder { order: 12; }
+:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item.nav-file { order: 35; }
 
-/* Core Domain & Research Folders on Top */
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Library"],
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item:has(> .nav-folder-title[data-path="Library"]) { order: 1; }
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Daily Logs"],
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item:has(> .nav-folder-title[data-path="Daily Logs"]) { order: 2; }
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Inbox"],
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item:has(> .nav-folder-title[data-path="Inbox"]) { order: 3; }
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Projects"],
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item:has(> .nav-folder-title[data-path="Projects"]) { order: 4; }
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="ML Systems"],
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item:has(> .nav-folder-title[data-path="ML Systems"]) { order: 5; }
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Engineering & Study"],
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item:has(> .nav-folder-title[data-path="Engineering & Study"]) { order: 6; }
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Career & Jobs"],
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item:has(> .nav-folder-title[data-path="Career & Jobs"]) { order: 7; }
+/* Core Domain & Research Folders on Top (Root-Only data-kpath Ordering) */
+:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Library"] { order: 1; }
+:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Daily Logs"] { order: 2; }
+:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Inbox"] { order: 3; }
+:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Projects"] { order: 4; }
+:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="ML Systems"] { order: 5; }
+:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Engineering & Study"] { order: 6; }
+:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Career & Jobs"] { order: 7; }
 
 /* Supporting Workspace Folders */
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Templates"],
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item:has(> .nav-folder-title[data-path="Templates"]) { order: 8; }
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Attachments"],
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item:has(> .nav-folder-title[data-path="Attachments"]) { order: 9; }
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Examples"],
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item:has(> .nav-folder-title[data-path="Examples"]) { order: 10; }
+:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Templates"] { order: 8; }
+:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Attachments"] { order: 9; }
+:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Examples"] { order: 10; }
 
 /* Root Dashboards Pinned Directly Above Standard Root Files */
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Dashboard.md"],
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item:has(> .nav-file-title[data-path="Dashboard.md"]) { order: 20; }
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Library Dashboard.md"],
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item:has(> .nav-file-title[data-path="Library Dashboard.md"]) { order: 21; }
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Kanban Dashboard.md"],
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item:has(> .nav-file-title[data-path="Kanban Dashboard.md"]) { order: 22; }
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="ML Systems Dashboard.md"],
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item:has(> .nav-file-title[data-path="ML Systems Dashboard.md"]) { order: 23; }
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Engineering Dashboard.md"],
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item:has(> .nav-file-title[data-path="Engineering Dashboard.md"]) { order: 24; }
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Career Dashboard.md"],
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item:has(> .nav-file-title[data-path="Career Dashboard.md"]) { order: 25; }
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Notebook Showcase.md"],
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item:has(> .nav-file-title[data-path="Notebook Showcase.md"]) { order: 30; }
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Canvas Showcase.canvas"],
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item:has(> .nav-file-title[data-path="Canvas Showcase.canvas"]) { order: 31; }
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="README.md"],
-:is(.nav-folder-children, .nav-files-container > div) > .tree-item:has(> .nav-file-title[data-path="README.md"]) { order: 32; }
+:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Dashboard.md"] { order: 20; }
+:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Library Dashboard.md"] { order: 21; }
+:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Kanban Dashboard.md"] { order: 22; }
+:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="ML Systems Dashboard.md"] { order: 23; }
+:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Engineering Dashboard.md"] { order: 24; }
+:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Career Dashboard.md"] { order: 25; }
+:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Notebook Showcase.md"] { order: 30; }
+:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Canvas Showcase.canvas"] { order: 31; }
+:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="README.md"] { order: 32; }
 
 /* Interactive Action Bar & Unified Kasturi Button System */
 .lin-actions {
@@ -996,13 +996,6 @@ body.theme-light .kasturi-share-btn:hover {
 .lin-cal-tt-empty {
   color: var(--text-muted);
   font-size: 0.92em;
-}
-
-/* === Lock All Dashboards (Dashboard, Kanban Dashboard, Domain Dashboards) === */
-.workspace-leaf-content:has(.erp-dashboard) .view-action[aria-label*="Edit"],
-.workspace-leaf-content:has(.erp-dashboard) .view-action[aria-label*="reading"],
-.workspace-leaf-content:has(.erp-dashboard) .view-action[aria-label*="Current view"] {
-  display: none !important;
 }
 
 /* === Unified Master Kanban Columns inside Kanban Dashboard === */

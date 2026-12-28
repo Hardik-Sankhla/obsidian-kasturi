@@ -3,7 +3,7 @@
   "settings": {
     "color": "#ffd000",
     "opacity": 0.4,
-    "paperMode": "sepia",
+    "paperMode": "default",
     "autoOpenDrawer": true,
     "recentColors": [
       "#ffd000",

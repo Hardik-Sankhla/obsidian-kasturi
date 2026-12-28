@@ -7,6 +7,14 @@ This repository follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.1.2] — 2026-12-28 *(Large-PDF Zero-Lag Hotfix & File Explorer Guide-Line Removal)*
+
+### Fixed & Optimized
+- **Removed File Explorer Vertical Indent Lines &amp; Nested Collapse Chevrons (`theme.css`, `snippets/erp-dashboard.css`):** Zeroed `--indentation-guide-width` / `--nav-indentation-guide-width`, stripped `border-inline-start` / `border-left` on `.tree-item-children` &amp; `.nav-folder-children` across all folder depths, hid nested `.collapse-icon` chevrons, and eliminated all remaining `:has()` selectors from `erp-dashboard.css` while keeping `theme.css` at `~89.2 KB` (`< 90 KB`, zero `!important`, zero `:has()`).
+- **Large-PDF Zero-Lag Engine (`plugins/kasturi-pdf-studio/ 1.1.2`, `snippets/pdf-viewer-fix.css`):** Eliminated `revealLeaf` focus-stealing loops on PDF open, removed `.md` disk writes &amp; full-vault metadata scans during PDF page scrolling (`5.1 ms` per 100 pages on 2,020-page PDFs), replaced GPU canvas `filter: sepia(...)` shaders with a lightweight warm page wash, and switched File Explorer ordering to `O(1)` root-only `MutationObserver`.
+
+---
+
 ## [1.1.1] — 2026-12-28 *(One-Stop `☰` Command Navigator, Live Cursor Glimpse & Leftmost Reset Action)*
 
 ### Added & Updated

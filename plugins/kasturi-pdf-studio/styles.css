@@ -6,8 +6,11 @@
    ========================================================================== */
 
 /* Keep the PDF path GPU-cheap on large documents */
+body .workspace-leaf-content[data-type="pdf"],
+body .workspace-leaf-content[data-type="pdf"] .view-content,
 body .pdf-container,
 body .pdf-thumbnail-view .thumbnailImage {
+  background-image: none;
   filter: none;
   backdrop-filter: none;
   transition: none;
@@ -1485,9 +1488,15 @@ body .pdf-container .pdfViewer .page button.pdf-studio-pin {
   outline-offset: 1px;
 }
 
-/* Paper modes: filter the page canvas only — never the highlights */
-.pdf-container.pdf-studio-paper-sepia .pdfViewer .canvasWrapper {
-  filter: sepia(0.35) saturate(1.1) brightness(0.96);
+/* Paper modes: zero-shader warm tint for Sepia (GPU-free on 2000+ page PDFs); Dark inverts canvas only */
+.pdf-container.pdf-studio-paper-sepia .pdfViewer .page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: rgba(214, 182, 126, 0.16);
+  mix-blend-mode: multiply;
+  pointer-events: none;
 }
 
 .pdf-container.pdf-studio-paper-dark .pdfViewer .canvasWrapper {
