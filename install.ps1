@@ -164,4 +164,7 @@ if ($Mode -eq "recommended") {
 }
 
 $appJson | ConvertTo-Json -Depth 5 | Set-Content -Path $appPath -Encoding UTF8
-Write-Host "`n✓ Kasturi setup complete! Reload Obsidian (Ctrl+P -> Reload app without saving)." -ForegroundColor Green
+Write-Host "`nKasturi setup complete! Next steps:" -ForegroundColor Green
+Write-Host "  1. Reload Obsidian (Ctrl/Cmd+P -> Reload app without saving)." -ForegroundColor White
+Write-Host "  2. Confirm Settings -> Appearance uses Kasturi (#f5e0dc) and Community plugins -> Kasturi Research & PDF Studio is enabled." -ForegroundColor Gray
+Write-Host "  3. Open the calm Right Sidebar (Reading & Notes / Kasturi Studio / Library) or switch flavors anytime in Style Settings." -ForegroundColor Gray

@@ -355,8 +355,8 @@ printf "\n${SAGE}${BOLD}✿ Setup complete!${RESET}\n"
 printf "${AMBER}Next steps in Obsidian:${RESET}\n"
 printf "  1. Reload Obsidian (${BOLD}Ctrl/Cmd+P -> Reload app without saving${RESET}).\n"
 if [ "$MODE" = "recommended" ]; then
-  printf "  2. Open ${BOLD}Settings -> Community plugins${RESET} and verify ${ROSE}Kasturi PDF Studio${RESET} is enabled (install ${ROSE}Style Settings${RESET} to customize Dusk/Midnight/Vellum/Alabaster & Kasturi toggles).\n"
-  printf "  3. Open any PDF to use the docked ${ROSE}Kasturi Studio & Library${RESET} Right Sidebar and floating selection popover, or add ${MUTED}cssclasses: [kasturi-dots]${RESET} / ${MUTED}[kasturi-grid]${RESET} / ${MUTED}[kasturi-ruled]${RESET} to notes.\n\n"
+  printf "  2. Open ${BOLD}Settings -> Community plugins${RESET} and verify ${ROSE}Kasturi Research & PDF Studio${RESET} is enabled (install ${ROSE}Style Settings${RESET} to customize Dusk/Midnight/Vellum/Alabaster & Kasturi toggles).\n"
+  printf "  3. Use the calm ${ROSE}Right Sidebar${RESET} (${MUTED}Reading & Notes${RESET} on Markdown, ${MUTED}Kasturi Studio${RESET} on PDFs, or ${MUTED}Library${RESET}), click ${ROSE}Share${RESET} on dashboards, or add ${MUTED}cssclasses: [kasturi-dots]${RESET} / ${MUTED}[kasturi-grid]${RESET} / ${MUTED}[kasturi-ruled]${RESET} to notes.\n\n"
 else
   printf "  2. Open ${BOLD}Settings -> Appearance${RESET} and confirm ${ROSE}Kasturi${RESET} is active (install ${ROSE}Style Settings${RESET} anytime to toggle flavors & notebook paper styles).\n\n"
 fi

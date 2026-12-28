@@ -5,7 +5,7 @@
 ## 1. Repository Readiness Checklist (`Hardik-Sankhla/obsidian-kasturi`)
 
 - `manifest.json` is set to `1.1.0` (`minAppVersion: "1.6.0"`, author `"Hardik Sankhla ❤️ 🌸"`).
-- `theme.css` is original code authored by Hardik Sankhla (`MIT License`) at `~89.6 KB` (`< 90 KB`) with zero `!important`, zero `:has()`, zero `text-indent: 0`, zero cyclic CSS variables, WCAG AA contrast across all 4 flavors, and zero remote network requests.
+- `theme.css` is original code authored by Hardik Sankhla (`MIT License`) at `~88.5 KB` (`< 90 KB`) with zero `!important`, zero `:has()`, zero `text-indent: 0`, zero cyclic CSS variables, WCAG AA contrast across all 4 flavors, Dark/Light `color-scheme` `<select>` contrast, calm petal-free Right Sidebar native pane styling (`All properties`, `Tags`, `Backlinks`, `Outlinks`, `Outline`), and zero remote network requests.
 - `LICENSE` contains the full MIT License (`Copyright (c) 2026 Hardik Sankhla`).
 - `screenshot.png` at repo root (`512 × 288`) has `3:2` center safe margins (plus `assets/kasturi-cover-3x2.png` at native `1200 × 800`).
 - Matching GitHub Release (`1.1.0`) attaches `manifest.json` and `theme.css`.
