@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <strong>Kasturi 🌸 — Official Obsidian Theme</strong> · v1.1.0 (<a href="./CHANGELOG.md">Changelog</a>)<br/>
+  <strong>Kasturi 🌸 — Official Obsidian Theme</strong> · v1.1.1 (<a href="./CHANGELOG.md">Changelog</a>)<br/>
   Made with ❤️ &amp; 🌸 by <a href="https://github.com/Hardik-Sankhla">Hardik Sankhla</a> (<a href="https://github.com/Hardik-Sankhla">https://github.com/Hardik-Sankhla</a>)<br/>
   <sub>Warm precision for deep reading, research, engineering dashboards, and knowledge craft.</sub>
 </p>
@@ -15,7 +15,7 @@
   <a href="#complete-visual-showcase-18-views">Showcase</a> ·
   <a href="https://github.com/Hardik-Sankhla/kasturi-pdf-studio">PDF Studio Plugin</a> ·
   <a href="https://github.com/Hardik-Sankhla/kasturi-workspace-os">Workspace OS Vault</a> ·
-  <a href="./CHANGELOG.md">Changelog (v1.1.0)</a>
+  <a href="./CHANGELOG.md">Changelog (v1.1.1)</a>
 </p>
 
 ---
@@ -24,8 +24,10 @@
 
 ---
 
-### New in v1.1.0 — Personal Library OS, Context-Aware Studio & Editorial Share Cards
-- **Unified `kasturi-pdf-studio` (Kasturi Research & PDF Studio):** Modular ES-bundled engine with a compact two-tier floating selection popover (Dark &amp; Light mode calibrated), **calm context-aware Right Sidebar** (`Reading & Notes` with Active Note, clickable Continue Reading rows &amp; click-to-insert `Recent Highlights` quote cards on Markdown notes; `Kasturi Studio` with inline `4-pill` PDF status bar replacing white OS `<select>` dropdowns, single-row 6-ink + `+` custom picker, inline Opacity slider, `2×2` actions &amp; Paper/Zoom strips on PDFs), permanent `Kasturi Library` tab (`All | Reading | Done` filter &amp; slim telemetry bar), observation types (`Note`, `Claim`, `Evidence`, `Method`, `Question`, `Limitation`), offline reading resume, companion Markdown sync, and **Synthesis Matrix / Flashcards / Bibliography** exporters.
+### New in v1.1.1 — One-Stop `☰` Command Navigator, Live Cursor Glimpse &amp; 1-Click Layout Reset
+- **One-Stop Right Sidebar w/ `☰` Selector &amp; Cursor Glimpse:** Click the crisp 3-line `☰` toggle inside `Kasturi Studio` to glide across **HOME**, **LIBRARY**, **KANBAN**, **KASTURI**, **SYSTEMS**, **ENG &amp; CAREER**, **READING &amp; NOTES**, and **APPEARANCE** — hovering any row updates a live interactive preview panel before opening it, with 1-click theme flavor, stationery surface, ambient petals, and Share controls.
+- **Leftmost `↩` Reset Default Layout Ribbon Button:** Restore the default Kasturi split layout (`Files/Search/Bookmarks`, `Dashboard.md`, `Kasturi Studio/Library/Inspectors`) in one click from the top-left ribbon icon, sidebar topbar, or Command Palette (`Reset workspace layout to default`).
+- **Unified `kasturi-pdf-studio` (v1.1.1):** Modular ES-bundled engine with compact two-tier floating selection popover (Dark &amp; Light mode calibrated), context-aware Right Sidebar (`Reading &amp; Notes` vs `Kasturi Studio` w/ inline `4-pill` PDF status bar, single-row 6-ink + `+` custom picker, inline Opacity slider, `2×2` actions, and `Notes` deliverables strip), permanent `Kasturi Library` tab, structured observation types, companion Markdown sync, and **Synthesis Matrix / Flashcards / Bibliography** exporters.
 - **Unified Kasturi Design System, Calm Inspector &amp; Monochrome Explorer:** Consistent `30px` / `7px` controls across all 6 dashboards and PDF Studio, WCAG AA contrast across all 4 flavors (`Dusk`, `Midnight`, `Vellum`, `Alabaster`), Dark/Light `color-scheme` `<select>` contrast fix, petal-free native Right Sidebar panes (`All properties`, `Tags`, `Backlinks`, `Outlinks`, `Outline` w/ `.tree-item-flair` pill badges), clean root-level dashboards (`Dashboard.md`, `Library Dashboard.md`, `Kanban Dashboard.md`, plus `Projects/Kasturi/` ecosystem hub), arrow-free File Explorer with warm monochrome folder icons (`#a69b9f` → `#f5e0dc`), and `[data-kpath]` priority (`Library/` first, zero numeric prefixes, zero `:has()`).
 - **Editorial Share &amp; GitHub Profile Studio (`Share`):** Unified `.kasturi-share-btn` triggers across all dashboard headers launch a centered wide Share Studio popup (`16px` curved corners) with client-side PNG share cards (`16:9`, `1:1`, `9:16`) and standalone Dark/Light SVG + Markdown generators for your GitHub profile `README.md`.
 
@@ -223,8 +225,8 @@ irm https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/insta
 
 ```text
 .
-├── manifest.json                         # Kasturi theme manifest (v1.1.0, by Hardik Sankhla)
-├── CHANGELOG.md                          # Release history & v1.1.0 details
+├── manifest.json                         # Kasturi theme manifest (v1.1.1, by Hardik Sankhla)
+├── CHANGELOG.md                          # Release history & v1.1.1 details
 ├── CONTRIBUTING.md                       # Theme & CSS contribution guidelines
 ├── theme.css                             # Original standalone Kasturi theme (MIT)
 ├── screenshot.png                        # 512x288 Community Theme preview image
@@ -251,6 +253,6 @@ irm https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/insta
 ---
 
 <p align="center">
-  <strong>Kasturi 🌸 — Official Obsidian Theme</strong> · v1.1.0 (<a href="./CHANGELOG.md">Changelog</a>)<br/>
+  <strong>Kasturi 🌸 — Official Obsidian Theme</strong> · v1.1.1 (<a href="./CHANGELOG.md">Changelog</a>)<br/>
   Made with ❤️ &amp; 🌸 by <a href="https://github.com/Hardik-Sankhla">Hardik Sankhla</a> (<a href="https://github.com/Hardik-Sankhla">https://github.com/Hardik-Sankhla</a>) · <a href="./LICENSE">MIT License</a>.
 </p>

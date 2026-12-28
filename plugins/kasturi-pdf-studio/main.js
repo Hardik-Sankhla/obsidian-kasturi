@@ -189,6 +189,21 @@ var ICON_SHAPES = {
   refresh: [
     ["path", { d: "M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" }],
     ["path", { d: "M21 3v5h-5" }]
+  ],
+  menu: [
+    ["line", { x1: "4", x2: "20", y1: "6", y2: "6" }],
+    ["line", { x1: "4", x2: "20", y1: "12", y2: "12" }],
+    ["line", { x1: "4", x2: "20", y1: "18", y2: "18" }]
+  ],
+  sliders: [
+    ["line", { x1: "4", x2: "14", y1: "6", y2: "6" }],
+    ["line", { x1: "18", x2: "20", y1: "6", y2: "6" }],
+    ["line", { x1: "4", x2: "8", y1: "12", y2: "12" }],
+    ["line", { x1: "12", x2: "20", y1: "12", y2: "12" }],
+    ["line", { x1: "4", x2: "16", y1: "18", y2: "18" }],
+    ["circle", { cx: "16", cy: "6", r: "2" }],
+    ["circle", { cx: "10", cy: "12", r: "2" }],
+    ["circle", { cx: "18", cy: "18", r: "2" }]
   ]
 };
 function createIconEl(name, size = 16) {
@@ -1880,23 +1895,74 @@ function openShareableStudio(app, plugin, opts = {}) {
 
 // src/sidebar-view.js
 var import_obsidian5 = require("obsidian");
-var STATUS_SHORT_LABEL = {
+var SVG_NS2 = "http://www.w3.org/2000/svg";
+var STATUS_LABEL_MAP = {
   unread: "Unread",
   reading: "Reading",
-  completed: "Done",
-  reference: "Ref"
+  completed: "Completed",
+  reference: "Reference"
 };
+var MODE_META = [
+  { id: "select", label: "Select", icon: "cursor" },
+  { id: "highlight", label: "Highlight", icon: "highlighter" },
+  { id: "underline", label: "Underline", icon: "underline" },
+  { id: "note", label: "Note", icon: "note" },
+  { id: "eraser", label: "Eraser", icon: "eraser" }
+];
+var FLAVOR_OPTIONS = [
+  { id: "dusk", label: "Dusk", swatch: "#262225", accent: "#f5e0dc" },
+  { id: "midnight", label: "Midnight", swatch: "#000000", accent: "#f5e0dc" },
+  { id: "vellum", label: "Vellum", swatch: "#faf8f5", accent: "#b4506a" },
+  { id: "alabaster", label: "Alabaster", swatch: "#ffffff", accent: "#b4506a" }
+];
+var PAPER_OPTIONS = [
+  { id: "none", label: "Plain" },
+  { id: "dots", label: "Dots" },
+  { id: "grid", label: "Grid" },
+  { id: "ruled", label: "Ruled" }
+];
+var NAV_ITEMS = [
+  { id: "home", label: "HOME", target: "Dashboard.md", tag: "MAIN" },
+  { id: "library", label: "LIBRARY", target: "Library Dashboard.md", tag: "PDFS" },
+  { id: "kanban", label: "KANBAN", target: "Kanban Dashboard.md", tag: "BOARD" },
+  { id: "kasturi", label: "KASTURI", target: "Projects/Kasturi/00_INDEX.md", tag: "THEME" },
+  { id: "systems", label: "SYSTEMS", target: "ML Systems Dashboard.md", tag: "ML" },
+  { id: "career", label: "ENG & CAREER", target: "Career Dashboard.md", tag: "CAREER" },
+  { id: "reading", label: "READING & NOTES", target: null, tag: "NOTES" },
+  { id: "appearance", label: "APPEARANCE", target: null, tag: "STUDIO" }
+];
+function createResetArrowIcon() {
+  const doc = typeof activeDocument !== "undefined" ? activeDocument : document;
+  const svg = doc.createElementNS(SVG_NS2, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("width", "14");
+  svg.setAttribute("height", "14");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "1.9");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+  svg.classList.add("kasturi-svg-icon");
+  const p1 = doc.createElementNS(SVG_NS2, "path");
+  p1.setAttribute("d", "M9 14L4 9l5-5");
+  const p2 = doc.createElementNS(SVG_NS2, "path");
+  p2.setAttribute("d", "M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11");
+  svg.appendChild(p1);
+  svg.appendChild(p2);
+  return svg;
+}
 var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
   constructor(leaf, plugin) {
     super(leaf);
     this.plugin = plugin;
-    this.activeTab = "tools";
-    this.editingId = null;
-    this.notesFilter = { query: "", color: "", tag: "", obs: "" };
-    this.tabBtns = {};
-    this.panes = {};
+    this.tab = "studio";
+    this.query = "";
+    this.navOpen = true;
+    this.glimpseId = "reading";
+    this.activeMountKey = null;
     this.ui = {};
-    this._wordCountCache = { path: "", words: null };
+    this.rowMap = /* @__PURE__ */ new Map();
   }
   getViewType() {
     return VIEW_TYPE_KASTURI_SIDEBAR;
@@ -1912,745 +1978,1062 @@ var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
     this.refresh();
   }
   async onClose() {
-    this.contentEl.empty();
+    this.ui = {};
+    this.rowMap.clear();
   }
-  setTab(tab) {
-    this.activeTab = tab === "notes" ? "notes" : "tools";
-    for (const [k, btn] of Object.entries(this.tabBtns)) btn.classList.toggle("is-active", k === this.activeTab);
-    for (const [k, pane] of Object.entries(this.panes)) pane.classList.toggle("is-active", k === this.activeTab);
-    this.refresh();
+  openLink(path) {
+    var _a, _b, _c, _d, _e, _f, _g, _h;
+    if (!path) return;
+    if (typeof ((_b = (_a = this.app) == null ? void 0 : _a.workspace) == null ? void 0 : _b.openLinkText) === "function") {
+      this.app.workspace.openLinkText(path, "", false);
+      return;
+    }
+    const targetFile = (_e = (_d = (_c = this.app) == null ? void 0 : _c.vault) == null ? void 0 : _d.getAbstractFileByPath) == null ? void 0 : _e.call(_d, path);
+    const leaf = (_h = (_g = (_f = this.app) == null ? void 0 : _f.workspace) == null ? void 0 : _g.getLeaf) == null ? void 0 : _h.call(_g, false);
+    if (targetFile && (leaf == null ? void 0 : leaf.openFile)) {
+      leaf.openFile(targetFile);
+    }
   }
-  beginEdit(_path, id) {
-    this.editingId = id;
-    this.setTab("notes");
+  listFilesInFolder(prefix, limit = 4) {
+    var _a, _b, _c, _d;
+    try {
+      const files = typeof ((_b = (_a = this.app) == null ? void 0 : _a.vault) == null ? void 0 : _b.getMarkdownFiles) === "function" ? this.app.vault.getMarkdownFiles() : typeof ((_d = (_c = this.app) == null ? void 0 : _c.vault) == null ? void 0 : _d.getFiles) === "function" ? this.app.vault.getFiles() : [];
+      return (files || []).filter((f) => typeof (f == null ? void 0 : f.path) === "string" && f.path.startsWith(prefix) && f.path.endsWith(".md")).sort((a, b) => {
+        var _a2, _b2;
+        return (((_a2 = b.stat) == null ? void 0 : _a2.mtime) || 0) - (((_b2 = a.stat) == null ? void 0 : _b2.mtime) || 0);
+      }).slice(0, limit);
+    } catch (_e) {
+      return [];
+    }
+  }
+  toggleNavMenu() {
+    this.navOpen = !this.navOpen;
+    this.syncNavUI();
+  }
+  setGlimpse(id) {
+    if (!id) return;
+    if (this.glimpseId !== id) {
+      this.glimpseId = id;
+      this.syncNavActiveRow();
+      this.renderGlimpse();
+    }
+  }
+  syncNavActiveRow() {
+    for (const [id, rowEl] of this.rowMap.entries()) {
+      rowEl.classList.toggle("is-active", this.glimpseId === id);
+    }
+  }
+  syncNavUI() {
+    const isPdf = Boolean(this.plugin.activeMount());
+    if (this.ui.menuBtn) {
+      this.ui.menuBtn.classList.toggle("is-open", this.navOpen);
+      this.ui.menuBtn.setAttribute("aria-expanded", String(this.navOpen));
+    }
+    if (isPdf) {
+      if (this.ui.pdfNavDrawer) {
+        this.ui.pdfNavDrawer.hidden = !this.navOpen;
+        if (this.navOpen) {
+          this.populatePdfNavDrawer();
+        } else {
+          this.ui.pdfNavDrawer.replaceChildren();
+        }
+      }
+    } else {
+      if (this.ui.pdfNavDrawer) this.ui.pdfNavDrawer.replaceChildren();
+      if (this.ui.navMenu) this.ui.navMenu.hidden = !this.navOpen;
+      if (this.ui.navToggleHint) this.ui.navToggleHint.hidden = this.navOpen;
+    }
+    this.syncNavActiveRow();
+  }
+  makeNavMenu() {
+    const menu = h("nav", { cls: "pdf-studio-nav-menu", label: "Kasturi quick navigator" });
+    menu.setAttribute("role", "navigation");
+    this.rowMap.clear();
+    for (const item of NAV_ITEMS) {
+      const badgeEl = h("span", { cls: "pdf-studio-nav-tag", text: item.tag });
+      const row = h("button", {
+        cls: "pdf-studio-nav-row",
+        data: { navId: item.id },
+        onClick: () => {
+          this.setGlimpse(item.id);
+          if (item.target) {
+            this.openLink(item.target);
+          } else if (item.id === "reading" && !this.plugin.activeMount()) {
+            this.navOpen = false;
+            this.syncNavUI();
+          }
+        }
+      }, [
+        h("span", { cls: "pdf-studio-nav-label", text: item.label }),
+        h("span", { cls: "pdf-studio-nav-meta" }, [
+          badgeEl,
+          h("span", { cls: "pdf-studio-nav-chevron", text: "->" })
+        ])
+      ]);
+      row._tagEl = badgeEl;
+      const previewFn = () => this.setGlimpse(item.id);
+      row.addEventListener("mouseenter", previewFn);
+      row.addEventListener("focus", previewFn);
+      this.rowMap.set(item.id, row);
+      menu.appendChild(row);
+    }
+    return menu;
+  }
+  makePdfNavDrawer() {
+    const drawer = h("div", { cls: "pdf-studio-pdf-nav-drawer" });
+    drawer.hidden = true;
+    return drawer;
+  }
+  populatePdfNavDrawer() {
+    const drawer = this.ui.pdfNavDrawer;
+    if (!drawer) return;
+    drawer.replaceChildren();
+    const drawerBody = h("div", { cls: "pdf-studio-glimpse-body pdf-studio-glimpse-compact" });
+    const menu = h("nav", { cls: "pdf-studio-nav-menu pdf-studio-nav-menu-compact", label: "Kasturi PDF quick jump" });
+    for (const item of NAV_ITEMS.slice(0, 6)) {
+      const row = h("button", {
+        cls: "pdf-studio-nav-row",
+        data: { navId: item.id },
+        onClick: () => {
+          this.navOpen = false;
+          this.syncNavUI();
+          this.openLink(item.target);
+        }
+      }, [
+        h("span", { cls: "pdf-studio-nav-label", text: item.label }),
+        h("span", { cls: "pdf-studio-nav-meta" }, [
+          h("span", { cls: "pdf-studio-nav-tag", text: item.tag }),
+          h("span", { cls: "pdf-studio-nav-chevron", text: "->" })
+        ])
+      ]);
+      row.addEventListener("mouseenter", () => this.renderGlimpseInto(drawerBody, item.id));
+      row.addEventListener("focus", () => this.renderGlimpseInto(drawerBody, item.id));
+      menu.appendChild(row);
+    }
+    this.renderGlimpseInto(drawerBody, "home");
+    drawer.append(menu, h("div", { cls: "pdf-studio-glimpse pdf-studio-glimpse-compact-wrap" }, [drawerBody]));
+  }
+  updateNavTags(telemetry) {
+    var _a, _b;
+    const flavor = ((_b = (_a = this.plugin).getThemeState) == null ? void 0 : _b.call(_a).flavor) || "dusk";
+    const map = {
+      home: "MAIN",
+      library: `${telemetry.activeLib || 0} active`,
+      kanban: `${telemetry.tasksOpen || 0} open`,
+      kasturi: `${telemetry.kasturiCount || 0} docs`,
+      systems: `${telemetry.mlCount || 0} notes`,
+      career: `${telemetry.careerCount || 0} docs`,
+      reading: `${telemetry.totalMarks || 0}`,
+      appearance: flavor.toUpperCase()
+    };
+    for (const [id, row] of this.rowMap.entries()) {
+      if (row._tagEl && map[id] !== void 0) {
+        row._tagEl.textContent = map[id];
+      }
+    }
   }
   build() {
-    const root = this.contentEl;
-    root.empty();
-    root.addClass("kasturi-sidebar-root");
-    this.ui.brandText = h("span", { text: "Reading & Notes" });
-    this.ui.searchTopBtn = h("button", {
-      cls: "pdf-studio-icon-btn is-small is-ghost",
-      icon: ["search", 13],
-      label: "Search all highlights",
-      title: "Search Highlights & @Claims",
-      onClick: () => new HighlightSearchModal(this.app, this.plugin).open()
+    const doc = typeof activeDocument !== "undefined" ? activeDocument : document;
+    this.contentEl.replaceChildren();
+    this.contentEl.classList.add("kasturi-sidebar-root");
+    const menuBtn = h("button", {
+      cls: "pdf-studio-icon-btn pdf-studio-menu-btn is-open",
+      icon: ["menu", 15],
+      label: "Toggle Kasturi Command Navigator",
+      title: "Toggle Kasturi Command Navigator (\u2630)",
+      onClick: () => this.toggleNavMenu()
     });
-    this.ui.undoBtn = h("button", {
-      cls: "pdf-studio-icon-btn is-small is-ghost",
-      icon: ["undo", 13],
-      label: "Undo",
-      title: "Undo (Ctrl+Z)",
+    menuBtn.setAttribute("aria-expanded", "true");
+    const brandText = h("span", { cls: "pdf-studio-sb-brand-text", text: "Reading & Notes" });
+    const brandWrap = h("div", { cls: "pdf-studio-sb-brand" }, [menuBtn, brandText]);
+    const undoBtn = h("button", {
+      cls: "pdf-studio-icon-btn",
+      icon: ["undo", 14],
+      label: "Undo annotation",
+      title: "Undo last annotation",
       onClick: () => this.plugin.undo()
     });
-    this.ui.redoBtn = h("button", {
-      cls: "pdf-studio-icon-btn is-small is-ghost",
-      icon: ["redo", 13],
-      label: "Redo",
-      title: "Redo (Ctrl+Y)",
+    const redoBtn = h("button", {
+      cls: "pdf-studio-icon-btn",
+      icon: ["redo", 14],
+      label: "Redo annotation",
+      title: "Redo annotation",
       onClick: () => this.plugin.redo()
     });
-    this.ui.libraryTopBtn = h("button", {
-      cls: "pdf-studio-icon-btn is-small is-ghost",
-      icon: ["book", 13],
-      label: "Open Kasturi Library",
-      title: "Switch to Kasturi Library",
+    const resetBtn = h("button", {
+      cls: "pdf-studio-icon-btn pdf-studio-reset-btn",
+      label: "Reset Default Layout",
+      title: "Restore default Kasturi sidebars & main dashboard",
+      onClick: () => {
+        var _a, _b;
+        return void ((_b = (_a = this.plugin).resetWorkspaceLayout) == null ? void 0 : _b.call(_a));
+      }
+    }, [createResetArrowIcon()]);
+    const searchBtn = h("button", {
+      cls: "pdf-studio-icon-btn",
+      icon: ["search", 14],
+      label: "Search highlights & observations",
+      title: "Search all highlights, observations & tags",
+      onClick: () => new HighlightSearchModal(this.app, this.plugin).open()
+    });
+    const libBtn = h("button", {
+      cls: "pdf-studio-icon-btn",
+      icon: ["book", 14],
+      label: "Open Library sidebar",
+      title: "Open permanent Library shelf",
       onClick: () => void this.plugin.openLibrarySidebar()
     });
-    const topBar = h("div", { cls: "pdf-studio-sb-topbar" }, [
-      h("div", { cls: "pdf-studio-sb-brand" }, [createIconEl("sparkles", 13), this.ui.brandText]),
-      h("div", { cls: "pdf-studio-sb-tools" }, [
-        this.ui.undoBtn,
-        this.ui.redoBtn,
-        this.ui.searchTopBtn,
-        this.ui.libraryTopBtn
-      ])
+    const topbar = h("div", { cls: "pdf-studio-sb-topbar" }, [
+      brandWrap,
+      h("div", { cls: "pdf-studio-sb-tools" }, [undoBtn, redoBtn, resetBtn, searchBtn, libBtn])
     ]);
-    this.ui.vaultPane = this.buildVaultContextPane();
-    this.ui.pdfPane = this.buildPdfContextPane();
-    root.appendChild(topBar);
-    root.appendChild(this.ui.vaultPane);
-    root.appendChild(this.ui.pdfPane);
-    this.setTab(this.activeTab);
-  }
-  buildVaultContextPane() {
-    this.ui.noteTitle = h("div", { cls: "pdf-studio-vault-title", text: "Obsidian Workspace" });
-    this.ui.noteFolder = h("span", { cls: "pdf-studio-vault-chip", text: "Vault Root" });
-    this.ui.noteStats = h("div", { cls: "pdf-studio-vault-meta", text: "Active Markdown view" });
-    const copyLinkBtn = h(
-      "button",
-      {
-        cls: "pdf-studio-btn is-small",
-        title: "Copy Obsidian wikilink for active note",
-        onClick: async () => {
-          const ctx = this.plugin.activeMarkdownContext();
-          if (!ctx) {
-            new import_obsidian5.Notice("Open a note first");
-            return;
-          }
-          const wiki = `[[${ctx.path}|${ctx.title}]]`;
-          await this.plugin.copyText(wiki);
-          new import_obsidian5.Notice(`Copied ${wiki}`);
-        }
-      },
-      [createIconEl("link", 12), h("span", { text: "Copy Wikilink" })]
-    );
-    const openLibDashBtn = h(
-      "button",
-      {
-        cls: "pdf-studio-btn is-small",
-        title: "Open Library Dashboard.md",
-        onClick: () => void this.app.workspace.openLinkText("Library Dashboard.md", "", false)
-      },
-      [createIconEl("layoutDashboard", 12), h("span", { text: "Open Library" })]
-    );
-    const activeNoteCard = h("div", { cls: "pdf-studio-vault-card" }, [
-      h("div", { cls: "pdf-studio-label-row" }, [
-        h("span", { cls: "pdf-studio-label", text: "Active Note" }),
-        this.ui.noteFolder
-      ]),
-      this.ui.noteTitle,
-      this.ui.noteStats,
-      h("div", { cls: "pdf-studio-vault-actions" }, [copyLinkBtn, openLibDashBtn])
-    ]);
-    this.ui.vaultContinueList = h("div", { cls: "pdf-studio-vault-list" });
-    const scanTrigger = h("button", {
-      cls: "pdf-studio-text-action",
-      text: "Scan PDFs",
-      title: "Index all vault PDFs",
-      onClick: async () => {
-        const n = await scanVaultPdfs(this.plugin);
-        new import_obsidian5.Notice(n > 0 ? `Indexed ${n} new PDF(s)` : "Vault PDFs up to date");
-        this.renderVaultContext();
+    const navMenu = this.makeNavMenu();
+    const showNavBarBtn = h("button", {
+      cls: "pdf-studio-mini-btn",
+      text: "Show Menu",
+      onClick: () => {
+        this.navOpen = true;
+        this.syncNavUI();
       }
     });
-    const continueSection = h("div", { cls: "pdf-studio-vault-section" }, [
-      h("div", { cls: "pdf-studio-label-row" }, [
-        h("span", { cls: "pdf-studio-label", text: "Continue Reading" }),
-        scanTrigger
-      ]),
-      this.ui.vaultContinueList
+    const navToggleHint = h("div", { cls: "pdf-studio-nav-collapsed-bar" }, [
+      h("span", { cls: "pdf-studio-label", text: "Inspector Mode" }),
+      showNavBarBtn
     ]);
-    this.ui.vaultRecentList = h("div", { cls: "pdf-studio-vault-list" });
-    const recentHint = h("span", { cls: "pdf-studio-vault-sub", text: "Click to insert quote" });
-    const recentSection = h("div", { cls: "pdf-studio-vault-section" }, [
-      h("div", { cls: "pdf-studio-label-row" }, [
-        h("span", { cls: "pdf-studio-label", text: "Recent Highlights" }),
-        recentHint
-      ]),
-      this.ui.vaultRecentList
+    navToggleHint.hidden = true;
+    const glimpseBody = h("div", { cls: "pdf-studio-glimpse-body" });
+    const glimpseBox = h("section", { cls: "pdf-studio-glimpse" }, [glimpseBody]);
+    glimpseBox.setAttribute("aria-live", "polite");
+    const vaultPane = h("div", { cls: "pdf-studio-vault-pane" }, [
+      navMenu,
+      navToggleHint,
+      glimpseBox
     ]);
-    return h("div", { cls: "pdf-studio-vault-pane" }, [activeNoteCard, continueSection, recentSection]);
-  }
-  buildPdfContextPane() {
-    const tabsStrip = h("div", { cls: "pdf-studio-tabs pdf-studio-sb-tabs" });
-    for (const [id, label] of [
-      ["tools", "Annotate"],
-      ["notes", "Notes (0)"]
-    ]) {
-      const btn = h("button", {
-        cls: `pdf-studio-tab${this.activeTab === id ? " is-active" : ""}`,
-        text: label,
-        data: { tab: id },
-        onClick: () => this.setTab(id)
-      });
-      this.tabBtns[id] = btn;
-      tabsStrip.appendChild(btn);
-    }
-    this.ui.libPageLabel = h("span", { cls: "pdf-studio-doc-page", text: "Page 1" });
-    this.ui.libTimeLabel = h("span", { cls: "pdf-studio-doc-time", text: "0m read" });
-    this.ui.libNoteBtn = h("button", {
-      cls: "pdf-studio-row-icon",
-      icon: ["note", 13],
+    const pdfNavDrawer = this.makePdfNavDrawer();
+    const studioTab = h("button", {
+      cls: "pdf-studio-tab is-active",
+      text: "Annotate",
+      data: { tab: "studio" },
+      onClick: () => {
+        this.tab = "studio";
+        this.refresh();
+      }
+    });
+    const notesTab = h("button", {
+      cls: "pdf-studio-tab",
+      text: "Notes (0)",
+      data: { tab: "notes" },
+      onClick: () => {
+        this.tab = "notes";
+        this.refresh();
+      }
+    });
+    const tabs = h("div", { cls: "pdf-studio-tabs" }, [studioTab, notesTab]);
+    const statusPage = h("span", { cls: "pdf-studio-doc-page", text: "Page 1" });
+    const statusTime = h("span", { cls: "pdf-studio-doc-time", text: "0m" });
+    const openNoteBtn = h("button", {
+      cls: "pdf-studio-icon-btn",
+      icon: ["note", 14],
       label: "Open Companion Note",
-      title: "Open Companion Markdown Note",
+      title: "Open companion Markdown note",
       onClick: () => {
         const m = this.plugin.activeMount();
-        const path = m && this.plugin.pathOf(m);
-        if (path) void this.plugin.openCompanionNote(path);
+        if (m) void this.plugin.openCompanionNote(this.plugin.pathOf(m));
       }
     });
-    this.ui.statusPills = {};
-    const statusBar = h("div", { cls: "pdf-studio-status-pills" });
-    for (const st of LIBRARY_STATUSES) {
+    const statusFill = h("div", { cls: "pdf-studio-lib-fill" });
+    const statusTrack = h("div", { cls: "pdf-studio-doc-track" }, [statusFill]);
+    const statusPills = h("div", { cls: "pdf-studio-status-pills" });
+    const statusPillEls = /* @__PURE__ */ new Map();
+    for (const sId of LIBRARY_STATUSES) {
       const pill = h("button", {
         cls: "pdf-studio-status-pill",
-        text: STATUS_SHORT_LABEL[st] || st,
-        data: { status: st },
-        title: `Mark document as ${st}`,
+        text: STATUS_LABEL_MAP[sId] || sId,
+        data: { status: sId },
         onClick: () => {
           const m = this.plugin.activeMount();
-          const path = m && this.plugin.pathOf(m);
-          if (path) {
-            this.plugin.setLibraryStatus(path, st);
-            this.refresh();
-          }
+          if (m) this.plugin.setLibraryStatus(this.plugin.pathOf(m), sId);
         }
       });
-      this.ui.statusPills[st] = pill;
-      statusBar.appendChild(pill);
+      statusPillEls.set(sId, pill);
+      statusPills.appendChild(pill);
     }
-    this.ui.libProgressFill = h("div", { cls: "pdf-studio-lib-fill" });
-    this.ui.libCard = h("div", { cls: "pdf-studio-doc-strip pdf-studio-doc-card" }, [
+    const docStrip = h("div", { cls: "pdf-studio-doc-strip pdf-studio-doc-card" }, [
       h("div", { cls: "pdf-studio-doc-top" }, [
-        this.ui.libPageLabel,
-        h("div", { cls: "pdf-studio-doc-right" }, [this.ui.libTimeLabel, this.ui.libNoteBtn])
+        statusPage,
+        h("div", { cls: "pdf-studio-doc-right" }, [statusTime, openNoteBtn])
       ]),
-      statusBar,
-      h("div", { cls: "pdf-studio-doc-track" }, [this.ui.libProgressFill])
+      statusTrack,
+      statusPills
     ]);
-    const toolsPane = this.buildToolsPane();
-    const notesPane = this.buildNotesPane();
-    this.panes = { tools: toolsPane, notes: notesPane };
-    return h("div", { cls: "pdf-studio-pdf-pane" }, [
-      tabsStrip,
-      this.ui.libCard,
-      h("div", { cls: "pdf-studio-sb-body" }, [toolsPane, notesPane])
-    ]);
-  }
-  buildToolsPane() {
-    this.ui.modeBtns = {};
-    const modeBar = h("div", { cls: "pdf-studio-modes" });
-    for (const [mode, ic, label] of [
-      ["select", "cursor", "Select text"],
-      ["highlight", "highlighter", "Highlighter"],
-      ["underline", "underline", "Underline"],
-      ["note", "note", "Observation / Note"],
-      ["eraser", "eraser", "Eraser"]
-    ]) {
+    const modeGroup = h("div", { cls: "pdf-studio-modes" });
+    for (const md of MODE_META) {
       const btn = h("button", {
         cls: "pdf-studio-mode",
-        icon: [ic, 14],
-        label,
-        title: label,
-        data: { mode },
+        icon: [md.icon, 14],
+        label: md.label,
+        title: md.label,
+        data: { mode: md.id },
         onClick: () => {
           const m = this.plugin.activeMount();
-          if (m) this.plugin.onModeClick(m, mode);
-          else this.plugin.setMode(mode);
+          if (m) this.plugin.onModeClick(m, md.id);
         }
       });
-      this.ui.modeBtns[mode] = btn;
-      modeBar.appendChild(btn);
+      modeGroup.appendChild(btn);
     }
-    this.ui.swatches = [];
     const inkDots = h("div", { cls: "pdf-studio-ink-dots" });
     for (const c of INK_BAR_SWATCHES) {
       const sw = h("button", {
         cls: "pdf-studio-swatch",
         label: c.name,
         title: c.name,
-        data: { color: c.hex },
-        style: { "--pdf-studio-color": c.hex },
+        data: { hex: c.hex },
+        style: { background: c.hex },
         onClick: () => {
           const m = this.plugin.activeMount();
           if (m) this.plugin.onSwatchClick(m, c.hex);
           else this.plugin.setColor(c.hex);
         }
       });
-      this.ui.swatches.push(sw);
       inkDots.appendChild(sw);
     }
-    const customInput = activeDocument.createElement("input");
-    customInput.type = "color";
-    customInput.className = "pdf-studio-custom-color-input";
-    customInput.value = this.plugin.settings.color || "#f5e0dc";
-    customInput.setAttribute("aria-label", "Custom highlight color");
-    customInput.addEventListener("input", () => {
-      const m = this.plugin.activeMount();
-      if (m) this.plugin.onSwatchClick(m, customInput.value);
-      else this.plugin.setColor(customInput.value);
+    const customPickerInput = doc.createElement("input");
+    customPickerInput.type = "color";
+    customPickerInput.className = "pdf-studio-custom-color-input";
+    customPickerInput.value = this.plugin.settings.color || "#f5e0dc";
+    customPickerInput.setAttribute("aria-label", "Custom highlight color");
+    customPickerInput.addEventListener("input", (e) => {
+      this.plugin.setColor(e.target.value.toLowerCase());
     });
-    this.ui.customColorInput = customInput;
-    const customLabel = activeDocument.createElement("label");
-    customLabel.className = "pdf-studio-color-custom";
-    customLabel.title = "Pick custom ink color";
-    customLabel.appendChild(createIconEl("plus", 11));
-    customLabel.appendChild(customInput);
-    this.ui.customColorBtn = customLabel;
-    inkDots.appendChild(customLabel);
-    this.ui.opacityValue = h("span", { cls: "pdf-studio-value" });
-    this.ui.opacity = h("input", { cls: "pdf-studio-slider is-inline" });
-    this.ui.opacity.type = "range";
-    this.ui.opacity.min = "20";
-    this.ui.opacity.max = "75";
-    this.ui.opacity.step = "1";
-    this.ui.opacity.setAttribute("aria-label", "Highlight opacity");
-    this.ui.opacity.addEventListener("input", () => this.plugin.setOpacity(Number(this.ui.opacity.value) / 100));
-    const inkBar = h("div", { cls: "pdf-studio-ink-bar" }, [inkDots, this.ui.opacity]);
-    const actBtn = (ic, text, fn, extra = "") => h("button", { cls: `pdf-studio-btn is-small ${extra}`, onClick: fn }, [createIconEl(ic, 13), h("span", { text })]);
-    const actions = h("div", { cls: "pdf-studio-actions" }, [
-      actBtn("highlighter", "Highlight", () => {
-        const m = this.plugin.activeMount();
-        if (m) this.plugin.applyAction(m, "highlight");
-      }, "is-primary"),
-      actBtn("note", "+ Observation", () => {
-        const m = this.plugin.activeMount();
-        if (m) this.plugin.openSelectionPopoverForCurrent(m, { expanded: true, focusNote: true });
-      }),
-      actBtn("quote", "Copy Quote", () => {
-        const m = this.plugin.activeMount();
-        if (m) this.plugin.copySelection(m, "quote");
-      }),
-      actBtn("callout", "Copy Callout", () => {
-        const m = this.plugin.activeMount();
-        if (m) this.plugin.copySelection(m, "callout");
-      }),
-      actBtn("trash", "Clear Page", () => {
-        const m = this.plugin.activeMount();
-        if (m) this.plugin.clearCurrentPage(m);
-      }, "is-subtle-danger is-wide")
+    const customPickerLabel = doc.createElement("label");
+    customPickerLabel.className = "pdf-studio-color-custom";
+    customPickerLabel.title = "Custom highlight color";
+    customPickerLabel.append(createIconEl("plus", 12), customPickerInput);
+    const recentRow = h("div", { cls: "pdf-studio-recent" });
+    const opacityValue = h("span", { cls: "pdf-studio-value", text: "45%" });
+    const opacitySlider = doc.createElement("input");
+    opacitySlider.type = "range";
+    opacitySlider.className = "pdf-studio-slider is-inline";
+    opacitySlider.min = "0.20";
+    opacitySlider.max = "0.75";
+    opacitySlider.step = "0.05";
+    opacitySlider.value = String(this.plugin.settings.opacity || 0.45);
+    opacitySlider.setAttribute("aria-label", "Highlight opacity");
+    opacitySlider.addEventListener("input", (e) => {
+      const v = parseFloat(e.target.value);
+      opacityValue.textContent = `${Math.round(v * 100)}%`;
+      this.plugin.setOpacity(v);
+    });
+    const inkBar = h("div", { cls: "pdf-studio-ink-bar" }, [
+      inkDots,
+      customPickerLabel,
+      opacitySlider,
+      opacityValue
     ]);
-    this.ui.paperBtns = {};
-    const paperRow = h("div", { cls: "pdf-studio-segment" });
-    for (const [mode, label] of [["default", "Default"], ["sepia", "Sepia"], ["dark", "Dark"]]) {
-      const btn = h("button", {
-        cls: "pdf-studio-seg-btn",
-        text: label,
-        data: { paper: mode },
-        onClick: () => this.plugin.setPaper(mode)
-      });
-      this.ui.paperBtns[mode] = btn;
-      paperRow.appendChild(btn);
-    }
-    const zoomRow = h("div", { cls: "pdf-studio-segment" });
-    for (const [label, value] of [["Fit", "page-width"], ["100%", 1], ["125%", 1.25]]) {
-      zoomRow.appendChild(
+    const paperSeg = h("div", { cls: "pdf-studio-segment" });
+    for (const p of [
+      { id: "default", label: "Default" },
+      { id: "sepia", label: "Sepia" },
+      { id: "dark", label: "Dark" }
+    ]) {
+      paperSeg.appendChild(
         h("button", {
           cls: "pdf-studio-seg-btn",
-          text: label,
+          text: p.label,
+          data: { paper: p.id },
+          onClick: () => this.plugin.setPaper(p.id)
+        })
+      );
+    }
+    const zoomSeg = h("div", { cls: "pdf-studio-segment" });
+    for (const z of [
+      { v: "0.85", label: "85%" },
+      { v: "1.0", label: "100%" },
+      { v: "1.25", label: "125%" },
+      { v: "page-fit", label: "Fit" }
+    ]) {
+      zoomSeg.appendChild(
+        h("button", {
+          cls: "pdf-studio-seg-btn",
+          text: z.label,
+          data: { zoom: z.v },
           onClick: () => {
             const m = this.plugin.activeMount();
-            if (!m || !m.viewer) return;
-            if (typeof value === "number") m.viewer.currentScale = value;
-            else m.viewer.currentScaleValue = value;
+            if (m == null ? void 0 : m.viewer) {
+              m.viewer.currentScaleValue = z.v;
+            }
           }
         })
       );
     }
-    return h("div", { cls: "pdf-studio-pane", data: { pane: "tools" } }, [
-      h("div", { cls: "pdf-studio-section" }, [h("div", { cls: "pdf-studio-label", text: "Tool" }), modeBar]),
+    const hlSelBtn = h("button", {
+      cls: "pdf-studio-btn pdf-studio-btn-primary",
+      icon: ["highlighter", 14],
+      text: "Highlight",
+      onClick: () => {
+        const m = this.plugin.activeMount();
+        if (m) this.plugin.applyAction(m, "highlight");
+      }
+    });
+    const obsSelBtn = h("button", {
+      cls: "pdf-studio-btn",
+      icon: ["note", 14],
+      text: "+ Obs",
+      onClick: () => {
+        const m = this.plugin.activeMount();
+        if (m) this.plugin.openSelectionPopoverForCurrent(m, { expanded: true, focusNote: true });
+      }
+    });
+    const quoteSelBtn = h("button", {
+      cls: "pdf-studio-btn",
+      icon: ["quote", 14],
+      text: "Quote",
+      onClick: () => {
+        const m = this.plugin.activeMount();
+        if (m) this.plugin.copySelection(m, "quote");
+      }
+    });
+    const calloutSelBtn = h("button", {
+      cls: "pdf-studio-btn",
+      icon: ["callout", 14],
+      text: "Callout",
+      onClick: () => {
+        const m = this.plugin.activeMount();
+        if (m) this.plugin.copySelection(m, "callout");
+      }
+    });
+    const clearPageBtn = h("button", {
+      cls: "pdf-studio-btn pdf-studio-btn-danger",
+      icon: ["eraser", 14],
+      text: "Clear Page",
+      onClick: () => {
+        const m = this.plugin.activeMount();
+        if (m) this.plugin.clearCurrentPage(m);
+      }
+    });
+    const studioPane = h("div", { cls: "pdf-studio-pane is-active", data: { pane: "studio" } }, [
       h("div", { cls: "pdf-studio-section" }, [
-        h("div", { cls: "pdf-studio-label pdf-studio-label-row" }, [h("span", { text: "Ink & Opacity" }), this.ui.opacityValue]),
+        h("div", { cls: "pdf-studio-label", text: "MODE" }),
+        modeGroup
+      ]),
+      h("div", { cls: "pdf-studio-section" }, [
+        h("div", { cls: "pdf-studio-label-row" }, [
+          h("span", { cls: "pdf-studio-label", text: "HIGHLIGHT INK" }),
+          recentRow
+        ]),
         inkBar
       ]),
-      h("div", { cls: "pdf-studio-section" }, [h("div", { cls: "pdf-studio-label", text: "Selection" }), actions]),
-      h("div", { cls: "pdf-studio-section" }, [h("div", { cls: "pdf-studio-label", text: "Paper & Zoom" }), paperRow, zoomRow])
+      h("div", { cls: "pdf-studio-section" }, [
+        h("div", { cls: "pdf-studio-label", text: "PAPER & ZOOM" }),
+        paperSeg,
+        zoomSeg
+      ]),
+      h("div", { cls: "pdf-studio-section" }, [
+        h("div", { cls: "pdf-studio-label", text: "SELECTION ACTIONS" }),
+        h("div", { cls: "pdf-studio-actions" }, [hlSelBtn, obsSelBtn, quoteSelBtn, calloutSelBtn]),
+        clearPageBtn
+      ])
     ]);
-  }
-  buildNotesPane() {
-    this.ui.notesSearch = h("input", { cls: "pdf-studio-notes-search" });
-    this.ui.notesSearch.type = "text";
-    this.ui.notesSearch.placeholder = "Filter @claim, #tags, quotes...";
-    this.ui.notesSearch.addEventListener("input", () => {
-      this.notesFilter.query = this.ui.notesSearch.value.trim().toLowerCase();
-      this.renderNotesPane();
+    const searchInput = doc.createElement("input");
+    searchInput.type = "search";
+    searchInput.className = "pdf-studio-notes-search";
+    searchInput.placeholder = "Filter notes, quotes, #tags...";
+    searchInput.addEventListener("input", () => {
+      this.query = searchInput.value;
+      this.renderNotes();
     });
-    const actBtn = (ic, text, fn, extra = "") => h("button", { cls: `pdf-studio-btn is-small ${extra}`, onClick: fn }, [createIconEl(ic, 12), h("span", { text })]);
+    const notesList = h("div", { cls: "pdf-studio-notes" });
     const deliverablesBar = h("div", { cls: "pdf-studio-deliverables-bar" }, [
-      actBtn("exportFile", "Sync", () => {
-        const m = this.plugin.activeMount();
-        if (m) void this.plugin.exportMarkdown(m);
-      }),
-      actBtn("matrix", "Matrix", () => void exportSynthesisMatrix(this.plugin)),
-      actBtn("cards", "Cards", () => void exportStudyFlashcards(this.plugin)),
-      actBtn("book", "Bib", () => void exportAnnotatedBibliography(this.plugin))
-    ]);
-    this.ui.notesFilterBar = h("div", { cls: "pdf-studio-filter-row" });
-    this.ui.notesList = h("div", { cls: "pdf-studio-notes" });
-    return h("div", { cls: "pdf-studio-pane", data: { pane: "notes" } }, [
-      deliverablesBar,
-      this.ui.notesSearch,
-      this.ui.notesFilterBar,
-      this.ui.notesList
-    ]);
-  }
-  refresh() {
-    if (!this.ui.vaultPane || !this.ui.pdfPane) return;
-    const m = this.plugin.activeMount();
-    const path = m ? this.plugin.pathOf(m) : null;
-    const isPdf = Boolean(m && path);
-    this.ui.brandText.textContent = isPdf ? "Kasturi Studio" : "Reading & Notes";
-    this.ui.undoBtn.hidden = !isPdf;
-    this.ui.redoBtn.hidden = !isPdf;
-    this.ui.pdfPane.hidden = !isPdf;
-    this.ui.vaultPane.hidden = isPdf;
-    if (isPdf) {
-      this.renderPdfContext(m, path);
-    } else {
-      this.renderVaultContext();
-    }
-  }
-  renderVaultContext() {
-    const ctx = this.plugin.activeMarkdownContext();
-    if (ctx) {
-      this.ui.noteTitle.textContent = ctx.title;
-      this.ui.noteFolder.textContent = ctx.folder;
-      if (ctx.wordCount != null) {
-        const mins = Math.max(1, Math.round(ctx.wordCount / 220));
-        this.ui.noteStats.textContent = `${ctx.wordCount} words \xB7 ~${mins} min read`;
-      } else if (this._wordCountCache.path === ctx.path && this._wordCountCache.words != null) {
-        const mins = Math.max(1, Math.round(this._wordCountCache.words / 220));
-        this.ui.noteStats.textContent = `${this._wordCountCache.words} words \xB7 ~${mins} min read`;
-      } else {
-        this.ui.noteStats.textContent = ctx.path;
-        if (ctx.file && typeof this.app.vault.cachedRead === "function") {
-          void this.app.vault.cachedRead(ctx.file).then((raw) => {
-            const stripped = String(raw || "").replace(/^---\n[\s\S]*?\n---\n?/, " ").replace(/```[\s\S]*?```/g, " ").replace(/[#>*`[\]()!_-]/g, " ").trim();
-            const words = stripped ? stripped.split(/\s+/).filter(Boolean).length : 0;
-            this._wordCountCache = { path: ctx.path, words };
-            if (this.ui.noteStats) {
-              const mins = Math.max(1, Math.round(words / 220));
-              this.ui.noteStats.textContent = `${words} words \xB7 ~${mins} min read`;
-            }
-          });
+      h("button", {
+        cls: "pdf-studio-btn",
+        text: "Matrix",
+        title: "Export Literature Synthesis Matrix (.md)",
+        onClick: () => {
+          var _a, _b;
+          return void ((_b = (_a = this.plugin).exportSynthesisMatrix) == null ? void 0 : _b.call(_a));
         }
-      }
-    } else {
-      this.ui.noteTitle.textContent = "Obsidian Workspace";
-      this.ui.noteFolder.textContent = "Vault Mode";
-      this.ui.noteStats.textContent = "Open any note or PDF to inspect";
+      }),
+      h("button", {
+        cls: "pdf-studio-btn",
+        text: "Cards",
+        title: "Export Study Flashcards Pack (.md)",
+        onClick: () => {
+          var _a, _b;
+          return void ((_b = (_a = this.plugin).exportStudyFlashcards) == null ? void 0 : _b.call(_a));
+        }
+      }),
+      h("button", {
+        cls: "pdf-studio-btn",
+        text: "Bib",
+        title: "Export Annotated Bibliography (.md)",
+        onClick: () => {
+          var _a, _b;
+          return void ((_b = (_a = this.plugin).exportAnnotatedBibliography) == null ? void 0 : _b.call(_a));
+        }
+      })
+    ]);
+    const notesPane = h("div", { cls: "pdf-studio-pane", data: { pane: "notes" } }, [
+      searchInput,
+      notesList,
+      deliverablesBar
+    ]);
+    const pdfPane = h("div", { cls: "pdf-studio-pdf-pane" }, [
+      tabs,
+      docStrip,
+      studioPane,
+      notesPane
+    ]);
+    this.ui = {
+      menuBtn,
+      brandText,
+      undoBtn,
+      redoBtn,
+      resetBtn,
+      vaultPane,
+      navMenu,
+      navToggleHint,
+      glimpseBody,
+      pdfNavDrawer,
+      pdfPane,
+      studioTab,
+      notesTab,
+      statusPage,
+      statusTime,
+      statusFill,
+      statusPillEls,
+      studioPane,
+      notesPane,
+      modeGroup,
+      inkDots,
+      customPickerInput,
+      recentRow,
+      opacitySlider,
+      opacityValue,
+      paperSeg,
+      notesList
+    };
+    this.contentEl.append(topbar, pdfNavDrawer, vaultPane, pdfPane);
+  }
+  renderGlimpse() {
+    if (!this.ui.glimpseBody) return;
+    this.renderGlimpseInto(this.ui.glimpseBody, this.glimpseId);
+  }
+  renderGlimpseInto(container, id) {
+    var _a, _b, _c, _d;
+    if (!container) return;
+    container.replaceChildren();
+    if (id === "reading") {
+      this.renderReadingGlimpse(container);
+      return;
     }
-    const summary = getLibrarySummary(this.plugin);
-    const byPath = new Map(summary.map((s) => [s.path, s]));
-    for (const f of this.app.vault.getFiles()) {
-      if (String(f.extension || "").toLowerCase() === "pdf" && !byPath.has(f.path)) {
-        byPath.set(f.path, {
-          path: f.path,
-          title: f.basename || f.name.replace(/\.pdf$/i, ""),
-          status: "unread",
-          currentPage: 1,
-          totalPages: 0,
-          percentComplete: 0,
-          annotationsCount: 0,
-          lastReadAt: 0
-        });
-      }
+    if (id === "appearance") {
+      this.renderAppearanceGlimpse(container);
+      return;
     }
-    const queue = Array.from(byPath.values()).filter((i) => i.status !== "archived").sort((a, b) => {
-      const scoreA = (a.status === "reading" ? 2 : 0) + (a.lastReadAt ? 1 : 0);
-      const scoreB = (b.status === "reading" ? 2 : 0) + (b.lastReadAt ? 1 : 0);
-      return scoreB - scoreA || (b.lastReadAt || 0) - (a.lastReadAt || 0);
-    }).slice(0, 3);
-    this.ui.vaultContinueList.replaceChildren();
-    if (!queue.length) {
-      this.ui.vaultContinueList.appendChild(
-        h("div", { cls: "pdf-studio-vault-empty" }, [
-          h("span", { text: "No PDFs indexed yet." }),
+    const telemetry = ((_b = (_a = this.plugin).getQuickTelemetry) == null ? void 0 : _b.call(_a)) || {
+      notesCount: 0,
+      pdfCount: 0,
+      tasksDone: 0,
+      tasksOpen: 0,
+      taskPct: 0,
+      activeLib: 0,
+      totalMarks: 0,
+      mlCount: 0,
+      engCount: 0,
+      careerCount: 0,
+      kasturiCount: 0
+    };
+    const headTitleMap = {
+      home: "Workspace Home",
+      library: "Personal Library & Research",
+      kanban: "Kanban Sprint Board",
+      kasturi: "Kasturi OS Project",
+      systems: "ML Systems Hub",
+      career: "Engineering & Career"
+    };
+    const subMap = {
+      home: `${telemetry.notesCount} notes \xB7 ${telemetry.tasksDone} done \xB7 ${telemetry.tasksOpen} open`,
+      library: `${telemetry.activeLib} reading \xB7 ${telemetry.pdfCount} PDFs \xB7 ${telemetry.totalMarks} marks`,
+      kanban: `${telemetry.taskPct}% sprint completion across boards`,
+      kasturi: `v1.1.1 \xB7 Unified Theme, PDF Studio & OS`,
+      systems: `${telemetry.mlCount} ML Systems specs, chapters & guides`,
+      career: `${telemetry.careerCount} Career + ${telemetry.engCount} Engineering docs`
+    };
+    const ctaMap = {
+      home: "Open Home Dashboard",
+      library: "Open Library Dashboard",
+      kanban: "Open Kanban Board",
+      kasturi: "Open Kasturi Hub",
+      systems: "Open ML Systems",
+      career: "Open Career Hub"
+    };
+    const targetMap = Object.fromEntries(NAV_ITEMS.filter((x) => x.target).map((x) => [x.id, x.target]));
+    container.append(
+      h("div", { cls: "pdf-studio-glimpse-head" }, [
+        h("div", { cls: "pdf-studio-glimpse-kicker", text: `GLIMPSE // ${id.toUpperCase()}` }),
+        h("div", { cls: "pdf-studio-glimpse-title", text: headTitleMap[id] || "Kasturi" }),
+        h("div", { cls: "pdf-studio-glimpse-sub", text: subMap[id] || "" })
+      ])
+    );
+    if (id === "home") {
+      container.append(
+        h("div", { cls: "pdf-studio-glimpse-stats" }, [
+          h("div", { cls: "pdf-studio-glimpse-stat" }, [
+            h("span", { cls: "pdf-studio-glimpse-val", text: String(telemetry.notesCount) }),
+            h("span", { cls: "pdf-studio-glimpse-lbl", text: "Notes" })
+          ]),
+          h("div", { cls: "pdf-studio-glimpse-stat" }, [
+            h("span", { cls: "pdf-studio-glimpse-val", text: `${telemetry.taskPct}%` }),
+            h("span", { cls: "pdf-studio-glimpse-lbl", text: "Tasks" })
+          ]),
+          h("div", { cls: "pdf-studio-glimpse-stat" }, [
+            h("span", { cls: "pdf-studio-glimpse-val", text: String(telemetry.totalMarks) }),
+            h("span", { cls: "pdf-studio-glimpse-lbl", text: "Marks" })
+          ])
+        ]),
+        h("div", { cls: "pdf-studio-vault-actions" }, [
           h("button", {
-            cls: "pdf-studio-btn is-small",
-            text: "Scan Vault PDFs",
-            onClick: async () => {
-              const n = await scanVaultPdfs(this.plugin);
-              new import_obsidian5.Notice(n > 0 ? `Indexed ${n} new PDF(s)` : "No PDF files found in vault");
-              this.renderVaultContext();
-            }
+            cls: "pdf-studio-mini-btn",
+            text: "Library",
+            onClick: () => this.openLink("Library Dashboard.md")
+          }),
+          h("button", {
+            cls: "pdf-studio-mini-btn",
+            text: "Kanban",
+            onClick: () => this.openLink("Kanban Dashboard.md")
           })
         ])
       );
-    } else {
-      for (const it of queue) {
-        const pct = it.totalPages > 0 ? it.percentComplete : it.currentPage > 1 ? 10 : 0;
-        const pageStr = it.totalPages > 0 ? `p.${it.currentPage}/${it.totalPages} \xB7 ${pct}%` : `p.${it.currentPage}`;
-        const noteBtn = h("button", {
-          cls: "pdf-studio-row-icon pdf-studio-row-reveal",
-          icon: ["note", 12],
-          label: "Open Companion Note",
-          title: "Open Companion Markdown Note",
-          onClick: (e) => {
-            e.stopPropagation();
-            void this.plugin.openCompanionNote(it.path);
-          }
-        });
-        const itemRow = h(
-          "div",
-          {
-            cls: "pdf-studio-vault-read-item is-interactive",
-            title: `Click to resume at page ${it.currentPage || 1}`,
-            onClick: () => void this.plugin.openPdfAtPage(it.path, it.currentPage || 1)
-          },
-          [
-            h("div", { cls: "pdf-studio-vault-read-top" }, [
-              h("span", { cls: "pdf-studio-sb-lib-title", text: it.title }),
-              h("div", { cls: "pdf-studio-row-right" }, [
-                h("span", { cls: "pdf-studio-vault-page", text: pageStr }),
-                noteBtn
+    } else if (id === "library") {
+      const items = (((_d = (_c = this.plugin).getLibrarySummary) == null ? void 0 : _d.call(_c)) || []).slice(0, 3);
+      if (!items.length) {
+        container.append(h("div", { cls: "pdf-studio-vault-empty", text: "Open any PDF or click Scan PDFs to track reading." }));
+      } else {
+        const list = h("div", { cls: "pdf-studio-vault-list" });
+        for (const it of items) {
+          const pct = it.percentComplete || 0;
+          list.appendChild(
+            h("button", {
+              cls: "pdf-studio-vault-read-item pdf-studio-glimpse-row-btn",
+              onClick: () => void this.plugin.openPdfAtPage(it.path, it.currentPage || 1)
+            }, [
+              h("div", { cls: "pdf-studio-vault-read-top" }, [
+                h("span", { cls: "pdf-studio-vault-read-name", text: it.title || basenameOf(it.path) }),
+                h("span", { cls: "pdf-studio-vault-page", text: `p.${it.currentPage || 1}${pct ? ` \xB7 ${pct}%` : ""}` })
+              ]),
+              h("div", { cls: "pdf-studio-lib-track" }, [
+                h("div", { cls: "pdf-studio-lib-fill", style: { width: `${Math.max(4, pct)}%` } })
               ])
-            ]),
-            h("div", { cls: "pdf-studio-lib-track" }, [
-              h("div", { cls: "pdf-studio-lib-fill", style: { width: `${pct}%` } })
-            ]),
-            h("div", { cls: "pdf-studio-vault-read-foot" }, [
-              h("span", {
-                cls: "pdf-studio-vault-sub",
-                text: `${it.annotationsCount} highlight${it.annotationsCount === 1 ? "" : "s"} \xB7 Click row to resume`
-              }),
-              createIconEl("chevronRight", 12)
             ])
-          ]
-        );
-        this.ui.vaultContinueList.appendChild(itemRow);
+          );
+        }
+        container.append(list);
       }
+    } else {
+      const presets = id === "kasturi" ? [
+        { title: "Kasturi Command Index", path: "Projects/Kasturi/00_INDEX.md" },
+        { title: "Kasturi Sprint Kanban", path: "Projects/Kasturi/Kasturi Kanban.md" },
+        { title: "Release & Feature Log", path: "Projects/Kasturi/Release & Feature Log.md" }
+      ] : id === "career" ? [
+        { title: "Career & Prep Dashboard", path: "Career Dashboard.md" },
+        { title: "Engineering Dashboard", path: "Engineering Dashboard.md" }
+      ] : null;
+      const list = h("div", { cls: "pdf-studio-glimpse-list" });
+      if (presets) {
+        for (const link of presets) {
+          list.appendChild(
+            h("button", {
+              cls: "pdf-studio-glimpse-file-btn",
+              onClick: () => this.openLink(link.path)
+            }, [
+              h("span", { cls: "pdf-studio-glimpse-file-name", text: link.title }),
+              h("span", { cls: "pdf-studio-glimpse-file-tag", text: "->" })
+            ])
+          );
+        }
+      } else {
+        const folder = id === "kanban" ? "Projects/" : "ML Systems/";
+        const files = this.listFilesInFolder(folder, 4);
+        if (files.length) {
+          for (const f of files) {
+            list.appendChild(
+              h("button", {
+                cls: "pdf-studio-glimpse-file-btn",
+                onClick: () => this.openLink(f.path)
+              }, [
+                h("span", { cls: "pdf-studio-glimpse-file-name", text: f.basename || basenameOf(f.path) }),
+                h("span", { cls: "pdf-studio-glimpse-file-tag", text: "->" })
+              ])
+            );
+          }
+        } else {
+          list.appendChild(h("div", { cls: "pdf-studio-vault-empty", text: `Click below to open ${headTitleMap[id]}.` }));
+        }
+      }
+      container.append(list);
     }
-    const recents = this.plugin.getRecentHighlights(4);
-    this.ui.vaultRecentList.replaceChildren();
-    if (!recents.length) {
-      this.ui.vaultRecentList.appendChild(
-        h("div", {
-          cls: "pdf-studio-empty",
-          text: "Open any PDF and highlight passages to quote them into your notes."
-        })
+    container.append(
+      h("button", {
+        cls: "pdf-studio-btn pdf-studio-btn-primary pdf-studio-glimpse-cta",
+        text: ctaMap[id] || "Open",
+        onClick: () => this.openLink(targetMap[id])
+      })
+    );
+  }
+  renderReadingGlimpse(container) {
+    var _a, _b, _c, _d, _e, _f;
+    const noteCtx = (_b = (_a = this.plugin).activeMarkdownContext) == null ? void 0 : _b.call(_a);
+    const copyLinkBtn = h("button", {
+      cls: "pdf-studio-mini-btn",
+      icon: ["link", 12],
+      text: "Copy Wikilink",
+      onClick: () => {
+        var _a2;
+        if (!noteCtx) return;
+        const target = ((_a2 = noteCtx.file) == null ? void 0 : _a2.basename) || noteCtx.title;
+        void this.plugin.copyText(`[[${target}]]`);
+        new import_obsidian5.Notice(`Copied [[${target}]]`);
+      }
+    });
+    const openLibBtn = h("button", {
+      cls: "pdf-studio-mini-btn",
+      icon: ["book", 12],
+      text: "Open Library",
+      onClick: () => {
+        var _a2, _b2;
+        if (typeof ((_b2 = (_a2 = this.app) == null ? void 0 : _a2.workspace) == null ? void 0 : _b2.openLinkText) === "function") {
+          this.app.workspace.openLinkText("Library Dashboard.md", "", false);
+        } else {
+          void this.plugin.openLibrarySidebar();
+        }
+      }
+    });
+    const noteCard = h("div", { cls: "pdf-studio-vault-card" }, [
+      h("div", { cls: "pdf-studio-label-row" }, [
+        h("span", { cls: "pdf-studio-label", text: "ACTIVE NOTE" }),
+        h("span", { cls: "pdf-studio-vault-chip", text: "Vault Mode" })
+      ]),
+      h("div", {
+        cls: "pdf-studio-vault-title",
+        text: noteCtx ? noteCtx.title : "Obsidian Workspace"
+      }),
+      h("div", {
+        cls: "pdf-studio-vault-sub",
+        text: noteCtx ? `${noteCtx.folder === "/" ? "Vault Root" : noteCtx.folder}${noteCtx.wordCount != null ? ` \xB7 ${noteCtx.wordCount} words` : ""}` : "Open any note or PDF to inspect"
+      }),
+      h("div", { cls: "pdf-studio-vault-actions" }, [copyLinkBtn, openLibBtn])
+    ]);
+    const scanBtn = h("button", {
+      cls: "pdf-studio-mini-btn",
+      text: "Scan PDFs",
+      onClick: async () => {
+        const added = await this.plugin.scanVaultPdfs();
+        new import_obsidian5.Notice(added > 0 ? `Indexed ${added} new PDF(s)` : "Library up to date");
+        this.refresh();
+      }
+    });
+    const continueSection = h("div", { cls: "pdf-studio-vault-section" }, [
+      h("div", { cls: "pdf-studio-label-row" }, [
+        h("span", { cls: "pdf-studio-label", text: "CONTINUE READING" }),
+        scanBtn
+      ])
+    ]);
+    const libItems = (((_d = (_c = this.plugin).getLibrarySummary) == null ? void 0 : _d.call(_c)) || []).slice(0, 3);
+    if (!libItems.length) {
+      continueSection.appendChild(
+        h("div", { cls: "pdf-studio-vault-empty", text: "Open any PDF or click Scan PDFs to track reading." })
       );
     } else {
-      for (const item of recents) {
-        const obs = observationMeta(item.observationType);
-        const insertAction = h("button", {
-          cls: "pdf-studio-row-icon pdf-studio-row-reveal",
-          icon: ["quote", 11],
-          label: "Insert Quote",
-          title: "Insert quote into active Markdown note",
-          onClick: (e) => {
-            e.stopPropagation();
-            void this.plugin.insertQuoteIntoActiveNote(item);
-          }
-        });
-        const openPdfAction = h("button", {
-          cls: "pdf-studio-row-icon pdf-studio-row-reveal",
-          icon: ["book", 11],
-          label: "Open PDF",
-          title: `Open ${item.pdfTitle} at page ${item.page}`,
-          onClick: (e) => {
-            e.stopPropagation();
-            void this.plugin.openPdfAtAnnotation(item.pdfPath, item);
-          }
-        });
-        const quoteCard = h(
-          "div",
-          {
-            cls: "pdf-studio-quote-card is-interactive",
-            title: "Click to insert formatted quote into active note",
-            style: { "--pdf-studio-color": item.color || "#f5e0dc" },
-            onClick: () => void this.plugin.insertQuoteIntoActiveNote(item)
-          },
-          [
-            h("div", { cls: "pdf-studio-note-card-head" }, [
-              h("span", { cls: "pdf-studio-note-page", text: `${item.pdfTitle} \xB7 p.${item.page}` }),
-              obs.id !== "note" ? h("span", { cls: "pdf-studio-card-obs", text: obs.label, style: { "--pdf-studio-obs-color": obs.color } }) : null,
-              h("span", { cls: "pdf-studio-spacer" }),
-              insertAction,
-              openPdfAction
-            ]),
-            item.selectedText ? h("div", { cls: "pdf-studio-note-quote", text: item.selectedText }) : null,
-            item.note ? h("div", { cls: "pdf-studio-note-body", text: item.note }) : null
-          ]
-        );
-        this.ui.vaultRecentList.appendChild(quoteCard);
+      const list = h("div", { cls: "pdf-studio-vault-list" });
+      for (const it of libItems) {
+        const pct = it.percentComplete || 0;
+        const row = h("div", {
+          cls: "pdf-studio-vault-read-item",
+          onClick: () => void this.plugin.openPdfAtPage(it.path, it.currentPage || 1)
+        }, [
+          h("div", { cls: "pdf-studio-vault-read-top" }, [
+            h("span", { cls: "pdf-studio-vault-read-name", text: it.title || basenameOf(it.path) }),
+            h("span", { cls: "pdf-studio-vault-page", text: `p.${it.currentPage || 1}${it.totalPages ? `/${it.totalPages}` : ""}${pct ? ` \xB7 ${pct}%` : ""}` })
+          ]),
+          h("div", { cls: "pdf-studio-lib-track" }, [
+            h("div", { cls: "pdf-studio-lib-fill", style: { width: `${Math.max(4, pct)}%` } })
+          ])
+        ]);
+        row.setAttribute("role", "button");
+        row.tabIndex = 0;
+        list.appendChild(row);
       }
+      continueSection.appendChild(list);
     }
+    const recentSection = h("div", { cls: "pdf-studio-vault-section" }, [
+      h("div", { cls: "pdf-studio-label-row" }, [
+        h("span", { cls: "pdf-studio-label", text: "RECENT HIGHLIGHTS" }),
+        h("span", { cls: "pdf-studio-vault-meta", text: "Click to insert" })
+      ])
+    ]);
+    const recent = ((_f = (_e = this.plugin).getRecentHighlights) == null ? void 0 : _f.call(_e, 4)) || [];
+    if (!recent.length) {
+      recentSection.appendChild(
+        h("div", { cls: "pdf-studio-vault-empty", text: "Highlight passages inside any PDF to quote them here." })
+      );
+    } else {
+      const list = h("div", { cls: "pdf-studio-vault-list" });
+      for (const rec of recent) {
+        const snippet = (rec.selectedText || rec.note || "PDF annotation").slice(0, 96);
+        const card = h("button", {
+          cls: "pdf-studio-quote-card",
+          title: "Click to insert blockquote into active note",
+          style: { "border-left": `3px solid ${rec.color || "#f5e0dc"}` },
+          onClick: () => void this.plugin.insertQuoteIntoActiveNote(rec)
+        }, [
+          h("div", { cls: "pdf-studio-quote-foot" }, [
+            h("span", { cls: "pdf-studio-vault-page", text: `${rec.pdfTitle || basenameOf(rec.pdfPath)} \xB7 p.${rec.page}` }),
+            h("span", { cls: "pdf-studio-vault-meta", text: observationMeta(rec.observationType).label })
+          ]),
+          h("div", { cls: "pdf-studio-note-quote", text: snippet }),
+          rec.note ? h("div", { cls: "pdf-studio-note-body", text: rec.note.slice(0, 72) }) : null
+        ]);
+        list.appendChild(card);
+      }
+      recentSection.appendChild(list);
+    }
+    container.append(noteCard, continueSection, recentSection);
   }
-  renderPdfContext(m, path) {
-    const entry = ensureLibraryEntry(this.plugin, path, m.viewer && m.viewer.pagesCount || 0);
-    const cur = entry.currentPage || 1;
-    const total = entry.totalPages || 0;
-    const pct = entry.status === "completed" ? 100 : total > 0 ? Math.min(100, Math.round(cur / total * 100)) : 0;
-    this.ui.libCard.title = entry.title || path.split("/").pop();
-    this.ui.libPageLabel.textContent = total > 0 ? `p. ${cur} / ${total} (${pct}%)` : `p. ${cur}`;
-    this.ui.libTimeLabel.textContent = `${Math.round(entry.readingTimeMinutes || 0)}m read`;
-    this.ui.libProgressFill.style.width = `${pct}%`;
-    for (const [st, pill] of Object.entries(this.ui.statusPills || {})) {
-      pill.classList.toggle("is-active", st === entry.status);
+  renderAppearanceGlimpse(container) {
+    var _a, _b;
+    const state = ((_b = (_a = this.plugin).getThemeState) == null ? void 0 : _b.call(_a)) || { flavor: "dusk", paper: "none", petalsOff: false };
+    const flavorGrid = h("div", { cls: "pdf-studio-appearance-grid" });
+    for (const fl of FLAVOR_OPTIONS) {
+      const btn = h("button", {
+        cls: `pdf-studio-flavor-btn${state.flavor === fl.id ? " is-active" : ""}`,
+        data: { flavor: fl.id },
+        onClick: () => {
+          var _a2, _b2;
+          (_b2 = (_a2 = this.plugin).applyThemeFlavor) == null ? void 0 : _b2.call(_a2, fl.id);
+          this.refresh();
+        }
+      }, [
+        h("span", { cls: "pdf-studio-flavor-dot", style: { background: fl.swatch, "border-color": fl.accent } }),
+        h("span", { text: fl.label })
+      ]);
+      flavorGrid.appendChild(btn);
     }
-    for (const [mode, btn] of Object.entries(this.ui.modeBtns || {})) {
-      btn.classList.toggle("is-active", mode === this.plugin.toolMode);
+    const paperGrid = h("div", { cls: "pdf-studio-segment" });
+    for (const pp of PAPER_OPTIONS) {
+      paperGrid.appendChild(
+        h("button", {
+          cls: `pdf-studio-seg-btn${state.paper === pp.id ? " is-active" : ""}`,
+          text: pp.label,
+          data: { paperBg: pp.id },
+          onClick: () => {
+            var _a2, _b2;
+            (_b2 = (_a2 = this.plugin).applyPaperMode) == null ? void 0 : _b2.call(_a2, pp.id);
+            this.refresh();
+          }
+        })
+      );
     }
-    const curHex = String(this.plugin.settings.color || "").toLowerCase();
-    let matchedCurated = false;
-    for (const sw of this.ui.swatches || []) {
-      const isMatch = sw.dataset.color.toLowerCase() === curHex;
-      if (isMatch) matchedCurated = true;
-      sw.classList.toggle("is-active", isMatch);
-    }
-    if (this.ui.customColorBtn && this.ui.customColorInput) {
-      this.ui.customColorInput.value = this.plugin.settings.color || "#f5e0dc";
-      this.ui.customColorBtn.classList.toggle("is-active", !matchedCurated && Boolean(curHex));
-      this.ui.customColorBtn.style.setProperty("--pdf-studio-color", this.plugin.settings.color || "#f5e0dc");
-    }
-    for (const [mode, btn] of Object.entries(this.ui.paperBtns || {})) {
-      btn.classList.toggle("is-active", mode === this.plugin.settings.paperMode);
-    }
-    const pctOpacity = Math.round(this.plugin.settings.opacity * 100);
-    if (this.ui.opacity) this.ui.opacity.value = String(pctOpacity);
-    if (this.ui.opacityValue) this.ui.opacityValue.textContent = `${pctOpacity}%`;
-    if (this.ui.undoBtn) this.ui.undoBtn.disabled = this.plugin.undoStack.length === 0;
-    if (this.ui.redoBtn) this.ui.redoBtn.disabled = this.plugin.redoStack.length === 0;
-    this.renderNotesPane();
-  }
-  renderNotesPane() {
-    if (!this.ui.notesList) return;
-    const m = this.plugin.activeMount();
-    const path = m ? this.plugin.pathOf(m) : null;
-    const allItems = path ? this.plugin.sortedAnnotations(path) : [];
-    const annotated = allItems.filter(
-      (a) => a.note || a.tags && a.tags.length || normalizeObservationType(a.observationType) !== "note"
-    );
-    if (this.tabBtns.notes) this.tabBtns.notes.textContent = `Notes (${annotated.length})`;
-    if (this.ui.notesFilterBar) {
-      this.ui.notesFilterBar.replaceChildren();
-      for (const hex of Array.from(new Set(allItems.map((a) => a.color).filter(Boolean))).slice(0, 6)) {
-        this.ui.notesFilterBar.appendChild(
-          h("button", {
-            cls: `pdf-studio-filter-dot${this.notesFilter.color === hex ? " is-active" : ""}`,
-            label: `Filter ${colorName(hex)}`,
-            style: { "--pdf-studio-color": hex },
-            onClick: () => {
-              this.notesFilter.color = this.notesFilter.color === hex ? "" : hex;
-              this.renderNotesPane();
-            }
-          })
-        );
+    const petalsBtn = h("button", {
+      cls: `pdf-studio-btn${!state.petalsOff ? " pdf-studio-btn-primary" : ""}`,
+      text: state.petalsOff ? "Petals: Off" : "Petals: Active",
+      onClick: () => {
+        var _a2, _b2;
+        (_b2 = (_a2 = this.plugin).togglePetals) == null ? void 0 : _b2.call(_a2);
+        this.refresh();
       }
-      for (const obsId of Array.from(new Set(allItems.map((a) => normalizeObservationType(a.observationType)).filter((o) => o !== "note")))) {
-        const meta = observationMeta(obsId);
-        this.ui.notesFilterBar.appendChild(
-          h("button", {
-            cls: `pdf-studio-obs-pill is-clickable${this.notesFilter.obs === obsId ? " is-active" : ""}`,
-            text: meta.label,
-            style: { "--pdf-studio-obs-color": meta.color },
-            onClick: () => {
-              this.notesFilter.obs = this.notesFilter.obs === obsId ? "" : obsId;
-              this.renderNotesPane();
-            }
-          })
-        );
-      }
-      for (const tg of Array.from(new Set(allItems.flatMap((a) => a.tags || []))).slice(0, 8)) {
-        this.ui.notesFilterBar.appendChild(
-          h("button", {
-            cls: `pdf-studio-tag-pill is-clickable${this.notesFilter.tag === tg ? " is-active" : ""}`,
-            text: `#${tg}`,
-            onClick: () => {
-              this.notesFilter.tag = this.notesFilter.tag === tg ? "" : tg;
-              this.renderNotesPane();
-            }
-          })
-        );
-      }
-    }
-    const q = this.notesFilter.query;
-    const filtered = allItems.filter((a) => {
-      const obsId = normalizeObservationType(a.observationType);
-      if (!q && !this.notesFilter.color && !this.notesFilter.tag && !this.notesFilter.obs && !a.note && !(a.tags && a.tags.length) && obsId === "note") {
-        return false;
-      }
-      if (this.notesFilter.color && a.color !== this.notesFilter.color) return false;
-      if (this.notesFilter.tag && !(a.tags || []).includes(this.notesFilter.tag)) return false;
-      if (this.notesFilter.obs && obsId !== this.notesFilter.obs) return false;
-      if (q) {
-        const hay = `@${obsId} ${a.selectedText} ${a.note} ${(a.tags || []).map((t) => `#${t}`).join(" ")}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
     });
+    const resetBtn = h("button", {
+      cls: "pdf-studio-btn",
+      text: "Reset Layout",
+      onClick: () => {
+        var _a2, _b2;
+        return void ((_b2 = (_a2 = this.plugin).resetWorkspaceLayout) == null ? void 0 : _b2.call(_a2));
+      }
+    });
+    const shareBtn = h("button", {
+      cls: "pdf-studio-btn",
+      icon: ["share", 13],
+      text: "Open Share Studio",
+      onClick: () => {
+        var _a2, _b2;
+        return void ((_b2 = (_a2 = this.plugin).openShareModal) == null ? void 0 : _b2.call(_a2, "dual"));
+      }
+    });
+    container.append(
+      h("div", { cls: "pdf-studio-glimpse-head" }, [
+        h("div", { cls: "pdf-studio-glimpse-kicker", text: "GLIMPSE // APPEARANCE" }),
+        h("div", { cls: "pdf-studio-glimpse-title", text: "Kasturi Theme & Layout" }),
+        h("div", { cls: "pdf-studio-glimpse-sub", text: `Flavor: ${state.flavor} \xB7 Paper: ${state.paper}` })
+      ]),
+      h("div", { cls: "pdf-studio-section" }, [
+        h("div", { cls: "pdf-studio-label", text: "THEME FLAVOR" }),
+        flavorGrid
+      ]),
+      h("div", { cls: "pdf-studio-section" }, [
+        h("div", { cls: "pdf-studio-label", text: "NOTEBOOK SURFACE" }),
+        paperGrid
+      ]),
+      h("div", { cls: "pdf-studio-section" }, [
+        h("div", { cls: "pdf-studio-label", text: "WORKSPACE ACTIONS" }),
+        h("div", { cls: "pdf-studio-actions" }, [petalsBtn, resetBtn]),
+        shareBtn
+      ])
+    );
+  }
+  refresh() {
+    var _a, _b, _c, _d;
+    if (!this.ui.pdfPane) return;
+    const mount = this.plugin.activeMount();
+    const isPdf = Boolean(mount);
+    const mountKey = mount ? this.plugin.pathOf(mount) : null;
+    if (mountKey !== this.activeMountKey) {
+      this.activeMountKey = mountKey;
+      this.navOpen = !isPdf;
+    }
+    this.ui.brandText.textContent = isPdf ? "Kasturi Studio" : "Reading & Notes";
+    this.ui.undoBtn.hidden = !isPdf;
+    this.ui.redoBtn.hidden = !isPdf;
+    this.ui.vaultPane.hidden = isPdf;
+    this.ui.pdfPane.hidden = !isPdf;
+    const telemetry = (_b = (_a = this.plugin).getQuickTelemetry) == null ? void 0 : _b.call(_a);
+    if (telemetry) this.updateNavTags(telemetry);
+    if (!isPdf) {
+      this.syncNavUI();
+      this.renderGlimpse();
+      return;
+    }
+    this.syncNavUI();
+    const isNoted = (a) => Boolean(a.note && a.note.trim()) || Array.isArray(a.tags) && a.tags.length > 0 || a.observationType && a.observationType !== "note";
+    const path = this.plugin.pathOf(mount);
+    const entry = this.plugin.ensureLibraryEntry(path, mount.viewer && mount.viewer.pagesCount || 0);
+    const all = this.plugin.list(path);
+    const notedCount = all.filter(isNoted).length;
+    const activePage = ((_c = mount.viewer) == null ? void 0 : _c.currentPageNumber) || (entry == null ? void 0 : entry.currentPage) || 1;
+    const totalPages = (entry == null ? void 0 : entry.totalPages) || ((_d = mount.viewer) == null ? void 0 : _d.pagesCount) || 0;
+    const pct = (entry == null ? void 0 : entry.status) === "completed" ? 100 : totalPages > 0 ? Math.min(100, Math.round(activePage / totalPages * 100)) : 0;
+    this.ui.notesTab.textContent = `Notes (${notedCount})`;
+    this.ui.studioTab.classList.toggle("is-active", this.tab === "studio");
+    this.ui.notesTab.classList.toggle("is-active", this.tab === "notes");
+    this.ui.studioPane.classList.toggle("is-active", this.tab === "studio");
+    this.ui.notesPane.classList.toggle("is-active", this.tab === "notes");
+    this.ui.statusPage.textContent = totalPages > 0 ? `Page ${activePage} / ${totalPages} \xB7 ${pct}%` : `Page ${activePage}`;
+    this.ui.statusTime.textContent = `${Math.round((entry == null ? void 0 : entry.readingTimeMinutes) || 0)}m`;
+    this.ui.statusFill.style.width = `${Math.max(4, pct)}%`;
+    for (const [stId, pillEl] of this.ui.statusPillEls.entries()) {
+      pillEl.classList.toggle("is-active", (entry == null ? void 0 : entry.status) === stId);
+    }
+    for (const btn of this.ui.modeGroup.querySelectorAll(".pdf-studio-mode")) {
+      btn.classList.toggle("is-active", btn.dataset.mode === this.plugin.toolMode);
+    }
+    for (const sw of this.ui.inkDots.querySelectorAll(".pdf-studio-swatch")) {
+      sw.classList.toggle("is-active", sw.dataset.hex === this.plugin.settings.color);
+    }
+    if (this.ui.customPickerInput) {
+      this.ui.customPickerInput.value = /^#[0-9a-fA-F]{6}$/.test(this.plugin.settings.color || "") ? this.plugin.settings.color : "#f5e0dc";
+    }
+    this.ui.recentRow.replaceChildren();
+    for (const hex of (this.plugin.settings.recentColors || []).slice(0, 3)) {
+      const dot = h("button", {
+        cls: `pdf-studio-recent-dot${hex === this.plugin.settings.color ? " is-active" : ""}`,
+        label: `Recent ${colorName(hex)}`,
+        title: `Recent: ${colorName(hex)}`,
+        style: { background: hex },
+        onClick: () => {
+          const m = this.plugin.activeMount();
+          if (m) this.plugin.onSwatchClick(m, hex);
+          else this.plugin.setColor(hex);
+        }
+      });
+      this.ui.recentRow.appendChild(dot);
+    }
+    const op = this.plugin.settings.opacity || 0.45;
+    this.ui.opacitySlider.value = String(op);
+    this.ui.opacityValue.textContent = `${Math.round(op * 100)}%`;
+    for (const pb of this.ui.paperSeg.querySelectorAll(".pdf-studio-seg-btn")) {
+      pb.classList.toggle("is-active", pb.dataset.paper === this.plugin.settings.paperMode);
+    }
+    if (this.tab === "notes") {
+      this.renderNotes();
+    }
+  }
+  renderNotes() {
+    if (!this.ui.notesList) return;
     this.ui.notesList.replaceChildren();
-    if (!filtered.length) {
+    const mount = this.plugin.activeMount();
+    const path = mount ? this.plugin.pathOf(mount) : null;
+    if (!path) return;
+    const isNoted = (a) => Boolean(a.note && a.note.trim()) || Array.isArray(a.tags) && a.tags.length > 0 || a.observationType && a.observationType !== "note";
+    const q = this.query.trim().toLowerCase();
+    const allSorted = this.plugin.sortedAnnotations(path);
+    const baseList = q || this.showAllMarks ? allSorted : allSorted.filter(isNoted);
+    const plainCount = allSorted.length - allSorted.filter(isNoted).length;
+    const list = baseList.filter((a) => {
+      if (!q) return true;
+      return (a.selectedText || "").toLowerCase().includes(q) || (a.note || "").toLowerCase().includes(q) || (a.observationType || "").toLowerCase().includes(q) || (a.tags || []).some((t) => `#${t}`.toLowerCase().includes(q));
+    });
+    if (!list.length) {
       this.ui.notesList.appendChild(
         h("div", {
           cls: "pdf-studio-empty",
-          text: annotated.length ? "No observations match the filter." : "Select PDF text and click a color swatch or + Observation."
+          text: q ? "No matching annotations." : plainCount > 0 ? `${plainCount} plain highlight(s) captured.` : "Select PDF text or add an observation."
         })
       );
+      if (!q && !this.showAllMarks && plainCount > 0) {
+        this.ui.notesList.appendChild(
+          h("button", {
+            cls: "pdf-studio-mini-btn",
+            text: `Show plain highlights (${plainCount})`,
+            onClick: () => {
+              this.showAllMarks = true;
+              this.renderNotes();
+            }
+          })
+        );
+      }
       return;
     }
-    for (const a of filtered) {
+    for (const a of list) {
       const obs = observationMeta(a.observationType);
-      const isEditing = this.editingId === a.id;
-      if (isEditing && m) {
-        let curObs = obs.id;
-        const noteBox = h("textarea", { cls: "pdf-studio-note-input" });
-        noteBox.value = a.note || "";
-        const tagBox = h("input", { cls: "pdf-studio-popover-tags" });
-        tagBox.value = formatTagsCsv(a.tags || []);
-        const obsStrip = h("div", { cls: "pdf-studio-obs-row" });
-        const obsBtns = [];
-        for (const o of OBSERVATION_TYPES) {
-          const ob = h("button", {
-            cls: `pdf-studio-obs-pill${curObs === o.id ? " is-active" : ""}`,
-            text: o.short,
-            data: { obs: o.id },
-            style: { "--pdf-studio-obs-color": o.color },
-            onClick: () => {
-              curObs = o.id;
-              for (const b of obsBtns) b.classList.toggle("is-active", b.dataset.obs === curObs);
-            }
-          });
-          obsBtns.push(ob);
-          obsStrip.appendChild(ob);
+      const editBtn = h("button", {
+        cls: "pdf-studio-icon-btn pdf-studio-row-reveal",
+        icon: ["pencil", 12],
+        label: "Edit annotation",
+        title: "Edit",
+        onClick: () => {
+          const m = this.plugin.activeMount();
+          if (m) this.plugin.openNoteEditor(m, a.id);
         }
-        const inlineCard = h("div", { cls: "pdf-studio-note-card is-active", style: { "--pdf-studio-color": a.color } }, [
-          h("div", { cls: "pdf-studio-note-card-head" }, [
-            h("span", { cls: "pdf-studio-note-page", text: `Edit \xB7 Page ${a.page}` }),
-            h("span", { cls: "pdf-studio-spacer" }),
-            h("button", { cls: "pdf-studio-btn is-small", text: "Cancel", onClick: () => {
-              this.editingId = null;
-              this.renderNotesPane();
-            } }),
-            h("button", {
-              cls: "pdf-studio-btn is-small is-primary",
-              text: "Save",
-              onClick: () => {
-                this.editingId = null;
-                this.plugin.saveNote(m, a.id, noteBox.value, tagBox.value, curObs);
-              }
-            })
-          ]),
-          obsStrip,
-          noteBox,
-          tagBox
-        ]);
-        this.ui.notesList.appendChild(inlineCard);
-        continue;
-      }
-      const tagsWrap = a.tags && a.tags.length ? h("div", { cls: "pdf-studio-card-tags" }, a.tags.map((t) => h("span", { cls: "pdf-studio-tag-pill", text: `#${t}` }))) : null;
-      const card = h(
-        "div",
-        {
-          cls: "pdf-studio-note-card",
-          data: { id: a.id },
-          style: { "--pdf-studio-color": a.color }
-        },
-        [
-          h("div", { cls: "pdf-studio-note-card-head" }, [
-            h("span", { cls: "pdf-studio-note-page", text: `p.${a.page}` }),
-            obs.id !== "note" ? h("span", { cls: "pdf-studio-card-obs", text: obs.label, style: { "--pdf-studio-obs-color": obs.color } }) : null,
-            h("span", { cls: "pdf-studio-spacer" }),
-            h("button", {
-              cls: "pdf-studio-row-icon pdf-studio-row-reveal",
-              icon: ["pencil", 12],
-              label: "Edit",
-              onClick: (e) => {
-                e.stopPropagation();
-                this.editingId = a.id;
-                this.renderNotesPane();
-              }
-            }),
-            h("button", {
-              cls: "pdf-studio-row-icon pdf-studio-row-reveal",
-              icon: ["trash", 12],
-              label: "Delete",
-              onClick: (e) => {
-                e.stopPropagation();
-                if (m) this.plugin.removeAnnotations(m, [a.id]);
-              }
-            })
-          ]),
-          tagsWrap,
-          a.selectedText ? h("div", { cls: "pdf-studio-note-quote", text: a.selectedText }) : null,
-          a.note ? h("div", { cls: "pdf-studio-note-body", text: a.note }) : null
-        ]
-      );
-      card.addEventListener("click", () => {
-        if (m) this.plugin.jumpTo(m, a.id);
       });
+      const delBtn = h("button", {
+        cls: "pdf-studio-icon-btn pdf-studio-row-reveal",
+        icon: ["trash", 12],
+        label: "Delete annotation",
+        title: "Delete",
+        onClick: () => {
+          const m = this.plugin.activeMount();
+          if (m) this.plugin.removeAnnotations(m, [a.id]);
+        }
+      });
+      const card = h("div", {
+        cls: "pdf-studio-note-card",
+        style: { "--pdf-studio-note-accent": a.color || "#f5e0dc" },
+        onClick: () => {
+          const m = this.plugin.activeMount();
+          if (m) this.plugin.jumpTo(m, a.id);
+        }
+      }, [
+        h("div", { cls: "pdf-studio-note-card-head" }, [
+          h("span", { cls: "pdf-studio-note-page", text: `p. ${a.page}` }),
+          h("div", { cls: "pdf-studio-row-right" }, [
+            h("span", { cls: "pdf-studio-card-obs", text: obs.label }),
+            editBtn,
+            delBtn
+          ])
+        ]),
+        a.selectedText ? h("div", { cls: "pdf-studio-note-quote", text: a.selectedText.slice(0, 120) }) : null,
+        a.note ? h("div", { cls: "pdf-studio-note-body", text: a.note }) : null,
+        (a.tags || []).length > 0 ? h("div", { cls: "pdf-studio-card-tags" }, (a.tags || []).map((t) => h("span", { cls: "pdf-studio-tag-pill", text: `#${t}` }))) : null
+      ]);
       this.ui.notesList.appendChild(card);
     }
   }
@@ -2659,16 +3042,15 @@ var KasturiLibrarySidebarView = class extends import_obsidian5.ItemView {
   constructor(leaf, plugin) {
     super(leaf);
     this.plugin = plugin;
-    this.librarySearch = "";
-    this.libraryStatusFilter = "all";
-    this.filterBtns = {};
+    this.query = "";
+    this.statusFilter = "all";
     this.ui = {};
   }
   getViewType() {
     return VIEW_TYPE_KASTURI_LIBRARY;
   }
   getDisplayText() {
-    return "Library";
+    return "Kasturi Library";
   }
   getIcon() {
     return "book-open";
@@ -2678,181 +3060,154 @@ var KasturiLibrarySidebarView = class extends import_obsidian5.ItemView {
     this.refresh();
   }
   async onClose() {
-    this.contentEl.empty();
+    this.ui = {};
   }
   build() {
-    const root = this.contentEl;
-    root.empty();
-    root.addClass("kasturi-sidebar-root");
-    const topBar = h("div", { cls: "pdf-studio-sb-topbar" }, [
-      h("div", { cls: "pdf-studio-sb-brand" }, [
-        createIconEl("book", 13),
-        h("span", { text: "Kasturi Library" })
-      ]),
-      h("div", { cls: "pdf-studio-sb-tools" }, [
-        h("button", {
-          cls: "pdf-studio-icon-btn is-small is-ghost",
-          icon: ["refresh", 13],
-          label: "Index Vault PDFs",
-          title: "Scan & index all vault PDFs",
-          onClick: async () => {
-            const n = await scanVaultPdfs(this.plugin);
-            new import_obsidian5.Notice(n > 0 ? `Indexed ${n} new PDF(s)` : "All PDFs already indexed");
-            this.refresh();
-          }
-        }),
-        h("button", {
-          cls: "pdf-studio-icon-btn is-small is-ghost",
-          icon: ["search", 13],
-          label: "Search all highlights",
-          title: "Search Highlights & @Claims",
-          onClick: () => new HighlightSearchModal(this.app, this.plugin).open()
-        }),
-        h("button", {
-          cls: "pdf-studio-icon-btn is-small is-ghost",
-          icon: ["layoutDashboard", 13],
-          label: "Open Library Dashboard",
-          title: "Open Library Dashboard.md",
-          onClick: () => void this.app.workspace.openLinkText("Library Dashboard.md", "", "tab")
-        }),
-        h("button", {
-          cls: "pdf-studio-icon-btn is-small is-ghost",
-          icon: ["highlighter", 13],
-          label: "Switch to Kasturi Studio",
-          title: "Switch to Reading & Notes / PDF Studio",
-          onClick: () => void this.plugin.openSidebarTab("tools")
-        })
-      ])
+    const doc = typeof activeDocument !== "undefined" ? activeDocument : document;
+    this.contentEl.replaceChildren();
+    this.contentEl.classList.add("kasturi-sidebar-root");
+    const resetBtn = h("button", {
+      cls: "pdf-studio-icon-btn pdf-studio-reset-btn",
+      label: "Reset Default Layout",
+      title: "Restore default Kasturi layout",
+      onClick: () => {
+        var _a, _b;
+        return void ((_b = (_a = this.plugin).resetWorkspaceLayout) == null ? void 0 : _b.call(_a));
+      }
+    }, [createResetArrowIcon()]);
+    const scanBtn = h("button", {
+      cls: "pdf-studio-icon-btn",
+      icon: ["book", 14],
+      label: "Scan vault PDFs",
+      title: "Scan vault for PDFs",
+      onClick: async () => {
+        const added = await this.plugin.scanVaultPdfs();
+        new import_obsidian5.Notice(added > 0 ? `Indexed ${added} new PDF(s)` : "Library up to date");
+        this.refresh();
+      }
+    });
+    const dashBtn = h("button", {
+      cls: "pdf-studio-icon-btn",
+      icon: ["layoutDashboard", 14],
+      label: "Open Library Dashboard",
+      title: "Open Library Dashboard",
+      onClick: () => {
+        var _a, _b;
+        if (typeof ((_b = (_a = this.app) == null ? void 0 : _a.workspace) == null ? void 0 : _b.openLinkText) === "function") {
+          this.app.workspace.openLinkText("Library Dashboard.md", "", false);
+        }
+      }
+    });
+    const topbar = h("div", { cls: "pdf-studio-sb-topbar" }, [
+      h("div", { cls: "pdf-studio-sb-brand" }, [h("span", { cls: "pdf-studio-sb-brand-text", text: "Kasturi Library" })]),
+      h("div", { cls: "pdf-studio-sb-tools" }, [resetBtn, scanBtn, dashBtn])
     ]);
-    this.ui.libKpis = h("div", { cls: "pdf-studio-sb-kpis" });
-    const filterRow = h("div", { cls: "pdf-studio-status-pills is-lib-filter" });
-    for (const [id, label] of [
-      ["all", "All"],
-      ["reading", "Reading"],
-      ["completed", "Done"]
-    ]) {
+    const kpis = h("div", { cls: "pdf-studio-sb-kpis" });
+    const search = doc.createElement("input");
+    search.type = "search";
+    search.className = "pdf-studio-notes-search";
+    search.placeholder = "Filter books, papers, notes...";
+    search.addEventListener("input", () => {
+      this.query = search.value;
+      this.renderList();
+    });
+    const filterPills = h("div", { cls: "pdf-studio-status-pills is-lib-filter" });
+    const filterMap = /* @__PURE__ */ new Map();
+    for (const f of ["all", ...LIBRARY_STATUSES]) {
       const btn = h("button", {
-        cls: `pdf-studio-status-pill${this.libraryStatusFilter === id ? " is-active" : ""}`,
-        text: label,
+        cls: `pdf-studio-status-pill${f === "all" ? " is-active" : ""}`,
+        text: f === "all" ? "All" : STATUS_LABEL_MAP[f] || f,
         onClick: () => {
-          this.libraryStatusFilter = id;
-          for (const [k, el] of Object.entries(this.filterBtns)) el.classList.toggle("is-active", k === id);
-          this.refresh();
+          this.statusFilter = f;
+          for (const [k, el] of filterMap.entries()) el.classList.toggle("is-active", k === f);
+          this.renderList();
         }
       });
-      this.filterBtns[id] = btn;
-      filterRow.appendChild(btn);
+      filterMap.set(f, btn);
+      filterPills.appendChild(btn);
     }
-    this.ui.libSearch = h("input", { cls: "pdf-studio-notes-search" });
-    this.ui.libSearch.type = "text";
-    this.ui.libSearch.placeholder = "Filter books, papers, authors...";
-    this.ui.libSearch.addEventListener("input", () => {
-      this.librarySearch = this.ui.libSearch.value.trim().toLowerCase();
-      this.refresh();
+    const list = h("div", { cls: "pdf-studio-sb-lib-list" });
+    const matrixBtn = h("button", {
+      cls: "pdf-studio-btn pdf-studio-btn-primary",
+      text: "Synthesis Matrix",
+      onClick: () => void this.plugin.exportSynthesisMatrix()
     });
-    this.ui.libraryList = h("div", { cls: "pdf-studio-sb-lib-list" });
-    const exportFooter = h("div", { cls: "pdf-studio-sb-footer" }, [
-      h("span", { cls: "pdf-studio-label", text: "Export" }),
-      h("div", { cls: "pdf-studio-deliverables-bar" }, [
-        h("button", { cls: "pdf-studio-btn is-small", text: "Matrix", onClick: () => void exportSynthesisMatrix(this.plugin) }),
-        h("button", { cls: "pdf-studio-btn is-small", text: "Flashcards", onClick: () => void exportStudyFlashcards(this.plugin) }),
-        h("button", { cls: "pdf-studio-btn is-small", text: "Bib", onClick: () => void exportAnnotatedBibliography(this.plugin) })
-      ])
-    ]);
-    root.appendChild(topBar);
-    root.appendChild(this.ui.libKpis);
-    root.appendChild(filterRow);
-    root.appendChild(this.ui.libSearch);
-    root.appendChild(this.ui.libraryList);
-    root.appendChild(exportFooter);
+    const deckBtn = h("button", {
+      cls: "pdf-studio-btn",
+      text: "Flashcard Pack",
+      onClick: () => void this.plugin.exportStudyFlashcards()
+    });
+    const footer = h("div", { cls: "pdf-studio-sb-footer" }, [matrixBtn, deckBtn]);
+    this.ui = { kpis, list };
+    this.contentEl.append(topbar, kpis, search, filterPills, list, footer);
   }
   refresh() {
-    var _a;
-    if (!this.ui.libraryList) return;
-    const summary = getLibrarySummary(this.plugin);
-    const byPath = new Map(summary.map((s) => [s.path, s]));
-    for (const f of this.app.vault.getFiles()) {
-      if (String(f.extension || "").toLowerCase() === "pdf" && !byPath.has(f.path)) {
-        byPath.set(f.path, {
-          path: f.path,
-          title: f.basename || f.name.replace(/\.pdf$/i, ""),
-          status: "unread",
-          currentPage: 1,
-          totalPages: 0,
-          percentComplete: 0,
-          annotationsCount: 0,
-          readingTimeMinutes: 0,
-          lastReadAt: ((_a = f.stat) == null ? void 0 : _a.mtime) || 0
-        });
-      }
-    }
-    const allItems = Array.from(byPath.values());
-    if (this.ui.libKpis) {
-      const readingCnt = allItems.filter((i) => i.status === "reading").length;
-      const totalMarks = allItems.reduce((s, i) => s + (i.annotationsCount || 0), 0);
-      const totalMins = Math.round(allItems.reduce((s, i) => s + (i.readingTimeMinutes || 0), 0));
-      const tracked = allItems.filter((i) => i.totalPages > 0 || i.percentComplete > 0);
-      const avgPct = tracked.length ? Math.round(tracked.reduce((s, i) => s + i.percentComplete, 0) / tracked.length) : 0;
-      const timeLabel = totalMins >= 60 ? `${(totalMins / 60).toFixed(1)}h` : `${totalMins}m`;
-      this.ui.libKpis.replaceChildren(
-        h("div", { cls: "pdf-studio-sb-kpi" }, [h("span", { cls: "pdf-studio-label", text: "Active" }), h("span", { cls: "pdf-studio-value", text: `${readingCnt}/${allItems.length}` })]),
-        h("div", { cls: "pdf-studio-sb-kpi" }, [h("span", { cls: "pdf-studio-label", text: "Avg" }), h("span", { cls: "pdf-studio-value", text: `${avgPct}%` })]),
-        h("div", { cls: "pdf-studio-sb-kpi" }, [h("span", { cls: "pdf-studio-label", text: "Marks" }), h("span", { cls: "pdf-studio-value", text: String(totalMarks) })]),
-        h("div", { cls: "pdf-studio-sb-kpi" }, [h("span", { cls: "pdf-studio-label", text: "Study" }), h("span", { cls: "pdf-studio-value", text: timeLabel })])
+    var _a, _b;
+    if (!this.ui.kpis) return;
+    const entries = ((_b = (_a = this.plugin).getLibrarySummary) == null ? void 0 : _b.call(_a)) || [];
+    const readingCount = entries.filter((e) => e.status === "reading").length;
+    const completedCount = entries.filter((e) => e.status === "completed").length;
+    const totalMarks = entries.reduce((sum, e) => sum + (e.annotationsCount || 0), 0);
+    this.ui.kpis.replaceChildren(
+      h("div", { cls: "pdf-studio-sb-kpi" }, [
+        h("div", { cls: "pdf-studio-label", text: "Books" }),
+        h("div", { cls: "pdf-studio-value", text: String(entries.length) })
+      ]),
+      h("div", { cls: "pdf-studio-sb-kpi" }, [
+        h("div", { cls: "pdf-studio-label", text: "Active" }),
+        h("div", { cls: "pdf-studio-value", text: String(readingCount) })
+      ]),
+      h("div", { cls: "pdf-studio-sb-kpi" }, [
+        h("div", { cls: "pdf-studio-label", text: "Done" }),
+        h("div", { cls: "pdf-studio-value", text: String(completedCount) })
+      ]),
+      h("div", { cls: "pdf-studio-sb-kpi" }, [
+        h("div", { cls: "pdf-studio-label", text: "Marks" }),
+        h("div", { cls: "pdf-studio-value", text: String(totalMarks) })
+      ])
+    );
+    this.renderList();
+  }
+  renderList() {
+    var _a, _b;
+    if (!this.ui.list) return;
+    this.ui.list.replaceChildren();
+    const q = this.query.trim().toLowerCase();
+    const entries = (((_b = (_a = this.plugin).getLibrarySummary) == null ? void 0 : _b.call(_a)) || []).filter((e) => this.statusFilter === "all" || e.status === this.statusFilter).filter((e) => !q || (e.title || "").toLowerCase().includes(q) || (e.path || "").toLowerCase().includes(q));
+    if (!entries.length) {
+      this.ui.list.appendChild(
+        h("div", { cls: "pdf-studio-empty", text: "No PDFs indexed yet. Click Scan vault PDFs above." })
       );
-    }
-    let items = allItems;
-    if (this.libraryStatusFilter !== "all") {
-      items = items.filter((i) => i.status === this.libraryStatusFilter);
-    }
-    if (this.librarySearch) {
-      items = items.filter((i) => `${i.title} ${i.author || ""} ${i.path}`.toLowerCase().includes(this.librarySearch));
-    }
-    items.sort((a, b) => (b.lastReadAt || 0) - (a.lastReadAt || 0));
-    this.ui.libraryList.replaceChildren();
-    if (!items.length) {
-      this.ui.libraryList.appendChild(h("div", { cls: "pdf-studio-empty", text: "No matching items in Library." }));
       return;
     }
-    for (const it of items) {
-      const noteBtn = h("button", {
-        cls: "pdf-studio-row-icon pdf-studio-row-reveal",
-        icon: ["note", 12],
-        label: "Open Companion Note",
-        title: "Open Companion Markdown Note",
-        onClick: (e) => {
-          e.stopPropagation();
-          void this.plugin.openCompanionNote(it.path);
-        }
+    for (const item of entries) {
+      const pct = item.percentComplete || 0;
+      const openPdf = h("button", {
+        cls: "pdf-studio-mini-btn",
+        text: `Resume p.${item.currentPage || 1}`,
+        onClick: () => void this.plugin.openPdfAtPage(item.path, item.currentPage || 1)
       });
-      const row = h(
-        "div",
-        {
-          cls: "pdf-studio-sb-lib-item is-interactive",
-          title: `Click to open ${it.title} at page ${it.currentPage || 1}`,
-          onClick: () => void this.plugin.openPdfAtPage(it.path, it.currentPage || 1)
-        },
-        [
+      const openNote = h("button", {
+        cls: "pdf-studio-mini-btn",
+        text: "Note",
+        onClick: () => void this.plugin.openCompanionNote(item.path)
+      });
+      this.ui.list.appendChild(
+        h("div", { cls: "pdf-studio-sb-lib-item" }, [
           h("div", { cls: "pdf-studio-sb-lib-top" }, [
-            h("span", { cls: "pdf-studio-sb-lib-title", text: it.title }),
-            h("div", { cls: "pdf-studio-row-right" }, [
-              h("span", { cls: "pdf-studio-value", text: it.totalPages ? `${it.percentComplete}%` : STATUS_SHORT_LABEL[it.status] || it.status }),
-              noteBtn
-            ])
-          ]),
-          h("div", { cls: "pdf-studio-lib-track" }, [
-            h("div", { cls: "pdf-studio-lib-fill", style: { width: `${it.percentComplete}%` } })
+            h("span", { cls: "pdf-studio-sb-lib-title", text: item.title || basenameOf(item.path) }),
+            h("span", { cls: "pdf-studio-vault-chip", text: STATUS_LABEL_MAP[item.status] || item.status })
           ]),
           h("div", { cls: "pdf-studio-sb-lib-foot" }, [
-            h("span", {
-              cls: "pdf-studio-vault-sub",
-              text: `p.${it.currentPage}${it.totalPages ? "/" + it.totalPages : ""} \xB7 ${it.annotationsCount} marks`
-            }),
-            createIconEl("chevronRight", 12)
-          ])
-        ]
+            h("span", { cls: "pdf-studio-vault-meta", text: `p.${item.currentPage || 1}${item.totalPages ? `/${item.totalPages}` : ""} \xB7 ${item.annotationsCount || 0} marks` }),
+            h("span", { cls: "pdf-studio-vault-page", text: `${pct}%` })
+          ]),
+          h("div", { cls: "pdf-studio-lib-track" }, [
+            h("div", { cls: "pdf-studio-lib-fill", style: { width: `${Math.max(4, pct)}%` } })
+          ]),
+          h("div", { cls: "pdf-studio-vault-actions" }, [openPdf, openNote])
+        ])
       );
-      this.ui.libraryList.appendChild(row);
     }
   }
 };
@@ -2898,6 +3253,21 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
     this.registerEvent(this.app.metadataCache.on("changed", (file) => handleMetadataChanged(this, file)));
     this.hookDocument(activeDocument);
     this.registerCommands();
+    if (typeof import_obsidian6.addIcon === "function") {
+      (0, import_obsidian6.addIcon)(
+        "kasturi-reset-layout",
+        '<path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+      );
+    }
+    if (typeof this.addRibbonIcon === "function") {
+      const resetEl = this.addRibbonIcon("kasturi-reset-layout", "Reset Kasturi Default Workspace Layout", () => {
+        void this.resetWorkspaceLayout();
+      });
+      if (resetEl && resetEl.addClass) {
+        resetEl.addClass("kasturi-reset-ribbon-btn");
+        resetEl.setAttribute("data-kasturi-reset", "true");
+      }
+    }
     this.addSettingTab(new PdfStudioSettingTab(this.app, this));
     this.registerInterval(window.setInterval(() => {
       this.ensureMounts();
@@ -3070,6 +3440,324 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
     for (const view of this.getSidebarViews()) {
       if (typeof view.refresh === "function") view.refresh();
     }
+  }
+  getDefaultWorkspaceLayout() {
+    return {
+      main: {
+        id: "kasturi-main-split",
+        type: "split",
+        direction: "vertical",
+        children: [
+          {
+            id: "kasturi-main-tabs",
+            type: "tabs",
+            children: [
+              {
+                id: "kasturi-main-dashboard",
+                type: "leaf",
+                state: {
+                  type: "markdown",
+                  state: { file: "Dashboard.md", mode: "preview", source: false },
+                  icon: "lucide-file",
+                  title: "Dashboard"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      left: {
+        id: "kasturi-left-split",
+        type: "split",
+        direction: "horizontal",
+        width: 300,
+        collapsed: false,
+        children: [
+          {
+            id: "kasturi-left-tabs",
+            type: "tabs",
+            children: [
+              {
+                id: "kasturi-left-files",
+                type: "leaf",
+                state: {
+                  type: "file-explorer",
+                  state: { sortOrder: "alphabetical", autoReveal: false, showSearch: false, searchQuery: "" },
+                  icon: "lucide-folder-closed",
+                  title: "Files"
+                }
+              },
+              {
+                id: "kasturi-left-search",
+                type: "leaf",
+                state: {
+                  type: "search",
+                  state: { query: "", matchingCase: false, explainSearch: false, collapseAll: false, extraContext: false, sortOrder: "alphabetical" },
+                  icon: "lucide-search",
+                  title: "Search"
+                }
+              },
+              {
+                id: "kasturi-left-bookmarks",
+                type: "leaf",
+                state: {
+                  type: "bookmarks",
+                  state: { showSearch: false, searchQuery: "" },
+                  icon: "lucide-bookmark",
+                  title: "Bookmarks"
+                }
+              }
+            ],
+            currentTab: 0
+          }
+        ]
+      },
+      right: {
+        id: "kasturi-right-split",
+        type: "split",
+        direction: "horizontal",
+        width: 340,
+        collapsed: false,
+        children: [
+          {
+            id: "kasturi-right-tabs",
+            type: "tabs",
+            children: [
+              {
+                id: "kasturi-right-studio",
+                type: "leaf",
+                state: { type: VIEW_TYPE_KASTURI_SIDEBAR, state: {}, icon: "highlighter", title: "Kasturi Studio" }
+              },
+              {
+                id: "kasturi-right-library",
+                type: "leaf",
+                state: { type: VIEW_TYPE_KASTURI_LIBRARY, state: {}, icon: "book-open", title: "Library" }
+              },
+              {
+                id: "kasturi-right-backlinks",
+                type: "leaf",
+                state: {
+                  type: "backlink",
+                  state: { file: "Dashboard.md", collapseAll: false, extraContext: false, sortOrder: "alphabetical", showSearch: false, searchQuery: "", backlinkCollapsed: false, unlinkedCollapsed: true },
+                  icon: "links-coming-in",
+                  title: "Backlinks"
+                }
+              },
+              {
+                id: "kasturi-right-outlinks",
+                type: "leaf",
+                state: {
+                  type: "outgoing-link",
+                  state: { file: "Dashboard.md", linksCollapsed: false, unlinkedCollapsed: true },
+                  icon: "links-going-out",
+                  title: "Outgoing links"
+                }
+              },
+              {
+                id: "kasturi-right-tags",
+                type: "leaf",
+                state: {
+                  type: "tag",
+                  state: { sortOrder: "frequency", useHierarchy: true, showSearch: false, searchQuery: "" },
+                  icon: "lucide-tags",
+                  title: "Tags"
+                }
+              },
+              {
+                id: "kasturi-right-properties",
+                type: "leaf",
+                state: {
+                  type: "all-properties",
+                  state: { sortOrder: "frequency", showSearch: false, searchQuery: "" },
+                  icon: "lucide-archive",
+                  title: "All properties"
+                }
+              },
+              {
+                id: "kasturi-right-outline",
+                type: "leaf",
+                state: {
+                  type: "outline",
+                  state: { file: "Dashboard.md", followCursor: false, showSearch: false, searchQuery: "" },
+                  icon: "lucide-list",
+                  title: "Outline"
+                }
+              }
+            ],
+            currentTab: 0
+          }
+        ]
+      }
+    };
+  }
+  async resetWorkspaceLayout() {
+    const ws = this.app && this.app.workspace;
+    if (!ws) return false;
+    try {
+      if (typeof ws.changeLayout === "function") {
+        await ws.changeLayout(this.getDefaultWorkspaceLayout());
+      } else {
+        if (ws.leftSplit && typeof ws.leftSplit.expand === "function") ws.leftSplit.expand();
+        if (ws.rightSplit && typeof ws.rightSplit.expand === "function") ws.rightSplit.expand();
+        const feLeaves = typeof ws.getLeavesOfType === "function" && ws.getLeavesOfType("file-explorer") || [];
+        if (!feLeaves.length && typeof ws.getLeftLeaf === "function") {
+          const leftLeaf = ws.getLeftLeaf(false);
+          if (leftLeaf && typeof leftLeaf.setViewState === "function") {
+            await leftLeaf.setViewState({ type: "file-explorer", active: true });
+          }
+        } else if (feLeaves[0] && typeof ws.revealLeaf === "function") {
+          await ws.revealLeaf(feLeaves[0]);
+        }
+        await this.ensureSidebarLeaf(true);
+        await this.ensureLibrarySidebarLeaf(false);
+        if (typeof ws.openLinkText === "function") {
+          await ws.openLinkText("Dashboard.md", "", false);
+        }
+      }
+      this.ensureMounts();
+      this.syncFileExplorerOrder();
+      this.refreshSidebars();
+      new import_obsidian6.Notice("Restored default Kasturi workspace layout");
+      return true;
+    } catch (e) {
+      new import_obsidian6.Notice("Could not reset layout cleanly: " + ((e == null ? void 0 : e.message) || e));
+      return false;
+    }
+  }
+  getThemeState() {
+    const doc = typeof activeDocument !== "undefined" ? activeDocument : document;
+    const cl = doc.body.classList;
+    const isLight = cl.contains("theme-light");
+    const flavor = isLight ? cl.contains("kasturi-alabaster") ? "alabaster" : "vellum" : cl.contains("kasturi-midnight") ? "midnight" : "dusk";
+    const paper = cl.contains("kasturi-bg-dots") || cl.contains("kasturi-dots") ? "dots" : cl.contains("kasturi-bg-grid") || cl.contains("kasturi-grid") ? "grid" : cl.contains("kasturi-bg-ruled") || cl.contains("kasturi-ruled") ? "ruled" : "none";
+    return {
+      flavor,
+      paper,
+      petalsOff: cl.contains("kasturi-petals-off")
+    };
+  }
+  applyThemeFlavor(flavorId) {
+    const isLight = flavorId === "vellum" || flavorId === "alabaster";
+    const doc = typeof activeDocument !== "undefined" ? activeDocument : document;
+    const cl = doc.body.classList;
+    cl.toggle("theme-dark", !isLight);
+    cl.toggle("theme-light", isLight);
+    cl.toggle("kasturi-midnight", flavorId === "midnight");
+    cl.toggle("kasturi-alabaster", flavorId === "alabaster");
+    try {
+      if (typeof this.app.changeTheme === "function") {
+        this.app.changeTheme(isLight ? "moonstone" : "obsidian");
+      } else if (this.app.vault && typeof this.app.vault.setConfig === "function") {
+        this.app.vault.setConfig("theme", isLight ? "moonstone" : "obsidian");
+      }
+      const ss = this.app.plugins && this.app.plugins.plugins && this.app.plugins.plugins["obsidian-style-settings"];
+      if (ss && ss.settingsManager && typeof ss.settingsManager.setSetting === "function") {
+        ss.settingsManager.setSetting(
+          "kasturi-theme-settings",
+          isLight ? "kasturi-light-flavor" : "kasturi-dark-flavor",
+          `kasturi-${flavorId}`
+        );
+      }
+    } catch (_) {
+    }
+    this.refreshSidebars();
+  }
+  applyPaperMode(paperId) {
+    const doc = typeof activeDocument !== "undefined" ? activeDocument : document;
+    const cl = doc.body.classList;
+    cl.remove("kasturi-bg-none", "kasturi-bg-dots", "kasturi-bg-grid", "kasturi-bg-ruled", "kasturi-dots", "kasturi-grid", "kasturi-ruled");
+    const targetCls = paperId === "none" ? "kasturi-bg-none" : `kasturi-bg-${paperId}`;
+    cl.add(targetCls);
+    try {
+      const ss = this.app.plugins && this.app.plugins.plugins && this.app.plugins.plugins["obsidian-style-settings"];
+      if (ss && ss.settingsManager && typeof ss.settingsManager.setSetting === "function") {
+        ss.settingsManager.setSetting("kasturi-theme-settings", "kasturi-notebook-paper", targetCls);
+      }
+    } catch (_) {
+    }
+    this.refreshSidebars();
+  }
+  togglePetals() {
+    const doc = typeof activeDocument !== "undefined" ? activeDocument : document;
+    const off = doc.body.classList.toggle("kasturi-petals-off");
+    try {
+      const ss = this.app.plugins && this.app.plugins.plugins && this.app.plugins.plugins["obsidian-style-settings"];
+      if (ss && ss.settingsManager && typeof ss.settingsManager.setSetting === "function") {
+        ss.settingsManager.setSetting("kasturi-theme-settings", "kasturi-petals-off", off);
+      }
+    } catch (_) {
+    }
+    this.refreshSidebars();
+    return off;
+  }
+  async openShareModal(mode = "dual") {
+    try {
+      if (this.app && this.app.vault && this.app.vault.adapter && typeof this.app.vault.adapter.read === "function") {
+        const raw = await this.app.vault.adapter.read("Templates/Scripts/shareables/studio.js");
+        if (raw && raw.includes("ksh-overlay")) {
+          const pages = typeof this.app.vault.getMarkdownFiles === "function" ? this.app.vault.getMarkdownFiles() : [];
+          const dvMock = { pages: () => pages.map((f) => ({ file: { path: f.path, name: f.basename, folder: f.parent ? f.parent.path : "", tasks: [] } })) };
+          const openStudio = new Function("app", "dv", "Notice", raw)(this.app, dvMock, import_obsidian6.Notice);
+          openStudio({ mode });
+          return true;
+        }
+      }
+    } catch (_) {
+    }
+    await this.openShareableModal({ mode, popout: true });
+    return true;
+  }
+  getQuickTelemetry() {
+    const files = this.app && this.app.vault && typeof this.app.vault.getFiles === "function" && this.app.vault.getFiles() || [];
+    const mdFiles = files.filter((f) => String(f.extension || "").toLowerCase() === "md");
+    const pdfFiles = files.filter((f) => String(f.extension || "").toLowerCase() === "pdf");
+    const mc = this.app && this.app.metadataCache;
+    let tasksDone = 0;
+    let tasksOpen = 0;
+    const openInboxTasks = [];
+    const kasturiTasks = [];
+    let mlCount = 0;
+    let engCount = 0;
+    let careerCount = 0;
+    let kasturiCount = 0;
+    for (const f of mdFiles) {
+      const p = String(f.path || "");
+      if (p.startsWith("ML Systems/")) mlCount++;
+      else if (p.startsWith("Engineering & Study/")) engCount++;
+      else if (p.startsWith("Career & Jobs/")) careerCount++;
+      else if (p.startsWith("Projects/Kasturi/")) kasturiCount++;
+      const cache = mc && typeof mc.getFileCache === "function" ? mc.getFileCache(f) : null;
+      const list = cache && cache.listItems || [];
+      for (const li of list) {
+        if (li.task === void 0) continue;
+        if (String(li.task).toLowerCase() === "x") tasksDone++;
+        else tasksOpen++;
+      }
+    }
+    const libItems = getLibrarySummary(this);
+    const activeLib = libItems.filter((i) => i.status === "reading").length;
+    const trackedLib = libItems.filter((i) => i.totalPages > 0 || i.percentComplete > 0);
+    const avgPct = trackedLib.length ? Math.round(trackedLib.reduce((s, i) => s + i.percentComplete, 0) / trackedLib.length) : 0;
+    const totalMarks = Object.values(this.store.annotations || {}).reduce((s, arr) => s + (Array.isArray(arr) ? arr.length : 0), 0);
+    const totalTasks = tasksDone + tasksOpen;
+    const taskPct = totalTasks ? Math.round(tasksDone / totalTasks * 100) : 0;
+    return {
+      notesCount: mdFiles.length,
+      pdfCount: Math.max(pdfFiles.length, libItems.length),
+      tasksDone,
+      tasksOpen,
+      taskPct,
+      activeLib,
+      avgPct,
+      totalMarks,
+      mlCount,
+      engCount,
+      careerCount,
+      kasturiCount,
+      openInboxTasks,
+      kasturiTasks,
+      recentHighlights: this.getRecentHighlights(3)
+    };
   }
   /* ---------------- persistence & library delegation ---------------- */
   scheduleSave() {
@@ -3295,6 +3983,11 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
       if (!checking) fn(m);
       return true;
     };
+    this.addCommand({
+      id: "reset-workspace-layout",
+      name: "Kasturi: Reset workspace layout to default",
+      callback: () => void this.resetWorkspaceLayout()
+    });
     this.addCommand({
       id: "toggle-drawer",
       name: "Open Kasturi Studio in right sidebar",

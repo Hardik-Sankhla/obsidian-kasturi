@@ -7,6 +7,15 @@ This repository follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.1.1] — 2026-12-28 *(One-Stop `☰` Command Navigator, Live Cursor Glimpse & Leftmost Reset Action)*
+
+### Added & Updated
+- **One-Stop Right Sidebar w/ `☰` Architectural Selector &amp; Cursor Glimpse:** Upgraded synced `plugins/kasturi-pdf-studio/` &amp; `snippets/pdf-viewer-fix.css` with a 3-line `☰` menu (`HOME`, `LIBRARY`, `KANBAN`, `KASTURI`, `SYSTEMS`, `ENG &amp; CAREER`, `READING &amp; NOTES`, `APPEARANCE`) paired with an instantaneous cursor-responsive Glimpse preview card (live metrics, clickable library/note links, and 1-click **Appearance Studio** controls).
+- **Leftmost `↩` Reset Default Layout Ribbon Action (`theme.css`, `plugins/kasturi-pdf-studio/`):** Added `.workspace-ribbon .kasturi-reset-ribbon-btn` (`order: -1`) and `resetWorkspaceLayout()` so accidentally emptied sidebars restore cleanly to the canonical Kasturi layout (`Files + Search + Bookmarks`, `Dashboard.md`, `Kasturi Studio + Library + Backlinks + Outlinks + Tags + Properties + Outline`) in one click while keeping `theme.css` strictly under 90 KB (`~88.8 KB`, zero `!important`, zero `:has()`).
+- **Showcase Media &amp; Multi-Vault Sync Parity:** Refreshed screenshots (`18` PNGs @ 2x DPR, `kasturi-cover-3x2.png`, `screenshot.png`) and 60fps MP4/GIF walkthroughs demonstrating the `☰` navigator, live cursor glimpse, Notes deliverables strip, and leftmost layout reset icon.
+
+---
+
 ## [1.1.0] — 2026-12-28 *(Personal Library OS & Unified UI/UX Release)*
 
 ### Added & Redesigned
