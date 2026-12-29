@@ -3315,6 +3315,33 @@ function shouldCacheLiveSelection(event, pdfViewerEl, selection) {
   return (targetInViewer || targetWrapsViewer) && pdfViewerEl.contains(selection.anchorNode);
 }
 
+// src/toolbar-strip.mjs
+function mountToolbarStripWhenAvailable(container, ui, createStrip, MutationObserverCtor) {
+  var _a;
+  const mount = () => {
+    const host = container.querySelector(".pdf-toolbar-right") || container.querySelector(".pdf-toolbar");
+    if (!host) return false;
+    if (!ui.tbStrip) ui.tbStrip = createStrip();
+    if (ui.tbStrip.parentNode !== host) host.appendChild(ui.tbStrip);
+    return true;
+  };
+  if (mount()) {
+    (_a = ui.toolbarObserver) == null ? void 0 : _a.disconnect();
+    ui.toolbarObserver = null;
+    return true;
+  }
+  if (!ui.toolbarObserver && MutationObserverCtor) {
+    const observer = new MutationObserverCtor(() => {
+      if (!mount()) return;
+      observer.disconnect();
+      if (ui.toolbarObserver === observer) ui.toolbarObserver = null;
+    });
+    ui.toolbarObserver = observer;
+    observer.observe(container, { childList: true, subtree: false });
+  }
+  return false;
+}
+
 // src/main.js
 var PdfStudioPlugin = class extends import_obsidian6.Plugin {
   async onload() {
@@ -4416,6 +4443,7 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
       }
       const existing = this.mounts.get(leaf);
       if (existing && existing.container === container && existing.eventBus === eventBus) {
+        this.buildToolbarStrip(existing);
         continue;
       }
       if (existing) this.teardown(existing);
@@ -4443,50 +4471,52 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
     }, wait);
   }
   buildToolbarStrip(m) {
-    const toolbarHost = m.container.querySelector(".pdf-toolbar-right") || m.container.querySelector(".pdf-toolbar");
-    if (!toolbarHost) return;
-    m.ui.tbColorDot = h("button", {
-      cls: "pdf-studio-tb-dot",
-      label: "Active highlight ink",
-      title: `Active Ink: ${colorName(this.settings.color)} (click for Studio)`,
-      style: { "--pdf-studio-color": this.settings.color },
-      onClick: () => void this.openSidebarTab("tools")
-    });
-    m.ui.tbPaperBtn = h(
-      "button",
-      {
-        cls: "pdf-studio-tb-btn",
-        label: "Cycle paper mode",
-        title: "Cycle Paper Mode (Default / Sepia / Dark)",
-        onClick: () => {
-          const order = ["default", "sepia", "dark"];
-          this.setPaper(order[(order.indexOf(this.settings.paperMode) + 1) % order.length]);
-        }
-      },
-      [h("span", { text: this.settings.paperMode === "default" ? "Paper" : this.settings.paperMode })]
-    );
-    m.ui.tbLibraryBtn = h(
-      "button",
-      {
-        cls: "pdf-studio-tb-btn",
-        label: "Open Kasturi Library sidebar",
-        title: "Open Permanent Library Sidebar",
-        onClick: () => void this.openLibrarySidebar()
-      },
-      [createIconEl("book", 13), h("span", { text: "Library" })]
-    );
-    m.ui.tbStudioBtn = h(
-      "button",
-      {
-        cls: "pdf-studio-tb-btn is-accent",
-        label: "Open Kasturi Studio sidebar",
-        title: "Open Kasturi Studio in Right Sidebar",
+    var _a, _b;
+    const createStrip = () => {
+      m.ui.tbColorDot = h("button", {
+        cls: "pdf-studio-tb-dot",
+        label: "Active highlight ink",
+        title: `Active Ink: ${colorName(this.settings.color)} (click for Studio)`,
+        style: { "--pdf-studio-color": this.settings.color },
         onClick: () => void this.openSidebarTab("tools")
-      },
-      [createIconEl("sidebar", 13), h("span", { text: "Studio" })]
-    );
-    m.ui.tbStrip = h("div", { cls: "pdf-studio-tb-strip" }, [m.ui.tbColorDot, m.ui.tbPaperBtn, m.ui.tbLibraryBtn, m.ui.tbStudioBtn]);
-    toolbarHost.appendChild(m.ui.tbStrip);
+      });
+      m.ui.tbPaperBtn = h(
+        "button",
+        {
+          cls: "pdf-studio-tb-btn",
+          label: "Cycle paper mode",
+          title: "Cycle Paper Mode (Default / Sepia / Dark)",
+          onClick: () => {
+            const order = ["default", "sepia", "dark"];
+            this.setPaper(order[(order.indexOf(this.settings.paperMode) + 1) % order.length]);
+          }
+        },
+        [h("span", { text: this.settings.paperMode === "default" ? "Paper" : this.settings.paperMode })]
+      );
+      m.ui.tbLibraryBtn = h(
+        "button",
+        {
+          cls: "pdf-studio-tb-btn",
+          label: "Open Kasturi Library sidebar",
+          title: "Open Permanent Library Sidebar",
+          onClick: () => void this.openLibrarySidebar()
+        },
+        [createIconEl("book", 13), h("span", { text: "Library" })]
+      );
+      m.ui.tbStudioBtn = h(
+        "button",
+        {
+          cls: "pdf-studio-tb-btn is-accent",
+          label: "Open Kasturi Studio sidebar",
+          title: "Open Kasturi Studio in Right Sidebar",
+          onClick: () => void this.openSidebarTab("tools")
+        },
+        [createIconEl("sidebar", 13), h("span", { text: "Studio" })]
+      );
+      return h("div", { cls: "pdf-studio-tb-strip" }, [m.ui.tbColorDot, m.ui.tbPaperBtn, m.ui.tbLibraryBtn, m.ui.tbStudioBtn]);
+    };
+    const MutationObserverCtor = ((_b = (_a = m.container.ownerDocument) == null ? void 0 : _a.defaultView) == null ? void 0 : _b.MutationObserver) || window.MutationObserver;
+    mountToolbarStripWhenAvailable(m.container, m.ui, createStrip, MutationObserverCtor);
   }
   mount(leaf, child, app, viewer, eventBus, container) {
     container.querySelectorAll(
@@ -4575,6 +4605,10 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
     }
     m.cleanups = [];
     m.pendingJump = null;
+    if (m.ui.toolbarObserver) {
+      m.ui.toolbarObserver.disconnect();
+      m.ui.toolbarObserver = null;
+    }
     this.clearOverlays(m);
     this.closeNoteEditor(m);
     closeSelectionPopover(m);
