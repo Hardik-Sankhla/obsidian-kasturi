@@ -3408,36 +3408,73 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
       const view = leaf && leaf.view;
       if (!view) continue;
       if (typeof view.getSortedFolderItems === "function") {
+        const healAndResort = (v) => {
+          const inf = v && v.tree && v.tree.infinityScroll;
+          if (v && v.fileItems && typeof v.fileItems === "object") {
+            for (const key of Object.keys(v.fileItems)) {
+              const dom = v.fileItems[key];
+              if (dom && dom.info) {
+                dom.info.computed = false;
+                dom.info.hidden = false;
+              }
+            }
+          }
+          if (inf && inf.rootEl && inf.rootEl.info) {
+            inf.rootEl.info.computed = false;
+            inf.rootEl.info.hidden = false;
+          }
+          if (typeof v.sort === "function" && v.ready) v.sort();
+          else if (typeof v.requestSort === "function") v.requestSort();
+          else if (typeof v.sort === "function") v.sort();
+          if (inf && typeof inf.invalidateAll === "function") inf.invalidateAll();
+          if (inf && typeof inf.compute === "function") inf.compute(true);
+        };
         if (!view.__kasturiSortPatched) {
           const origGetSorted = view.getSortedFolderItems;
           view.getSortedFolderItems = function(folder, ...args) {
             const items = origGetSorted.call(this, folder, ...args);
             const isRoot = !folder || typeof folder.isRoot === "function" && folder.isRoot() || !folder.path || folder.path === "/";
             if (!isRoot || !Array.isArray(items) || items.length <= 1) return items;
-            return items.slice().sort((a, b) => {
+            const sorted = items.slice().sort((a, b) => {
               const fa = a && a.file || a;
               const fb = b && b.file || b;
               const pa = fa && fa.path || "";
               const pb = fb && fb.path || "";
-              const dirA = Boolean(fa && Array.isArray(fa.children));
-              const dirB = Boolean(fb && Array.isArray(fb.children));
+              const dirA = Boolean(fa && Array.isArray(fa.children) || a && a.vChildren);
+              const dirB = Boolean(fb && Array.isArray(fb.children) || b && b.vChildren);
               return plugin.getKasturiRootRank(pa, dirA) - plugin.getKasturiRootRank(pb, dirB);
             });
+            let orderChanged = false;
+            for (let i = 0; i < sorted.length; i++) {
+              const it = sorted[i];
+              if (items[i] !== it) orderChanged = true;
+              if (it && it.info) {
+                if (orderChanged) it.info.computed = false;
+                if (it.info.hidden) {
+                  it.info.hidden = false;
+                  it.info.computed = false;
+                }
+              }
+            }
+            const inf = this && this.tree && this.tree.infinityScroll;
+            if (orderChanged && inf && inf.rootEl && inf.rootEl.info) {
+              inf.rootEl.info.computed = false;
+            }
+            return sorted;
           };
           view.__kasturiSortPatched = true;
           this._feSortCleanups.push(() => {
             if (view.__kasturiSortPatched) {
               view.getSortedFolderItems = origGetSorted;
               delete view.__kasturiSortPatched;
-              if (typeof view.requestSort === "function") view.requestSort();
-              else if (typeof view.sort === "function") view.sort();
+              healAndResort(view);
             }
           });
-          if (typeof view.requestSort === "function") view.requestSort();
-          else if (typeof view.sort === "function") view.sort();
+          healAndResort(view);
         }
         continue;
       }
+      if (view.tree && view.tree.infinityScroll) continue;
       const container = view.containerEl;
       if (!container) continue;
       const rootList = container.querySelector(".tree-item.mod-root > .nav-folder-children") || container.querySelector(".nav-files-container > div");

@@ -7,6 +7,14 @@ This repository follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.1.4] — 2026-12-29 *(Large-Directory `infinityScroll` Cache Fix & High-DPI 3:2 Safe Cover Assets)*
+
+### Fixed & Updated
+- **Large-Directory `infinityScroll` Virtualizer Invalidation (`plugins/kasturi-pdf-studio/ 1.1.4`):** Added explicit `info.computed = false` / `info.hidden = false` invalidation and `infinityScroll.invalidateAll()` across `view.fileItems` whenever `FileExplorerView.getSortedFolderItems` reorders root items, ensuring directories with 20–100+ expanded files never disappear or leave blank virtual-scroll gaps.
+- **High-DPI Zero-Crop Cover &amp; Portal Showcase (`screenshot.png` &amp; `assets/kasturi-cover-3x2.png`):** Upgraded `assets/kasturi-cover-3x2.png` to razor-sharp `2400 × 1600` (`3:2` 2x Retina) and `screenshot.png` to `1024 × 576` (`16:9` 2x Retina) with generous 4-side safe margins so zero letters or cards clip on `community.obsidian.md` or in-app theme cards.
+
+---
+
 ## [1.1.3] — 2026-12-29 *(Obsidian Community Directory Compliance, File Explorer Virtualizer Fix & Crisp Ribbon Icon)*
 
 ### Fixed
