@@ -3288,6 +3288,33 @@ var KasturiLibrarySidebarView = class extends import_obsidian5.ItemView {
   }
 };
 
+// src/selection-cache.mjs
+var PDF_SELECTION_KEYS = /* @__PURE__ */ new Set([
+  "ArrowDown",
+  "ArrowLeft",
+  "ArrowRight",
+  "ArrowUp",
+  "End",
+  "Home",
+  "PageDown",
+  "PageUp",
+  "Shift"
+]);
+function shouldCacheLiveSelection(event, pdfViewerEl, selection) {
+  const target = event && event.target;
+  if (!target || !pdfViewerEl || typeof pdfViewerEl.contains !== "function" || !selection || selection.rangeCount < 1 || selection.isCollapsed || !selection.anchorNode) {
+    return false;
+  }
+  const key = String(event.key || "");
+  const isSelectionKey = PDF_SELECTION_KEYS.has(key) || Boolean((event.ctrlKey || event.metaKey) && key.toLowerCase() === "a");
+  if (!isSelectionKey) return false;
+  const isEditableTarget = typeof target.closest === "function" && Boolean(target.closest("input, textarea, select, [contenteditable]:not([contenteditable='false']), [role='textbox']"));
+  if (isEditableTarget) return false;
+  const targetInViewer = pdfViewerEl.contains(target);
+  const targetWrapsViewer = typeof target.contains === "function" && target.contains(pdfViewerEl);
+  return (targetInViewer || targetWrapsViewer) && pdfViewerEl.contains(selection.anchorNode);
+}
+
 // src/main.js
 var PdfStudioPlugin = class extends import_obsidian6.Plugin {
   async onload() {
@@ -3539,7 +3566,7 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
     this.registerDomEvent(doc, "wheel", markActive, { passive: true });
     this.registerDomEvent(doc, "pointerup", (e) => this.onDocumentSelectionUp(e), true);
     this.registerDomEvent(doc, "mouseup", (e) => this.onDocumentSelectionUp(e), true);
-    this.registerDomEvent(doc, "keyup", () => this.cacheLiveSelections());
+    this.registerDomEvent(doc, "keyup", (event) => this.cacheLiveSelections(event));
   }
   onunload() {
     if (this._activeTimer) {
@@ -4726,9 +4753,11 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
     }
     return { text: fullText, pages: out, anchorRect, at: Date.now() };
   }
-  cacheLiveSelections() {
+  cacheLiveSelections(event) {
     for (const m of this.mounts.values()) {
-      const snap = this.readSelection(m);
+      const selection = m.container.ownerDocument.getSelection();
+      if (!shouldCacheLiveSelection(event, m.pdfViewerEl, selection)) continue;
+      const snap = this.snapshotRange(m, selection.getRangeAt(0));
       if (snap) m.selectionCache = snap;
     }
   }

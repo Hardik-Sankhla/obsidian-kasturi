@@ -7,7 +7,6 @@
   "enabledCssSnippets": [
     "kasturi-multi-column",
     "dev-productivity",
-    "erp-dashboard",
-    "pdf-viewer-fix"
+    "erp-dashboard"
   ]
 }
