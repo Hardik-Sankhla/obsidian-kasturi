@@ -398,8 +398,6 @@ body .workspace-leaf-content[data-type="file-explorer"] {
 }
 
 body .workspace-leaf-content[data-type="file-explorer"] :is(.nav-files-container > div, .tree-item.mod-root > .nav-folder-children) {
-  display: flex;
-  flex-direction: column;
   padding-inline-start: 0;
 }
 
@@ -493,34 +491,6 @@ body.theme-light .workspace-leaf-content[data-type="file-explorer"] .nav-folder-
 body.theme-light .workspace-leaf-content[data-type="file-explorer"] .nav-folder-title.is-active::before {
   background-color: #9f3e59;
 }
-
-:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item.nav-folder { order: 12; }
-:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item.nav-file { order: 35; }
-
-/* Core Domain & Research Folders on Top (Root-Only data-kpath Ordering) */
-:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Library"] { order: 1; }
-:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Daily Logs"] { order: 2; }
-:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Inbox"] { order: 3; }
-:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Projects"] { order: 4; }
-:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="ML Systems"] { order: 5; }
-:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Engineering & Study"] { order: 6; }
-:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Career & Jobs"] { order: 7; }
-
-/* Supporting Workspace Folders */
-:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Templates"] { order: 8; }
-:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Attachments"] { order: 9; }
-:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Examples"] { order: 10; }
-
-/* Root Dashboards Pinned Directly Above Standard Root Files */
-:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Dashboard.md"] { order: 20; }
-:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Library Dashboard.md"] { order: 21; }
-:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Kanban Dashboard.md"] { order: 22; }
-:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="ML Systems Dashboard.md"] { order: 23; }
-:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Engineering Dashboard.md"] { order: 24; }
-:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Career Dashboard.md"] { order: 25; }
-:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Notebook Showcase.md"] { order: 30; }
-:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="Canvas Showcase.canvas"] { order: 31; }
-:is(.tree-item.mod-root > .nav-folder-children, .nav-files-container > div) > .tree-item[data-kpath="README.md"] { order: 32; }
 
 /* Interactive Action Bar & Unified Kasturi Button System */
 .lin-actions {

@@ -1,7 +1,7 @@
 /* ==========================================================================
    Kasturi 🌸 — Official Obsidian Theme
    Made with ❤️ & 🌸 by Hardik Sankhla (https://github.com/Hardik-Sankhla)
-   Kasturi Research & PDF Studio — zero-reload overlays, native right sidebar,
+   Kasturi PDF Studio — zero-reload overlays, native right sidebar,
    compact two-tier floating popover & inline shareables (clean specificity)
    ========================================================================== */
 
@@ -1560,6 +1560,10 @@ body .pdf-container .pdfViewer .page button.pdf-studio-pin {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.pdf-studio-share-pane[hidden] {
+  display: none;
 }
 
 .pdf-studio-share-canvas {

@@ -7,6 +7,15 @@ This repository follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.1.3] — 2026-12-29 *(Obsidian Community Directory Compliance, File Explorer Virtualizer Fix & Crisp Ribbon Icon)*
+
+### Fixed
+- **Obsidian Community Directory Compliance (`plugins/kasturi-pdf-studio/ 1.1.3`):** Restored `"name": "Kasturi PDF Studio"` in `manifest.json` to match the registered Community Directory listing, removed `new Function()` dynamic code execution and `vault.adapter` reads completely, and standardized command/settings labels to Obsidian sentence-case guidelines.
+- **Eliminated File Explorer Virtual-Scroll Blank Gaps (`theme.css`, `snippets/erp-dashboard.css`, `plugins/kasturi-pdf-studio/ 1.1.3`):** Removed `display: flex; flex-direction: column;` and CSS `order` overrides from `.nav-files-container > div` so Obsidian's `vInfinityScroll` spacer heights and `scrollTop` DOM culling remain 100% synchronized in native `display: block` flow when large folders expand, delegating root folder/dashboard ordering cleanly to `FileExplorerView.getSortedFolderItems`. Kept `theme.css` at `88.4 KB` (`< 90 KB`, `0 !important`, `0 :has()`).
+- **Full-Size Leftmost Ribbon Reset Icon (`plugins/kasturi-pdf-studio/ 1.1.3`):** Switched the top-left Reset Default Layout ribbon button to Obsidian's built-in `24×24` Lucide `"undo-2"` icon (fixing the `100×100` `addIcon` viewBox mismatch that rendered a tiny 1px dot).
+
+---
+
 ## [1.1.2] — 2026-12-28 *(Large-PDF Zero-Lag Hotfix & File Explorer Guide-Line Removal)*
 
 ### Fixed & Optimized

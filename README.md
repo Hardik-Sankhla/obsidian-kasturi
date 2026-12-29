@@ -20,7 +20,7 @@
 
 ---
 
-**Kasturi** is an original **Obsidian** theme, multi-column layout system, and productivity workspace crafted from the ground up under the [MIT License](./LICENSE). It unifies four calibrated Dark &amp; Light flavors (**Kasturi Dusk**, **Kasturi Midnight**, **Kasturi Vellum**, **Kasturi Alabaster**), translucent **Cherry Blossom** stationery layers, **Kasturi Multi-Column** cards, Bento analytics dashboards, master Kanban workflows, dual terminals, Obsidian Canvas styling, **[Kasturi Research & PDF Studio](https://github.com/Hardik-Sankhla/kasturi-pdf-studio)**, and **[Kasturi Workspace OS](https://github.com/Hardik-Sankhla/kasturi-workspace-os)**.
+**Kasturi** is an original **Obsidian** theme, multi-column layout system, and productivity workspace crafted from the ground up under the [MIT License](./LICENSE). It unifies four calibrated Dark &amp; Light flavors (**Kasturi Dusk**, **Kasturi Midnight**, **Kasturi Vellum**, **Kasturi Alabaster**), translucent **Cherry Blossom** stationery layers, **Kasturi Multi-Column** cards, Bento analytics dashboards, master Kanban workflows, dual terminals, Obsidian Canvas styling, **[Kasturi PDF Studio](https://github.com/Hardik-Sankhla/kasturi-pdf-studio)**, and **[Kasturi Workspace OS](https://github.com/Hardik-Sankhla/kasturi-workspace-os)**.
 
 ---
 
@@ -36,7 +36,7 @@
 | Mode | Best For | What Gets Installed |
 |---|---|---|
 | **`[1]` Theme Only** | Upgrading an existing vault's look &amp; typography | `Kasturi` theme (`4` flavors + translucent Kasturi + Bento/Multi-Column CSS) |
-| **`[2]` Recommended Setup** *(Default)* | Obsidian researchers, engineers &amp; power users | **Kasturi Theme** + **[Kasturi Research & PDF Studio](https://github.com/Hardik-Sankhla/kasturi-pdf-studio)** + Style Settings &amp; snippet presets |
+| **`[2]` Recommended Setup** *(Default)* | Obsidian researchers, engineers &amp; power users | **Kasturi Theme** + **[Kasturi PDF Studio](https://github.com/Hardik-Sankhla/kasturi-pdf-studio)** + Style Settings &amp; snippet presets |
 | **`[3]` Kasturi Workspace OS** | Starting immediately with live Dashboards, Kanban &amp; examples | Clones [`Hardik-Sankhla/kasturi-workspace-os`](https://github.com/Hardik-Sankhla/kasturi-workspace-os) pre-wired with Dataview, Kanban, Calendar, Canvas &amp; `.base` trackers |
 
 ---
@@ -94,7 +94,7 @@ irm https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/insta
 3. **Customize Flavors &amp; Stationery (`Settings → Community plugins → Style Settings`):**
    - Enable **Style Settings** (`kasturi-theme-settings`) to switch between **Kasturi Dusk**, **Kasturi Midnight**, **Kasturi Vellum**, and **Kasturi Alabaster**, change default **Notebook Paper** (`Plain`, `Dot Grid`, `Engineering Grid`, `Ruled Lined`), or toggle Cherry Blossom and workspace options individually.
    - *(All Cherry Blossom canopy, blooming checkboxes, floral dividers, and Dusk styling work cleanly even without extra plugins.)*
-4. **Confirm Kasturi PDF Studio (`Settings → Community plugins`):** Toggle **Kasturi Research &amp; PDF Studio** ON (or enable all plugins if using Mode `[3]` Kasturi Workspace OS), then use the calm **Right Sidebar** (`Reading &amp; Notes` on Markdown notes, `Kasturi Studio` + inline 4-pill status bar on `.pdf` files, or permanent `Library` tab) and floating selection capsule.
+4. **Confirm Kasturi PDF Studio (`Settings → Community plugins`):** Toggle **Kasturi PDF Studio** ON (or enable all plugins if using Mode `[3]` Kasturi Workspace OS), then use the calm **Right Sidebar** (`Reading &amp; Notes` on Markdown notes, `Kasturi Studio` + inline 4-pill status bar on `.pdf` files, or permanent `Library` tab) and floating selection capsule.
 
 ---
 
@@ -213,7 +213,7 @@ irm https://raw.githubusercontent.com/Hardik-Sankhla/obsidian-kasturi/main/insta
 ### 3. Editorial Typography &amp; Kasturi Multi-Column (`snippets/dev-productivity.css`, `snippets/kasturi-multi-column.css`)
 - **Translucent Gradient Headings**, responsive `> [!multi-column]` Flex/Grid callout cards, `.list-cards` grids, step-flow pipelines (`.flow-steps`), `.spec-grid` cards, sleek striped tables, and Obsidian `.base` tracker views.
 
-### 4. Kasturi Research &amp; PDF Studio ([`kasturi-pdf-studio`](https://github.com/Hardik-Sankhla/kasturi-pdf-studio))
+### 4. Kasturi PDF Studio ([`kasturi-pdf-studio`](https://github.com/Hardik-Sankhla/kasturi-pdf-studio))
 - **Calm Right Sidebar &amp; Native Utility Polish:** Global Dark/Light `color-scheme` + `<option>` contrast fix, petal-free `.mod-right-split` surfaces, tabular `.tree-item-flair` count pills across `All properties`, `Tags`, `Backlinks`, `Outlinks`, and `Outline`, left-aligned pane toolbars, and clickable `Reading &amp; Notes` / `Kasturi Library` / `Kasturi Studio` inspector tabs paired with the ultra-compact two-tier floating selection capsule and PDF toolbar strip (`Paper`, `Library`, `Studio`).
 - **Zero-Reload Sidecar Persistence &amp; Two-Way Companion Notes:** Annotations, observation types (`Claim`, `Evidence`, `Method`, `Question`, `Limitation`), and reading progress store in plugin `data.json` and fenced `Library/Notes/<Title> - Notes.md` blocks (`<!-- kasturi-annotations:start/end -->`)—never mutating `.pdf` binaries.
 - **Virtualized PDF.js Sync &amp; Touch Support:** Hooks into `pagerendered` &amp; `textlayerrendered` (including async distant-page pulse timing), supports mouse + touch/stylus (`pointerup`) drag selection, preserves zoom presets, and resumes your last page automatically.
