@@ -1,9 +1,18 @@
-# Changelog — Kasturi 🌸
+# Changelog — Kasturi
 
-**Kasturi 🌸 — Official Obsidian Theme**  
-Made with ❤️ & 🌸 by [Hardik Sankhla](https://github.com/Hardik-Sankhla) (`https://github.com/Hardik-Sankhla`)
+**Kasturi — Official Obsidian Theme**  
+Made by [Hardik Sankhla](https://github.com/Hardik-Sankhla) (`https://github.com/Hardik-Sankhla`)
 
 This repository follows [Semantic Versioning](https://semver.org/).
+
+---
+
+## [1.2.0] — 2026-12-30 *(CSS Decoupling, GPU Compositor Overhaul & Kasturi Workbench Sync)*
+
+### Changed & Optimized
+- **Decoupled PDF Layout from `theme.css` & Retired `pdf-viewer-fix.css`:** Stripped all `.pdf-container`, `--pdf-studio-drawer-width`, `.pdf-toolbar`, `.pdf-sidebar-container`, `.textLayer`, and `.pdf-thumbnail-view` CSS rules out of `theme.css` so bundled **Kasturi Workbench** (`plugins/kasturi-pdf-studio/styles.css`) is the single source of truth (`theme.css` at `85.26 KB`, `0 !important`, `0 :has()`). Removed `pdf-viewer-fix.css` from `install.sh` / `install.ps1` and `appearance.json` defaults.
+- **Eliminated Heavy `backdrop-filter: blur(...)` Compositing:** Removed `backdrop-filter: blur(...)` from `.lin-header`, `.lin-kpi`, `.lin-card`, `.lin-cal-wrap`, `.lin-kb-col`, `.kanban-plugin__lane`, `.graph-controls`, and `.ksh-overlay` across `theme.css` and `snippets/erp-dashboard.css`, and added `contain: layout style` on `.pdfViewer .page` and `.lin-card` for smooth Linux/Electron scrolling.
+- **Canonical Community Directory Branding (`plugins/kasturi-pdf-studio/ 1.2.0`):** Synced **Kasturi Workbench** (`id: kasturi-pdf-studio`), plain-text `Hardik Sankhla` manifest authorship, Lucide `"layers"` icon, pixel-locked `.textLayer`/`.canvasWrapper` PDF highlights (`mix-blend-mode: normal` RGBA fills), `ResizeObserver`/scroll popover clamping below `.pdf-toolbar`, and `.pdfViewer`-scoped selection listeners.
 
 ---
 

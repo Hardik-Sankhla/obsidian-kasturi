@@ -187,7 +187,7 @@
       </g>
     </g>
 
-    <!-- RIGHT SECTION: Stylized Obsidian + Kasturi PDF Studio + Flavor Preview Stack -->
+    <!-- RIGHT SECTION: Stylized Obsidian + Kasturi Workbench + Flavor Preview Stack -->
     <g transform="translate(772, 46)">
       <!-- Main Mockup Window -->
       <rect width="452" height="308" rx="16" fill="#1a171d" stroke="#3a3240" stroke-width="1.5"/>
@@ -276,7 +276,7 @@
         </g>
       </g>
 
-      <!-- Mockup Right: Kasturi PDF Studio Drawer -->
+      <!-- Mockup Right: Kasturi Workbench Drawer -->
       <g transform="translate(268, 48)">
         <path d="M-12 96C-12 91.582 -8.418 88 -4 88H0V128H-4C-8.418 128 -12 124.418 -12 120V96Z" fill="#f5e0dc"/>
         <rect x="0" y="0" width="168" height="244" rx="10" fill="#211d24" stroke="#f5e0dc" stroke-opacity="0.45" stroke-width="1.4"/>
@@ -284,7 +284,7 @@
         <!-- Subtle Kasturi Watermark inside Drawer (matching live plugin UI) -->
         <use href="#kasturi-blossom" transform="translate(142, 232) rotate(12) scale(0.55)" opacity="0.22"/>
         <!-- Drawer Header -->
-        <text x="14" y="21" fill="#f5e0dc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.9">KASTURI PDF STUDIO</text>
+        <text x="14" y="21" fill="#f5e0dc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.9">KASTURI WORKBENCH</text>
         <!-- Active Tabs -->
         <rect x="12" y="32" width="144" height="22" rx="6" fill="#29242d"/>
         <rect x="14" y="34" width="68" height="18" rx="5" fill="#f5e0dc"/>

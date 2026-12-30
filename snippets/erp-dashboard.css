@@ -230,6 +230,7 @@
 }
 
 .lin-card {
+  contain: layout style;
   padding: 14px 16px;
   border-radius: 10px;
   background-color: var(--background-secondary, #1d1a1f);
@@ -2188,8 +2189,7 @@ body.theme-light .lib-tag-pill {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(10, 9, 12, 0.56);
-  backdrop-filter: blur(6px);
+  background: rgba(10, 9, 12, 0.72);
 }
 
 .ksh-modal {

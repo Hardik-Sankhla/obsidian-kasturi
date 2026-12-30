@@ -45,7 +45,7 @@ Usage:
 
 Modes:
   theme        Install only the Kasturi Obsidian theme (.obsidian/themes/Kasturi/)
-  recommended  Install Kasturi theme + Kasturi PDF Studio + Style Settings preset
+  recommended  Install Kasturi theme + Kasturi Workbench + Style Settings preset
   vault        Download the complete pre-wired Kasturi Workspace OS vault
 
 Examples:
@@ -152,7 +152,7 @@ data["cssTheme"] = theme
 data["accentColor"] = accent
 if with_snips == "1":
     snips = list(data.get("enabledCssSnippets") or [])
-    for s in ["kasturi-multi-column", "dev-productivity", "erp-dashboard", "pdf-viewer-fix"]:
+    for s in ["kasturi-multi-column", "dev-productivity", "erp-dashboard"]:
         if s not in snips:
             snips.append(s)
     data["enabledCssSnippets"] = snips
@@ -171,7 +171,7 @@ data.cssTheme = theme;
 data.accentColor = accent;
 if (withSnips === "1") {
   const snips = Array.isArray(data.enabledCssSnippets) ? data.enabledCssSnippets : [];
-  for (const s of ["kasturi-multi-column", "dev-productivity", "erp-dashboard", "pdf-viewer-fix"]) {
+  for (const s of ["kasturi-multi-column", "dev-productivity", "erp-dashboard"]) {
     if (!snips.includes(s)) snips.push(s);
   }
   data.enabledCssSnippets = snips;
@@ -223,15 +223,15 @@ fs.writeFileSync(file, JSON.stringify(arr, null, 2) + "\n");
   fi
 }
 
-printf "\n${ROSE}${BOLD}  ✿  Kasturi 🌸 — Official Obsidian Theme${RESET}\n"
-printf "${ROSE}     Made with ❤️  & 🌸 by Hardik Sankhla (https://github.com/Hardik-Sankhla)${RESET}\n"
-printf "${MUTED}     Warm precision for deep reading, dashboards & zero-reload PDF Studio${RESET}\n\n"
+printf "\n${ROSE}${BOLD}  ✿  Kasturi — Official Obsidian Theme${RESET}\n"
+printf "${ROSE}     Made by Hardik Sankhla (https://github.com/Hardik-Sankhla)${RESET}\n"
+printf "${MUTED}     Warm precision for deep reading, dashboards & Kasturi Workbench${RESET}\n\n"
 
 # 1. Select mode
 if [ -z "$MODE" ]; then
   printf "${BOLD}Choose installation mode:${RESET}\n"
   printf "  ${ROSE}[1]${RESET} Theme Only           ${MUTED}— Installs Kasturi theme (4 flavors + Kasturi Stationery + Bento CSS)${RESET}\n"
-  printf "  ${ROSE}[2]${RESET} Recommended Setup    ${MUTED}— Kasturi Theme + Kasturi PDF Studio + Style Settings preset${RESET}\n"
+  printf "  ${ROSE}[2]${RESET} Recommended Setup    ${MUTED}— Kasturi Theme + Kasturi Workbench + Style Settings preset${RESET}\n"
   printf "  ${ROSE}[3]${RESET} Kasturi Workspace OS ${MUTED}— Complete pre-wired vault (Dashboards, Kanban, Examples)${RESET}\n\n"
   choice="$(prompt_read "Enter choice [1/2/3] (default 2): ")"
   case "${choice:-2}" in
@@ -284,7 +284,7 @@ if [ "$MODE" = "vault" ]; then
   printf "\n${AMBER}Next steps in Obsidian:${RESET}\n"
   printf "  1. Open Obsidian -> ${BOLD}Open folder as vault${RESET} -> select ${ROSE}%s${RESET}\n" "$VAULT_PATH"
   printf "  2. Click ${BOLD}Trust author and enable plugins${RESET} when prompted.\n"
-  printf "  3. Dashboard.md, Kanban, Kasturi Notebooks & Kasturi PDF Studio work out of the box.\n\n"
+  printf "  3. Dashboard.md, Kanban, Kasturi Notebooks & Kasturi Workbench work out of the box.\n\n"
   exit 0
 fi
 
@@ -328,15 +328,15 @@ if [ "$MODE" = "recommended" ]; then
   STYLE_CFG="${OBS_DIR}/plugins/obsidian-style-settings/data.json"
   mkdir -p "$PLUGIN_DIR" "$SNIP_DIR" "$(dirname "$STYLE_CFG")"
 
-  info "Installing Kasturi PDF Studio plugin..."
+  info "Installing Kasturi Workbench plugin..."
   fetch_file "plugins/kasturi-pdf-studio/manifest.json" "${RAW_PLUGIN}/manifest.json" "${PLUGIN_DIR}/manifest.json"
   fetch_file "plugins/kasturi-pdf-studio/main.js" "${RAW_PLUGIN}/main.js" "${PLUGIN_DIR}/main.js"
   fetch_file "plugins/kasturi-pdf-studio/styles.css" "${RAW_PLUGIN}/styles.css" "${PLUGIN_DIR}/styles.css"
   json_enable_plugin "${OBS_DIR}/community-plugins.json" "kasturi-pdf-studio"
-  ok "Installed & registered Kasturi PDF Studio."
+  ok "Installed & registered Kasturi Workbench."
 
   info "Installing optional companion snippets & Style Settings preset..."
-  for snip in "kasturi-multi-column.css" "dev-productivity.css" "erp-dashboard.css" "pdf-viewer-fix.css"; do
+  for snip in "kasturi-multi-column.css" "dev-productivity.css" "erp-dashboard.css"; do
     encoded="${snip// /%20}"
     fetch_file "snippets/${snip}" "${RAW_THEME}/snippets/${encoded}" "${SNIP_DIR}/${snip}"
   done
@@ -355,8 +355,8 @@ printf "\n${SAGE}${BOLD}✿ Setup complete!${RESET}\n"
 printf "${AMBER}Next steps in Obsidian:${RESET}\n"
 printf "  1. Reload Obsidian (${BOLD}Ctrl/Cmd+P -> Reload app without saving${RESET}).\n"
 if [ "$MODE" = "recommended" ]; then
-  printf "  2. Open ${BOLD}Settings -> Community plugins${RESET} and verify ${ROSE}Kasturi PDF Studio${RESET} is enabled (install ${ROSE}Style Settings${RESET} to customize Dusk/Midnight/Vellum/Alabaster & Kasturi toggles).\n"
-  printf "  3. Use the calm ${ROSE}Right Sidebar${RESET} (${MUTED}Reading & Notes${RESET} on Markdown, ${MUTED}Kasturi Studio${RESET} on PDFs, or ${MUTED}Library${RESET}), click ${ROSE}Share${RESET} on dashboards, or add ${MUTED}cssclasses: [kasturi-dots]${RESET} / ${MUTED}[kasturi-grid]${RESET} / ${MUTED}[kasturi-ruled]${RESET} to notes.\n\n"
+  printf "  2. Open ${BOLD}Settings -> Community plugins${RESET} and verify ${ROSE}Kasturi Workbench${RESET} is enabled (install ${ROSE}Style Settings${RESET} to customize Dusk/Midnight/Vellum/Alabaster & Kasturi toggles).\n"
+  printf "  3. Use the calm ${ROSE}Right Sidebar${RESET} (${MUTED}Reading & Notes${RESET} on Markdown, ${MUTED}Kasturi Workbench${RESET} on PDFs, or ${MUTED}Library${RESET}), click ${ROSE}Share${RESET} on dashboards, or add ${MUTED}cssclasses: [kasturi-dots]${RESET} / ${MUTED}[kasturi-grid]${RESET} / ${MUTED}[kasturi-ruled]${RESET} to notes.\n\n"
 else
   printf "  2. Open ${BOLD}Settings -> Appearance${RESET} and confirm ${ROSE}Kasturi${RESET} is active (install ${ROSE}Style Settings${RESET} anytime to toggle flavors & notebook paper styles).\n\n"
 fi

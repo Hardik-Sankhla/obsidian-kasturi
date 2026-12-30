@@ -1,4 +1,4 @@
-param(
+﻿param(
   [ValidateSet("", "theme", "recommended", "vault")]
   [string]$Mode = "",
   [string]$VaultPath = "",
@@ -19,15 +19,15 @@ $VaultZipUrl = "https://github.com/$Owner/$VaultRepo/releases/latest/download/ka
 $VaultGitUrl = "https://github.com/$Owner/$VaultRepo.git"
 
 Write-Host ""
-Write-Host "  ✿ KASTURI 🌸 — Official Obsidian Theme" -ForegroundColor Magenta
-Write-Host "    Made with ❤️ & 🌸 by Hardik Sankhla (https://github.com/Hardik-Sankhla)" -ForegroundColor Magenta
-Write-Host "    Warm precision for deep reading, dashboards & zero-reload PDF Studio" -ForegroundColor DarkGray
+Write-Host "  ✿ KASTURI — Official Obsidian Theme" -ForegroundColor Magenta
+Write-Host "    Made by Hardik Sankhla (https://github.com/Hardik-Sankhla)" -ForegroundColor Magenta
+Write-Host "    Warm precision for deep reading, dashboards & Kasturi Workbench" -ForegroundColor DarkGray
 Write-Host ""
 
 if ([string]::IsNullOrWhiteSpace($Mode)) {
   Write-Host "Choose installation mode:" -ForegroundColor White
   Write-Host "  [1] Theme Only           - Installs Kasturi theme (4 flavors + Kasturi Stationery + Bento CSS)"
-  Write-Host "  [2] Recommended Setup    - Kasturi Theme + Kasturi PDF Studio + Style Settings preset"
+  Write-Host "  [2] Recommended Setup    - Kasturi Theme + Kasturi Workbench + Style Settings preset"
   Write-Host "  [3] Kasturi Workspace OS - Complete pre-wired vault (Dashboards, Kanban, Examples)"
   $choice = Read-Host "Enter choice [1/2/3] (default 2)"
   switch ($choice) {
@@ -132,7 +132,7 @@ if ($Mode -eq "recommended") {
   $StyleCfg = Join-Path $ObsDir "plugins\obsidian-style-settings\data.json"
   New-Item -ItemType Directory -Force -Path $PluginDir, $SnipDir, (Split-Path -Parent $StyleCfg) | Out-Null
 
-  Write-Host "▸ Installing Kasturi PDF Studio plugin..." -ForegroundColor Magenta
+  Write-Host "▸ Installing Kasturi Workbench plugin..." -ForegroundColor Magenta
   Fetch-Asset -Url "$RawPlugin/manifest.json" -Dest (Join-Path $PluginDir "manifest.json")
   Fetch-Asset -Url "$RawPlugin/main.js" -Dest (Join-Path $PluginDir "main.js")
   Fetch-Asset -Url "$RawPlugin/styles.css" -Dest (Join-Path $PluginDir "styles.css")
@@ -146,7 +146,7 @@ if ($Mode -eq "recommended") {
   if ($cpArr -notcontains "kasturi-pdf-studio") { $cpArr += "kasturi-pdf-studio" }
   $cpArr | ConvertTo-Json | Set-Content -Path $cpPath -Encoding UTF8
 
-  foreach ($s in @("kasturi-multi-column.css", "dev-productivity.css", "erp-dashboard.css", "pdf-viewer-fix.css")) {
+  foreach ($s in @("kasturi-multi-column.css", "dev-productivity.css", "erp-dashboard.css")) {
     $enc = [uri]::EscapeDataString($s)
     Fetch-Asset -Url "$RawTheme/snippets/$enc" -Dest (Join-Path $SnipDir $s)
   }
@@ -157,7 +157,7 @@ if ($Mode -eq "recommended") {
   if ($appJson.PSObject.Properties["enabledCssSnippets"] -and $appJson.enabledCssSnippets) {
     $snips = @($appJson.enabledCssSnippets)
   }
-  foreach ($n in @("kasturi-multi-column", "dev-productivity", "erp-dashboard", "pdf-viewer-fix")) {
+  foreach ($n in @("kasturi-multi-column", "dev-productivity", "erp-dashboard")) {
     if ($snips -notcontains $n) { $snips += $n }
   }
   $appJson | Add-Member -NotePropertyName "enabledCssSnippets" -NotePropertyValue $snips -Force
@@ -166,5 +166,5 @@ if ($Mode -eq "recommended") {
 $appJson | ConvertTo-Json -Depth 5 | Set-Content -Path $appPath -Encoding UTF8
 Write-Host "`nKasturi setup complete! Next steps:" -ForegroundColor Green
 Write-Host "  1. Reload Obsidian (Ctrl/Cmd+P -> Reload app without saving)." -ForegroundColor White
-Write-Host "  2. Confirm Settings -> Appearance uses Kasturi (#f5e0dc) and Community plugins -> Kasturi PDF Studio is enabled." -ForegroundColor Gray
-Write-Host "  3. Open the calm Right Sidebar (Reading & Notes / Kasturi Studio / Library) or switch flavors anytime in Style Settings." -ForegroundColor Gray
+Write-Host "  2. Confirm Settings -> Appearance uses Kasturi (#f5e0dc) and Community plugins -> Kasturi Workbench is enabled." -ForegroundColor Gray
+Write-Host "  3. Open the calm Right Sidebar (Reading & Notes / Kasturi Workbench / Library) or switch flavors anytime in Style Settings." -ForegroundColor Gray

@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Kasturi 🌸 — Official Obsidian Theme
-   Made with ❤️ & 🌸 by Hardik Sankhla (https://github.com/Hardik-Sankhla)
-   Kasturi PDF Studio — zero-reload overlays, native right sidebar,
+   Kasturi — Official Obsidian Theme
+   Made by Hardik Sankhla (https://github.com/Hardik-Sankhla)
+   Kasturi Workbench — zero-reload overlays, native right sidebar,
    compact two-tier floating popover & inline shareables (clean specificity)
    ========================================================================== */
 
@@ -983,8 +983,7 @@ body .pdf-container .pdf-studio-popover {
   padding: 4px 7px;
   border-radius: 999px;
   border: 1px solid rgba(245, 224, 220, 0.45);
-  background: rgba(20, 18, 23, 0.94);
-  backdrop-filter: blur(8px);
+  background: rgba(20, 18, 23, 0.96);
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
   font-size: var(--font-ui-small);
   user-select: none;
@@ -1070,7 +1069,7 @@ body .pdf-container .pdf-studio-popover button.pdf-studio-popover-swatch.is-acti
 
 /* Light-Mode Contrast & Popover Overrides */
 body.theme-light .pdf-container .pdf-studio-popover {
-  background: rgba(248, 249, 251, 0.96);
+  background: rgba(248, 249, 251, 0.98);
   border-color: rgba(159, 62, 89, 0.42);
   box-shadow: 0 8px 24px rgba(42, 46, 66, 0.18);
 }
@@ -1344,8 +1343,8 @@ body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-obs-pill.is-ac
 /* Fallback inline note editor (used only if Right Sidebar unavailable) */
 .pdf-studio-note-editor {
   position: absolute;
-  top: 40px;
-  right: 10px;
+  top: 44px;
+  left: 10px;
   z-index: 45;
   width: min(280px, calc(100% - 20px));
   box-sizing: border-box;
@@ -1405,11 +1404,18 @@ body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-obs-pill.is-ac
 }
 
 /* ============================================================
-   PDF Studio — page overlay (lives inside .page, above canvas + textLayer)
+   Kasturi Workbench — page overlay (pixel-locked inside .page)
    ============================================================ */
+body .pdf-container .pdfViewer .page {
+  contain: layout style;
+}
+
 .pdf-studio-layer {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   z-index: 4;
   pointer-events: none;
 }
@@ -1422,9 +1428,9 @@ body :is(.pdf-container, .kasturi-sidebar-root) button.pdf-studio-obs-pill.is-ac
 }
 
 .pdf-studio-mark.is-highlight {
-  background: var(--pdf-studio-color);
-  opacity: var(--pdf-studio-opacity);
-  mix-blend-mode: multiply;
+  background: var(--pdf-studio-mark-bg, color-mix(in srgb, var(--pdf-studio-color) 32%, transparent));
+  opacity: 1;
+  mix-blend-mode: normal;
 }
 
 .pdf-studio-mark.is-underline {
@@ -1494,8 +1500,8 @@ body .pdf-container .pdfViewer .page button.pdf-studio-pin {
   position: absolute;
   inset: 0;
   z-index: 3;
-  background: rgba(214, 182, 126, 0.16);
-  mix-blend-mode: multiply;
+  background: rgba(214, 182, 126, 0.14);
+  mix-blend-mode: normal;
   pointer-events: none;
 }
 
@@ -1504,7 +1510,9 @@ body .pdf-container .pdfViewer .page button.pdf-studio-pin {
 }
 
 .pdf-container.pdf-studio-paper-dark .pdf-studio-mark.is-highlight {
-  mix-blend-mode: screen;
+  background: var(--pdf-studio-mark-bg-dark, var(--pdf-studio-mark-bg, color-mix(in srgb, var(--pdf-studio-color) 28%, transparent)));
+  opacity: 1;
+  mix-blend-mode: normal;
 }
 
 /* Fallback Popout Shareable Modal */

@@ -204,6 +204,11 @@ var ICON_SHAPES = {
     ["circle", { cx: "16", cy: "6", r: "2" }],
     ["circle", { cx: "10", cy: "12", r: "2" }],
     ["circle", { cx: "18", cy: "18", r: "2" }]
+  ],
+  layers: [
+    ["path", { d: "m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" }],
+    ["path", { d: "m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" }],
+    ["path", { d: "m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" }]
   ]
 };
 function createIconEl(name, size = 16) {
@@ -238,6 +243,16 @@ function round5(v) {
 function colorName(hex) {
   const c = PALETTE.find((p) => p.hex.toLowerCase() === String(hex).toLowerCase());
   return c ? c.name : String(hex);
+}
+function hexToRgba(hex, alpha = 0.45) {
+  const raw = String(hex || "#f5e0dc").trim().replace(/^#/, "");
+  const norm = raw.length === 3 ? raw.split("").map((ch) => ch + ch).join("") : raw;
+  const parsed = /^[0-9a-fA-F]{6}$/.test(norm) ? parseInt(norm, 16) : 16113884;
+  const r = parsed >> 16 & 255;
+  const g = parsed >> 8 & 255;
+  const b = parsed & 255;
+  const a = Math.round(Math.min(1, Math.max(0, Number(alpha) || 0)) * 1e3) / 1e3;
+  return `rgba(${r}, ${g}, ${b}, ${a})`;
 }
 function normalizeSpace(s) {
   return String(s || "").replace(/\s+/g, " ").trim();
@@ -389,36 +404,134 @@ function buildObservationRow(initialType, onChange) {
   sync();
   return { obsRow, getValue: () => current };
 }
-function positionPopover(m, popover, anchorRect) {
-  const vc = m.viewerContainer;
-  if (!vc || !popover) return;
-  const vcRect = vc.getBoundingClientRect();
+function computeSafeBounds(m) {
+  const outerRect = m && m.container ? m.container.getBoundingClientRect() : null;
+  const vcRect = m && m.viewerContainer ? m.viewerContainer.getBoundingClientRect() : null;
+  const base = outerRect && vcRect ? {
+    left: Math.max(outerRect.left, vcRect.left),
+    top: Math.max(outerRect.top, vcRect.top),
+    right: Math.min(outerRect.right, vcRect.right),
+    bottom: Math.min(outerRect.bottom, vcRect.bottom)
+  } : outerRect || vcRect || { left: 0, top: 0, right: 800, bottom: 600 };
+  let top = base.top;
+  const tb = m && m.container && m.container.querySelector(".pdf-toolbar");
+  if (tb) {
+    const tbRect = tb.getBoundingClientRect();
+    if (tbRect && tbRect.height > 0) top = Math.max(top, tbRect.bottom + 6);
+  }
+  return {
+    left: base.left,
+    top,
+    right: Math.max(base.left, base.right),
+    bottom: Math.max(top, base.bottom),
+    width: Math.max(0, base.right - base.left),
+    height: Math.max(0, base.bottom - top)
+  };
+}
+function applyClampedBox(m, el, desiredViewportLeft, desiredViewportTop, fallbackW, fallbackH) {
+  if (!el) return;
+  const bounds = computeSafeBounds(m);
+  const pad = 8;
+  const rect = el.getBoundingClientRect();
+  const elW = rect.width || fallbackW;
+  const elH = rect.height || fallbackH;
+  const minLeft = bounds.left + pad;
+  const maxLeft = Math.max(minLeft, bounds.right - elW - pad);
+  const minTop = bounds.top;
+  const maxTop = Math.max(minTop, bounds.bottom - elH - pad);
+  const vLeft = Math.min(Math.max(minLeft, desiredViewportLeft), maxLeft);
+  const vTop = Math.min(Math.max(minTop, desiredViewportTop), maxTop);
+  const op = el.offsetParent || el.parentElement;
+  const opRect = op ? op.getBoundingClientRect() : { left: 0, top: 0 };
+  const opLeft = vLeft - opRect.left - (op ? op.clientLeft || 0 : 0) + (op ? op.scrollLeft || 0 : 0);
+  const opTop = vTop - opRect.top - (op ? op.clientTop || 0 : 0) + (op ? op.scrollTop || 0 : 0);
+  el.style.left = `${Math.round(opLeft)}px`;
+  el.style.top = `${Math.round(opTop)}px`;
+  el.style.right = "auto";
+}
+function getLiveAnchorRect(anchorOrSnap) {
+  if (!anchorOrSnap) return null;
+  if (anchorOrSnap.anchorRange && typeof anchorOrSnap.anchorRange.getBoundingClientRect === "function") {
+    try {
+      const live = anchorOrSnap.anchorRange.getBoundingClientRect();
+      if (live && (live.width > 0 || live.height > 0)) return live;
+    } catch (_e) {
+    }
+  }
+  return anchorOrSnap.anchorRect || anchorOrSnap;
+}
+function attachFloatingObservers(m, cleanupKey, repositionFn) {
+  if (!m || !m.ui) return;
+  if (typeof m.ui[cleanupKey] === "function") {
+    m.ui[cleanupKey]();
+    m.ui[cleanupKey] = null;
+  }
+  const cleanups = [];
+  if (typeof ResizeObserver === "function") {
+    const ro = new ResizeObserver(() => repositionFn());
+    if (m.container) ro.observe(m.container);
+    if (m.viewerContainer && m.viewerContainer !== m.container) ro.observe(m.viewerContainer);
+    cleanups.push(() => ro.disconnect());
+  }
+  if (m.viewerContainer) {
+    const onScroll = () => repositionFn();
+    m.viewerContainer.addEventListener("scroll", onScroll, { passive: true });
+    cleanups.push(() => m.viewerContainer.removeEventListener("scroll", onScroll));
+  }
+  m.ui[cleanupKey] = () => {
+    for (const fn of cleanups) {
+      try {
+        fn();
+      } catch (_e) {
+      }
+    }
+  };
+}
+function positionPopover(m, popover, anchorOrSnap) {
+  const host = m && (m.viewerContainer || m.container) || null;
+  if (!host || !popover) return;
+  const bounds = computeSafeBounds(m);
   const popRect = popover.getBoundingClientRect();
   const expanded = popover.classList.contains("is-expanded");
   const popW = popRect.width || (expanded ? 276 : 228);
   const popH = popRect.height || (expanded ? 196 : 36);
   const pad = 8;
-  let left = Math.max(pad, (vcRect.width - popW) / 2);
-  let top = 12;
+  let vLeft = bounds.left + Math.max(pad, (bounds.width - popW) / 2);
+  let vTop = bounds.top + 4;
+  const anchorRect = getLiveAnchorRect(anchorOrSnap);
   if (anchorRect) {
-    const relLeft = anchorRect.left - vcRect.left;
-    const relRight = anchorRect.right - vcRect.left;
-    const relTop = anchorRect.top - vcRect.top;
-    const relBottom = anchorRect.bottom - vcRect.top;
-    const centerX = (relLeft + relRight) / 2;
-    left = Math.min(Math.max(pad, centerX - popW / 2), Math.max(pad, vcRect.width - popW - pad));
-    if (relTop - popH - pad >= 0) {
-      top = relTop - popH - 6;
-    } else if (relBottom + popH + pad <= vcRect.height) {
-      top = relBottom + 6;
+    const centerX = (anchorRect.left + anchorRect.right) / 2;
+    vLeft = centerX - popW / 2;
+    if (anchorRect.top - popH - 6 >= bounds.top) {
+      vTop = anchorRect.top - popH - 6;
+    } else if (anchorRect.bottom + 6 + popH <= bounds.bottom - pad) {
+      vTop = anchorRect.bottom + 6;
     } else {
-      top = Math.max(pad, vcRect.height - popH - pad);
+      vTop = bounds.bottom - popH - pad;
     }
   }
-  popover.style.left = `${Math.round(left)}px`;
-  popover.style.top = `${Math.round(top)}px`;
+  applyClampedBox(m, popover, vLeft, vTop, popW, popH);
+}
+function positionNoteEditor(m, editor, id) {
+  if (!m || !editor) return;
+  const bounds = computeSafeBounds(m);
+  const edRect = editor.getBoundingClientRect();
+  const edW = edRect.width || 280;
+  const edH = edRect.height || 240;
+  let desiredLeft = bounds.right - edW - 10;
+  let desiredTop = bounds.top + 4;
+  const pin = id && m.pdfViewerEl ? m.pdfViewerEl.querySelector(`.pdf-studio-pin[data-id="${id}"]`) : null;
+  if (pin) {
+    const pr = pin.getBoundingClientRect();
+    if (pr && pr.height > 0) desiredTop = pr.top - 12;
+  }
+  applyClampedBox(m, editor, desiredLeft, desiredTop, edW, edH);
 }
 function closeSelectionPopover(m) {
+  if (m && m.ui && typeof m.ui.popoverCleanup === "function") {
+    m.ui.popoverCleanup();
+    m.ui.popoverCleanup = null;
+  }
   if (m && m.ui && m.ui.popover) m.ui.popover.remove();
   if (m && m.ui) m.ui.popover = null;
 }
@@ -545,7 +658,7 @@ function openSelectionPopover(plugin, m, snap, opts = {}) {
     for (const b of swatchBtns) {
       b.title = expanded ? b.getAttribute("aria-label") : `Highlight (${b.getAttribute("aria-label")})`;
     }
-    if (popover) positionPopover(m, popover, snap.anchorRect);
+    if (popover) positionPopover(m, popover, snap);
   };
   expandBtn = h(
     "button",
@@ -605,10 +718,17 @@ function openSelectionPopover(plugin, m, snap, opts = {}) {
   m.viewerContainer.appendChild(popover);
   m.ui.popover = popover;
   syncExpanded();
+  attachFloatingObservers(m, "popoverCleanup", () => {
+    if (m.ui.popover) positionPopover(m, m.ui.popover, snap);
+  });
   if (opts.focusNote) noteInput.focus();
   return popover;
 }
 function closeNoteEditor(m) {
+  if (m && m.ui && typeof m.ui.noteEditorCleanup === "function") {
+    m.ui.noteEditorCleanup();
+    m.ui.noteEditorCleanup = null;
+  }
   if (m && m.ui && m.ui.noteEditor) m.ui.noteEditor.remove();
   if (m && m.ui) m.ui.noteEditor = null;
 }
@@ -675,6 +795,10 @@ function openNoteEditor(plugin, m, id) {
   m.container.appendChild(editor);
   m.ui.noteEditor = editor;
   m.editingId = id;
+  positionNoteEditor(m, editor, id);
+  attachFloatingObservers(m, "noteEditorCleanup", () => {
+    if (m.ui.noteEditor) positionNoteEditor(m, m.ui.noteEditor, id);
+  });
   textarea.focus();
 }
 
@@ -1190,7 +1314,7 @@ function buildSynthesisMatrixMarkdown(plugin, opts = {}) {
     "",
     "# Literature Synthesis Matrix",
     "",
-    opts.tag ? `> Filtered by tag: #${String(opts.tag).replace(/^#+/, "")}` : "> Generated offline from Kasturi PDF Studio annotations.",
+    opts.tag ? `> Filtered by tag: #${String(opts.tag).replace(/^#+/, "")}` : "> Generated offline from Kasturi Workbench annotations.",
     "",
     "| Source | Core Claim | Methodology | Key Results / Evidence | Limitations | Open Questions |",
     "| :--- | :--- | :--- | :--- | :--- | :--- |"
@@ -1296,7 +1420,7 @@ function buildAnnotatedBibliographyMarkdown(plugin, opts = {}) {
     ""
   ];
   if (!sources.length) {
-    lines.push("_No annotated PDFs found in Kasturi PDF Studio._", "");
+    lines.push("_No annotated PDFs found in Kasturi Workbench._", "");
     return { markdown: lines.join("\n"), count: 0 };
   }
   let totalQuotes = 0;
@@ -1982,10 +2106,10 @@ var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
     return VIEW_TYPE_KASTURI_SIDEBAR;
   }
   getDisplayText() {
-    return "Kasturi Studio";
+    return "Kasturi Workbench";
   }
   getIcon() {
-    return "highlighter";
+    return "layers";
   }
   async onOpen() {
     this.build();
@@ -2121,7 +2245,7 @@ var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
     if (!drawer) return;
     drawer.replaceChildren();
     const drawerBody = h("div", { cls: "pdf-studio-glimpse-body pdf-studio-glimpse-compact" });
-    const menu = h("nav", { cls: "pdf-studio-nav-menu pdf-studio-nav-menu-compact", label: "Kasturi PDF quick jump" });
+    const menu = h("nav", { cls: "pdf-studio-nav-menu pdf-studio-nav-menu-compact", label: "Kasturi Workbench quick jump" });
     for (const item of NAV_ITEMS.slice(0, 6)) {
       const row = h("button", {
         cls: "pdf-studio-nav-row",
@@ -2943,7 +3067,7 @@ var KasturiStudioSidebarView = class extends import_obsidian5.ItemView {
       this.activeMountKey = mountKey;
       this.navOpen = !isPdf;
     }
-    this.ui.brandText.textContent = isPdf ? "Kasturi Studio" : "Reading & Notes";
+    this.ui.brandText.textContent = isPdf ? "Workbench" : "Reading & Notes";
     this.ui.undoBtn.hidden = !isPdf;
     this.ui.redoBtn.hidden = !isPdf;
     this.ui.vaultPane.hidden = isPdf;
@@ -3591,9 +3715,6 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
     );
     this.registerDomEvent(doc, "pointerdown", markActive, true);
     this.registerDomEvent(doc, "wheel", markActive, { passive: true });
-    this.registerDomEvent(doc, "pointerup", (e) => this.onDocumentSelectionUp(e), true);
-    this.registerDomEvent(doc, "mouseup", (e) => this.onDocumentSelectionUp(e), true);
-    this.registerDomEvent(doc, "keyup", (event) => this.cacheLiveSelections(event));
   }
   onunload() {
     if (this._activeTimer) {
@@ -3802,7 +3923,7 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
               {
                 id: "kasturi-right-studio",
                 type: "leaf",
-                state: { type: VIEW_TYPE_KASTURI_SIDEBAR, state: {}, icon: "highlighter", title: "Kasturi Studio" }
+                state: { type: VIEW_TYPE_KASTURI_SIDEBAR, state: {}, icon: "layers", title: "Kasturi Workbench" }
               },
               {
                 id: "kasturi-right-library",
@@ -4507,11 +4628,11 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
         "button",
         {
           cls: "pdf-studio-tb-btn is-accent",
-          label: "Open Kasturi Studio sidebar",
-          title: "Open Kasturi Studio in Right Sidebar",
+          label: "Open Kasturi Workbench sidebar",
+          title: "Open Kasturi Workbench in Right Sidebar",
           onClick: () => void this.openSidebarTab("tools")
         },
-        [createIconEl("sidebar", 13), h("span", { text: "Studio" })]
+        [createIconEl("layers", 13), h("span", { text: "Workbench" })]
       );
       return h("div", { cls: "pdf-studio-tb-strip" }, [m.ui.tbColorDot, m.ui.tbPaperBtn, m.ui.tbLibraryBtn, m.ui.tbStudioBtn]);
     };
@@ -4538,7 +4659,10 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
       pendingJump: null,
       resumedForPath: null,
       downX: 0,
-      downY: 0
+      downY: 0,
+      renderedPages: /* @__PURE__ */ new Set(),
+      layeredPages: /* @__PURE__ */ new Set(),
+      renderVersion: 1
     };
     const initialPath = this.pathOf(m);
     if (initialPath) ensureLibraryEntry(this, initialPath, viewer.pagesCount || 0);
@@ -4564,9 +4688,18 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
       }
     });
     onBus("textlayerrendered", (e) => this.renderPage(m, e.pageNumber, e.source && e.source.div));
+    onBus("scalechanging", () => {
+      m.renderedPages.clear();
+      this.syncVisibleLayers(m);
+      if (typeof window !== "undefined" && window.requestAnimationFrame) {
+        window.requestAnimationFrame(() => this.syncVisibleLayers(m));
+      }
+    });
     onBus("pagechanging", (e) => handlePageChanging(this, m, e && e.pageNumber));
     onBus("pagesinit", () => {
       m.pendingJump = null;
+      m.renderedPages.clear();
+      m.layeredPages.clear();
       this.clearOverlays(m);
       this.closeNoteEditor(m);
       closeSelectionPopover(m);
@@ -4574,6 +4707,12 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
       this.renderAll(m);
       this.refreshSidebars();
     });
+    const selScope = m.viewerContainer || m.pdfViewerEl || m.container;
+    if (selScope) {
+      onDom(selScope, "pointerup", (e) => this.onViewerSelectionUp(m, e), true);
+      onDom(selScope, "mouseup", (e) => this.onViewerSelectionUp(m, e), true);
+      onDom(selScope, "keyup", (event) => this.cacheLiveSelectionForMount(m, event));
+    }
     if (m.viewerContainer) {
       onDom(m.viewerContainer, "mousedown", (e) => {
         m.downX = e.clientX;
@@ -4582,9 +4721,6 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
         if (snap) m.selectionCache = snap;
       });
       onDom(m.viewerContainer, "contextmenu", () => {
-        if (m.ui.popover) closeSelectionPopover(m);
-      });
-      onDom(m.viewerContainer, "scroll", () => {
         if (m.ui.popover) closeSelectionPopover(m);
       });
       onDom(m.viewerContainer, "click", (e) => this.onViewerClick(m, e));
@@ -4628,6 +4764,8 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
     return m.pdfViewerEl ? m.pdfViewerEl.querySelector(`.page[data-page-number="${pageNumber}"]`) : null;
   }
   renderAll(m) {
+    m.renderedPages.clear();
+    m.renderVersion = (m.renderVersion || 1) + 1;
     const items = this.peek(this.pathOf(m));
     if (!items.length && !m.hasLayers) return;
     const pages = new Set(items.map((a) => a.page));
@@ -4640,29 +4778,97 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
     for (const p of pages) this.renderPage(m, p);
   }
   clearOverlays(m) {
+    m.renderedPages.clear();
+    m.layeredPages.clear();
     if (!m.hasLayers) return;
     m.hasLayers = false;
     if (m.pdfViewerEl) m.pdfViewerEl.querySelectorAll(".pdf-studio-layer").forEach((n) => n.remove());
   }
+  getPageReferenceBox(pageEl) {
+    if (!pageEl) return null;
+    const pageRect = pageEl.getBoundingClientRect();
+    const innerW = pageEl.clientWidth || pageRect.width;
+    const innerH = pageEl.clientHeight || pageRect.height;
+    const pageOriginX = pageRect.left + (pageEl.clientLeft || 0);
+    const pageOriginY = pageRect.top + (pageEl.clientTop || 0);
+    const refEl = pageEl.querySelector(":scope > .textLayer") || pageEl.querySelector(":scope > .canvasWrapper") || pageEl;
+    const refRect = refEl.getBoundingClientRect();
+    const hasRefBox = refRect && refRect.width > 0 && refRect.height > 0;
+    return {
+      ox: hasRefBox ? refRect.left : pageOriginX,
+      oy: hasRefBox ? refRect.top : pageOriginY,
+      w: hasRefBox ? refRect.width : innerW,
+      h: hasRefBox ? refRect.height : innerH,
+      pageOriginX,
+      pageOriginY,
+      innerW,
+      innerH
+    };
+  }
+  syncLayerBounds(layer, pageEl) {
+    if (!layer || !pageEl) return;
+    const box = this.getPageReferenceBox(pageEl);
+    if (!box || box.innerW <= 0 || box.innerH <= 0 || box.w <= 0 || box.h <= 0) return;
+    const leftPct = (box.ox - box.pageOriginX) / box.innerW * 100;
+    const topPct = (box.oy - box.pageOriginY) / box.innerH * 100;
+    const widthPct = box.w / box.innerW * 100;
+    const heightPct = box.h / box.innerH * 100;
+    layer.style.left = `${leftPct.toFixed(4)}%`;
+    layer.style.top = `${topPct.toFixed(4)}%`;
+    layer.style.width = `${widthPct.toFixed(4)}%`;
+    layer.style.height = `${heightPct.toFixed(4)}%`;
+  }
+  syncVisibleLayers(m) {
+    if (!m || !m.pdfViewerEl || !m.hasLayers) return;
+    m.pdfViewerEl.querySelectorAll(".pdf-studio-layer").forEach((layer) => {
+      if (layer.parentElement) this.syncLayerBounds(layer, layer.parentElement);
+    });
+  }
+  getAnnotatedPageSet(path, items) {
+    if (this._pageSetPath === path && this._pageSetItems === items && this._pageSetLen === items.length && this._pageSet) {
+      return this._pageSet;
+    }
+    const set = /* @__PURE__ */ new Set();
+    for (let i = 0; i < items.length; i++) set.add(items[i].page);
+    this._pageSetPath = path;
+    this._pageSetItems = items;
+    this._pageSetLen = items.length;
+    this._pageSet = set;
+    return set;
+  }
   renderPage(m, pageNumber, div) {
-    const allDocItems = this.peek(this.pathOf(m));
+    const path = this.pathOf(m);
+    const allDocItems = this.peek(path);
     if (!allDocItems.length && !m.hasLayers) return;
+    const pageSet = this.getAnnotatedPageSet(path, allDocItems);
+    if (!pageSet.has(pageNumber) && !m.layeredPages.has(pageNumber)) return;
     const pageEl = div || this.pageDiv(m, pageNumber);
     if (!pageEl) return;
-    const items = allDocItems.length ? allDocItems.filter((a) => a.page === pageNumber) : [];
+    const items = pageSet.has(pageNumber) ? allDocItems.filter((a) => a.page === pageNumber) : [];
     let layer = pageEl.querySelector(":scope > .pdf-studio-layer");
     if (!items.length) {
       if (layer) layer.remove();
+      m.layeredPages.delete(pageNumber);
+      m.renderedPages.delete(pageNumber);
+      return;
+    }
+    const pulsing = this.pulse && this.pulse.until > Date.now() ? this.pulse.id : null;
+    const ver = String(m.renderVersion || 1);
+    if (!pulsing && m.renderedPages.has(pageNumber) && layer && layer.dataset.ver === ver) {
+      if (layer !== pageEl.lastElementChild) pageEl.appendChild(layer);
+      this.syncLayerBounds(layer, pageEl);
       return;
     }
     m.hasLayers = true;
     if (!layer) layer = h("div", { cls: "pdf-studio-layer" });
     if (layer !== pageEl.lastElementChild) pageEl.appendChild(layer);
-    layer.replaceChildren();
-    const pulsing = this.pulse && this.pulse.until > Date.now() ? this.pulse.id : null;
+    const doc = m.container.ownerDocument;
+    const frag = doc.createDocumentFragment();
     for (const a of items) {
       const type = a.type === "underline" ? "underline" : "highlight";
       const opacity = type === "underline" ? Math.min(1, (a.opacity || 0.4) + 0.45) : a.opacity || 0.4;
+      const markBg = hexToRgba(a.color, opacity);
+      const markBgDark = hexToRgba(a.color, Math.min(0.65, opacity * 0.9));
       for (const r of a.rects) {
         const mark = h("div", {
           cls: `pdf-studio-mark is-${type}${a.note ? " has-note" : ""}${pulsing === a.id ? " is-pulsing" : ""}`,
@@ -4673,10 +4879,12 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
             width: `${(r.width * 100).toFixed(4)}%`,
             height: `${(r.height * 100).toFixed(4)}%`,
             "--pdf-studio-color": a.color,
-            "--pdf-studio-opacity": String(opacity)
+            "--pdf-studio-opacity": String(opacity),
+            "--pdf-studio-mark-bg": markBg,
+            "--pdf-studio-mark-bg-dark": markBgDark
           }
         });
-        layer.appendChild(mark);
+        frag.appendChild(mark);
       }
       if (a.note && a.rects.length) {
         const last = a.rects.reduce(
@@ -4695,15 +4903,25 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
             "--pdf-studio-color": a.color
           }
         });
-        layer.appendChild(pin);
+        frag.appendChild(pin);
       }
     }
+    layer.dataset.ver = ver;
+    layer.replaceChildren(frag);
+    this.syncLayerBounds(layer, pageEl);
+    m.renderedPages.add(pageNumber);
+    m.layeredPages.add(pageNumber);
   }
   refreshPages(path, pages) {
+    this._pageSetPath = null;
     const unique = Array.from(new Set(pages));
     for (const m of this.mounts.values()) {
       if (this.pathOf(m) !== path) continue;
-      for (const p of unique) this.renderPage(m, p);
+      m.renderVersion = (m.renderVersion || 1) + 1;
+      for (const p of unique) {
+        m.renderedPages.delete(p);
+        this.renderPage(m, p);
+      }
     }
   }
   /* ---------------- selection capture ---------------- */
@@ -4737,13 +4955,13 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
       sub.setEnd(node, end);
       let entry = pages.get(pageNumber);
       if (!entry) {
-        const pr = pageEl.getBoundingClientRect();
+        const box = this.getPageReferenceBox(pageEl);
         entry = {
           page: pageNumber,
-          ox: pr.left + pageEl.clientLeft,
-          oy: pr.top + pageEl.clientTop,
-          w: pageEl.clientWidth,
-          h: pageEl.clientHeight,
+          ox: box.ox,
+          oy: box.oy,
+          w: box.w,
+          h: box.h,
           boxes: [],
           text: []
         };
@@ -4785,15 +5003,19 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
         bottom: rangeRect.bottom
       };
     }
-    return { text: fullText, pages: out, anchorRect, at: Date.now() };
+    const anchorRange = typeof range.cloneRange === "function" ? range.cloneRange() : null;
+    return { text: fullText, pages: out, anchorRect, anchorRange, at: Date.now() };
+  }
+  cacheLiveSelectionForMount(m, event) {
+    if (!m || !m.container) return;
+    const selection = m.container.ownerDocument.getSelection();
+    if (!selection || selection.rangeCount === 0 || selection.isCollapsed) return;
+    if (!shouldCacheLiveSelection(event, m.pdfViewerEl, selection)) return;
+    const snap = this.snapshotRange(m, selection.getRangeAt(0));
+    if (snap) m.selectionCache = snap;
   }
   cacheLiveSelections(event) {
-    for (const m of this.mounts.values()) {
-      const selection = m.container.ownerDocument.getSelection();
-      if (!shouldCacheLiveSelection(event, m.pdfViewerEl, selection)) continue;
-      const snap = this.snapshotRange(m, selection.getRangeAt(0));
-      if (snap) m.selectionCache = snap;
-    }
+    for (const m of this.mounts.values()) this.cacheLiveSelectionForMount(m, event);
   }
   freshCache(m) {
     const c = m.selectionCache;
@@ -4803,27 +5025,28 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
     const sel = m.container.ownerDocument.getSelection();
     if (sel) sel.removeAllRanges();
   }
-  onDocumentSelectionUp(e) {
-    if (e && e.button === 2) return;
-    const now = Date.now();
-    if (e && e.target === this._lastUpTarget && now - this._lastUpAt < 50 && e.type !== this._lastUpType) return;
-    this._lastUpAt = now;
-    this._lastUpTarget = e ? e.target : null;
-    this._lastUpType = e ? e.type : "";
+  onViewerSelectionUp(m, e) {
+    if (!m || e && e.button === 2) return;
     const target = e && e.target;
-    if (target && target.closest && target.closest(".pdf-studio-popover, .pdf-studio-note-editor, .kasturi-sidebar-root")) {
+    if (target && target.closest && target.closest(".pdf-studio-popover, .pdf-studio-note-editor, .kasturi-sidebar-root, .pdf-toolbar, button, input, textarea, select")) {
       return;
     }
+    const doc = m.container && m.container.ownerDocument;
+    const sel = doc && doc.getSelection ? doc.getSelection() : null;
+    if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+    const now = Date.now();
+    if (e && target === m._lastUpTarget && now - (m._lastUpAt || 0) < 50 && e.type !== m._lastUpType) return;
+    m._lastUpAt = now;
+    m._lastUpTarget = target;
+    m._lastUpType = e ? e.type : "";
     window.setTimeout(() => {
-      for (const m of this.mounts.values()) {
-        const snap = this.readSelection(m);
-        if (!snap) continue;
-        m.selectionCache = snap;
-        if (ANNOTATING_MODES.includes(this.toolMode) && m.viewerContainer && m.viewerContainer.contains(target)) {
-          this.applySnapshot(m, snap, this.toolMode);
-        } else if (this.toolMode === "select" && this.settings.enableSelectionPopover && m.viewerContainer && m.viewerContainer.contains(target)) {
-          openSelectionPopover(this, m, snap);
-        }
+      const snap = this.readSelection(m);
+      if (!snap) return;
+      m.selectionCache = snap;
+      if (ANNOTATING_MODES.includes(this.toolMode)) {
+        this.applySnapshot(m, snap, this.toolMode);
+      } else if (this.toolMode === "select" && this.settings.enableSelectionPopover) {
+        openSelectionPopover(this, m, snap);
       }
     }, 0);
   }
@@ -4908,7 +5131,7 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
     this.scheduleSave();
     scheduleNoteSync(this, path);
     this.refreshPages(path, items.map((i) => i.page));
-    this.refreshAll();
+    this.refreshDrawer(m);
     if (type === "note" || opts.openNote) this.openNoteEditor(m, items[items.length - 1].id);
     return items;
   }
@@ -4924,7 +5147,7 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
     this.scheduleSave();
     scheduleNoteSync(this, path);
     this.refreshPages(path, removed.map((a) => a.page));
-    this.refreshAll();
+    this.refreshDrawer(m);
     return removed.length;
   }
   clearCurrentPage(m) {
@@ -4962,7 +5185,7 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
       this.scheduleSave();
       scheduleNoteSync(this, path);
       this.refreshPages(path, [a.page]);
-      this.refreshAll();
+      this.refreshDrawer(m);
     }
     this.closeNoteEditor(m);
   }
@@ -5162,6 +5385,10 @@ var PdfStudioPlugin = class extends import_obsidian6.Plugin {
       const snap = this.readSelection(m) || this.freshCache(m);
       if (snap) this.applySnapshot(m, snap, "highlight");
     }
+  }
+  refreshDrawer(m) {
+    if (m && m.ui && m.ui.tbColorDot) m.ui.tbColorDot.style.setProperty("--pdf-studio-color", this.settings.color);
+    this.refreshSidebars();
   }
   refreshAll() {
     for (const m of this.mounts.values()) {
